@@ -16,6 +16,57 @@ import {
 	sortLanguagesByProgress
 } from '../../../scripts/crowdinTopup.mjs';
 
+describe('Crowdin staged rollout', () => {
+	it.each([
+		['nl-BE,hu', false, false, 'select one Crowdin language', 1],
+		['nl-BE', false, false, 'confirm available Google AI Studio usage', 1],
+		['nl-BE', true, false, 'before starting nl-BE: de', 1],
+		['hu', true, false, 'before starting hu: de, nl-BE', 1],
+		['nl-BE', true, true, 'nl-BE: already complete (2/2)', 0]
+	])('checks rollout prerequisites for %s', (target, confirmed, guidesComplete, expected, code) => {
+		const mock = `globalThis.fetch = async (url, options) => {
+			if (options.method !== 'GET') throw Error('Unexpected mutation');
+			const path = new URL(url).pathname;
+			if (path.endsWith('/projects/1')) return Response.json({ data: { targetLanguageIds: ['de', 'nl-BE', 'hu', 'sv-SE'] } });
+			if (path.endsWith('/files')) return Response.json({ data: [
+				{ data: { id: 3, path: '/src/lib/i18n/locales/en.json' } },
+				{ data: { id: 4, path: '/docs/guide/grades.md' } },
+				{ data: { id: 5, path: '/docs/guide/retained.md', branchId: 1 } }
+			] });
+			if (path.endsWith('/files/3/languages/progress') || path.endsWith('/files/4/languages/progress')) {
+				const guide = path.includes('/files/4/');
+				return Response.json({ data: ['de', 'nl-BE', 'hu', 'sv-SE'].map(languageId => ({ data: {
+					languageId, phrases: { translated: guide && !${guidesComplete} ? 1 : 2, total: 2 }
+				} })) });
+			}
+			if (path.endsWith('/user')) return Response.json({ data: { id: 1 } });
+			if (path.endsWith('/ai/prompts')) return Response.json({ data: [{ data: { id: 2, name: 'Crag Stats pre-translate', action: 'pre_translate', aiModelId: 'gemini-4-hydrogen' } }] });
+			throw Error('Unexpected request');
+		};`;
+		const result = spawnSync(
+			process.execPath,
+			[
+				'--import',
+				`data:text/javascript,${encodeURIComponent(mock)}`,
+				fileURLToPath(new URL('../../../scripts/crowdin-topup.mjs', import.meta.url))
+			],
+			{
+				encoding: 'utf8',
+				timeout: 5000,
+				env: {
+					CROWDIN_PROJECT_ID: '1',
+					CROWDIN_PERSONAL_TOKEN: 'test-only',
+					CROWDIN_LANGUAGES: target,
+					CROWDIN_USAGE_CONFIRMED: String(confirmed)
+				}
+			}
+		);
+		expect(result.error).toBeUndefined();
+		expect(result.status, result.stderr).toBe(code);
+		expect(code === 0 ? result.stdout : result.stderr).toContain(expected);
+	});
+});
+
 describe('Crowdin CLI permission failures', () => {
 	it('stops when its selected file is complete even when the project is incomplete', () => {
 		const mock = `globalThis.fetch = async (url, options) => {

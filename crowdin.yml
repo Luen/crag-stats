@@ -20,8 +20,8 @@ preserve_hierarchy: true
 # continue being translated in Crowdin without generating unused files here.
 # ja, ko, pl, pt-PT, and zh-CN are exported ahead of registration so the sync downloads their
 # catalogues and guides (ja.json, ko.json, pl.json, pt.json, zh.json and docs/guide/<code>/);
-# the app ignores them until each locale is registered. skip_untranslated_strings means a
-# language with nothing translated yet (Korean, Portuguese) downloads an empty catalogue.
+# the app ignores them until each locale is registered. Belgian Dutch, Hungarian, and Swedish
+# are registered in Crowdin for a staggered rollout. Add each to exports when its rollout starts.
 export_languages: [de, fr, es-ES, it, ja, ko, pl, pt-PT, zh-CN]
 
 files:

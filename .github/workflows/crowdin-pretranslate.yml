@@ -9,11 +9,8 @@ name: Crowdin AI Pre-translate
 # allowance. Every entry in that rotation is a full Flash model; the Flash Lite tier has a much
 # larger allowance but translates ICU plurals, {placeholders}, and glossary terms less reliably.
 #
-# One language at a time. A day's rotation is enough for one catalogue, so the schedule spends it
-# on the next language that has not been shipped yet, and `ENABLED_LOCALES` in
-# src/lib/i18n/types.ts stays in step: add the language here, then switch it on in the app once it
-# is translated. Translating all targets at once splits the allowance and leaves every language
-# half-done.
+# One language per run. Staged targets need a manual usage confirmation and complete UI and
+# guide translations for existing targets and earlier entries in the rollout queue.
 #
 # It only ever pre-translates strings that are still untranslated, so it can be re-run freely
 # and will never overwrite an existing or human-reviewed translation.
@@ -29,9 +26,14 @@ on:
   workflow_dispatch:
     inputs:
       languages:
-        description: 'Comma-separated target languages (blank = ko)'
-        type: string
-        default: ''
+        description: 'Target language'
+        type: choice
+        default: ko
+        options: [ko, pt-PT, de, fr, es-ES, it, ja, pl, zh-CN, nl-BE, hu, sv-SE]
+      confirm_usage:
+        description: 'I confirmed Google AI Studio usage is available for this staged target'
+        type: boolean
+        default: false
       download:
         description: 'Pull translations and open a PR afterwards'
         type: boolean
@@ -67,10 +69,9 @@ jobs:
         env:
           CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
-          # Korean is next: its catalogue is untranslated, while Japanese, Polish, and Simplified
-          # Chinese are complete. Portuguese (pt-PT) follows once Korean is done. Add a language
-          # to ENABLED_LOCALES in src/lib/i18n/types.ts once it ships.
+          # Keep the scheduled run on Korean until the next rollout is explicitly started.
           CROWDIN_LANGUAGES: ${{ inputs.languages || 'ko' }}
+          CROWDIN_USAGE_CONFIRMED: ${{ inputs.confirm_usage && 'true' || 'false' }}
 
       - name: Pull translations and open a PR
         # Nothing new means nothing to download — skip rather than open an empty PR.

@@ -66,7 +66,7 @@ Google AI Studio's free tier meters requests **per day per model** (Requests Per
 
 `scripts/crowdin-topup.mjs` leverages this by rotating through models sequentially. When a pass adds 0 strings after waiting out the 65-second rate window, it patches the prompt to the next model via `PATCH /users/{userId}/ai/prompts/{promptId}` with `[{"op": "replace", "path": "/aiModelId", "value": model}]`.
 
-Because one day's rotation covers roughly one catalogue, `.github/workflows/crowdin-pretranslate.yml` pre-translates a single target language per scheduled run (`CROWDIN_LANGUAGES`, currently `ko`). Translating every target at once splits the allowance and leaves each language half-done, so the next language is added to that line and to `ENABLED_LOCALES` in `src/lib/i18n/types.ts` only once the previous one is shipped. Retired model ids must be removed rather than left as a fallback: a dead id costs a failed pass plus a 65-second retry before the rotation moves on.
+`.github/workflows/crowdin-pretranslate.yml` pre-translates one target per run and schedules Korean maintenance. Belgian Dutch, Hungarian, and Swedish are queued in that order. Starting a queued language requires confirming available Google AI Studio usage and completing the primary UI catalogue and guides for all existing and earlier queued languages. The rollout check uses file-level progress for those sources. Register the finished locale in `ENABLED_LOCALES` after review. Remove retired model IDs promptly to avoid a failed pass and a 65-second retry.
 
 ### Pre-Translation Prompt (`Crag Stats pre-translate`)
 
@@ -120,7 +120,7 @@ Crowdin flags projects where fewer than 20% of short strings have character limi
 
 ### The Linter Behaviour
 
-The Crowdin QA panel is a **dynamic background linter**, not a task backlog. It computes issues live across all translations on every page load. There is no manual "mark resolved" button; an issue clears only when the translation changes or the check category is adjusted.
+The Crowdin QA panel lists unresolved translation findings. Correct genuine errors in Crowdin. For a false positive, compare the translation to the source and approve the reviewed suggestion. For example, `4월` is the correct Korean label for April even when the number check flags it. Keep QA checks enabled.
 
 ### Avoid Common False-Positive Traps
 

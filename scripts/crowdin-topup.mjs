@@ -27,7 +27,8 @@
  *   CROWDIN_AI_PROMPT_NAME   (optional) pre-translate prompt to use
  *   CROWDIN_AI_PROMPT_ID     (optional) bypass the name lookup
  *   CROWDIN_SOURCE_FILE      (optional) source file path within the project
- *   CROWDIN_LANGUAGES        (optional) comma-separated targets; defaults to all
+ *   CROWDIN_LANGUAGES        (optional) a single target; defaults to ko
+ *   CROWDIN_USAGE_CONFIRMED  (optional) `true` confirms AI Studio usage for a staged target
  *   CROWDIN_MODELS           (optional) comma-separated model rotation order
  *   CROWDIN_TOPUP_BUDGET     (optional) wall-clock budget in seconds (default 3000)
  *
@@ -49,7 +50,9 @@ import {
 const BASE = 'https://api.crowdin.com/api/v2';
 
 const PROMPT_NAME = process.env.CROWDIN_AI_PROMPT_NAME || 'Crag Stats pre-translate';
-const SOURCE_FILE = process.env.CROWDIN_SOURCE_FILE || '/src/lib/i18n/locales/en.json';
+const CATALOGUE = '/src/lib/i18n/locales/en.json';
+const SOURCE_FILE = process.env.CROWDIN_SOURCE_FILE || CATALOGUE;
+const ROLLOUT_QUEUE = ['nl-BE', 'hu', 'sv-SE'];
 
 const POLL_INTERVAL_MS = 10_000;
 /** The AI Studio per-minute limit is a rolling 60 s window; a little over it lets it fully clear. */
@@ -219,14 +222,24 @@ async function switchToUsable(uid, promptId, rotation, start) {
 	return rotation.length;
 }
 
-async function resolveFileId() {
-	const body = requireOk(await call('GET', `/projects/${PROJECT}/files?limit=500`), 'file listing');
-	for (const item of body.data ?? []) {
-		if (item.data?.path === SOURCE_FILE) return item.data.id;
+async function sourceFiles() {
+	const files = [];
+	const limit = 500;
+	for (let offset = 0; ; offset += limit) {
+		const body = requireOk(
+			await call('GET', `/projects/${PROJECT}/files?limit=${limit}&offset=${offset}`),
+			'file listing'
+		);
+		const page = body.data ?? [];
+		files.push(...page.map(({ data }) => data));
+		if (page.length < limit) return files;
 	}
-	throw new CrowdinError(
-		`source file ${JSON.stringify(SOURCE_FILE)} not found in project ${PROJECT}`
-	);
+}
+
+function resolveFileId(files, path = SOURCE_FILE) {
+	const file = files.find((entry) => entry.path === path);
+	if (file) return file.id;
+	throw new CrowdinError(`source file ${JSON.stringify(path)} not found in project ${PROJECT}`);
 }
 
 function models() {
@@ -237,7 +250,7 @@ function models() {
 /** Progress for the selected source file only; other guides and branches are out of scope. */
 let progressByLanguage = new Map();
 
-async function refreshProgress(fileId) {
+async function readProgress(fileId) {
 	const body = requireOk(
 		await call('GET', `/projects/${PROJECT}/files/${fileId}/languages/progress?limit=100`),
 		'progress check'
@@ -251,8 +264,11 @@ async function refreshProgress(fileId) {
 			total: data.phrases?.total ?? 0
 		});
 	}
-	progressByLanguage = next;
 	return next;
+}
+
+async function refreshProgress(fileId) {
+	progressByLanguage = await readProgress(fileId);
 }
 
 function progressFor(language) {
@@ -261,11 +277,39 @@ function progressFor(language) {
 	return entry;
 }
 
-async function targetLanguages() {
-	const override = parseList(process.env.CROWDIN_LANGUAGES);
-	if (override.length > 0) return override;
-	const body = requireOk(await call('GET', `/projects/${PROJECT}`), 'project lookup');
-	return [...(body.data?.targetLanguageIds ?? [])];
+async function checkRollout(target, files) {
+	const position = ROLLOUT_QUEUE.indexOf(target);
+	if (position === -1) return;
+	if (process.env.CROWDIN_USAGE_CONFIRMED !== 'true') {
+		throw new CrowdinError(`confirm available Google AI Studio usage before starting ${target}`);
+	}
+
+	const project = requireOk(await call('GET', `/projects/${PROJECT}`), 'project lookup');
+	const staged = new Set(ROLLOUT_QUEUE.slice(position));
+	const prerequisites = (project.data?.targetLanguageIds ?? []).filter((id) => !staged.has(id));
+	const guideFiles = files.filter(
+		(file) => file.branchId == null && /^\/docs\/guide\/[^/]+\.md$/.test(file.path)
+	);
+	if (!project.data?.targetLanguageIds?.includes(target) || guideFiles.length === 0) {
+		throw new CrowdinError('Crowdin rollout requires the target and source guides in the project');
+	}
+	const incomplete = new Set();
+	const catalogue = resolveFileId(
+		files.filter((file) => file.branchId == null),
+		CATALOGUE
+	);
+	for (const fileId of [catalogue, ...guideFiles.map((file) => file.id)]) {
+		const progress = await readProgress(fileId);
+		for (const id of prerequisites) {
+			const counts = progress.get(id);
+			if (!counts || counts.translated < counts.total) incomplete.add(id);
+		}
+	}
+	if (incomplete.size > 0) {
+		throw new CrowdinError(
+			`finish the existing UI catalogues and guides before starting ${target}: ${[...incomplete].join(', ')}`
+		);
+	}
 }
 
 async function runPass(language, promptId, fileId, deadline) {
@@ -406,9 +450,13 @@ async function main() {
 	}
 
 	const deadline = Date.now() + BUDGET_MS;
+	const targets = parseList(process.env.CROWDIN_LANGUAGES || 'ko');
+	if (targets.length !== 1) throw new CrowdinError('select one Crowdin language per run');
+	const files = await sourceFiles();
+	await checkRollout(targets[0], files);
 	const uid = await userId();
 	const prompt = await resolvePrompt(uid);
-	const fileId = await resolveFileId();
+	const fileId = resolveFileId(files);
 	const rotation = models();
 	if (rotation.length === 0) {
 		console.error('the model rotation is empty; set CROWDIN_MODELS or use the defaults');
@@ -416,9 +464,7 @@ async function main() {
 	}
 
 	await refreshProgress(fileId);
-	const languages = sortLanguagesByProgress(
-		(await targetLanguages()).map((language) => progressFor(language))
-	);
+	const languages = sortLanguagesByProgress(targets.map((language) => progressFor(language)));
 
 	log(`prompt ${prompt.id} (${PROMPT_NAME}) | file ${fileId} (${SOURCE_FILE})`);
 	log(`languages ${languages.map((l) => l.languageId)} | rotation ${rotation}`);
