@@ -1,27 +1,27 @@
-# Solo climbing
+# 솔로 클라이밍
 
-The **Solo climbing** card counts your solo ascents by type, plus every ascent you logged without a partner.
+**솔로 클라이밍** 카드는 유형별 솔로 등반 횟수와 파트너 없이 기록한 모든 등반 횟수를 집계합니다.
 
-## What counts as which kind of solo
+## 유형별 솔로 구분 기준
 
-It follows how theCrag records your tick ([theCrag tick types](https://www.thecrag.com/en/article/ticktypes)):
+이는 theCrag에서 틱을 기록하는 방식을 따릅니다([theCrag 틱 유형](https://www.thecrag.com/en/article/ticktypes)):
 
-| On the card     | What you logged on theCrag                                                                               |
-| --------------- | -------------------------------------------------------------------------------------------------------- |
-| Top-rope solo   | The **Roped Solo** tick: you top-roped the route by yourself, self-belaying on a rope set up from above. |
-| Lead solo       | The **Lead solo** tick: you led the route with a lead-solo device, the rope anchored at the bottom.      |
-| Free solo       | The **Free solo** climbing style, with any tick (onsight, flash, red point…): no rope at all.            |
-| Deep water solo | The **Deep water solo** climbing style.                                                                  |
-| Aid solo        | The **Aid solo** tick.                                                                                   |
+| 카드 표시 항목 | theCrag에 기록된 내용                                                       |
+| -------- | --------------------------------------------------------------------- |
+| 톱로프 솔로   | **Roped Solo** 틱: 상부에 설치된 로프에 셀프 빌레이를 하여 혼자 톱로프로 등반한 경우입니다.           |
+| 리드 솔로    | **Lead solo** 틱: 하부에 로프를 고정하고 리드 솔로 장비를 사용하여 선등한 경우입니다.               |
+| 프리 솔로    | 어떠한 틱(온사이트, 플래시, 레드포인트 등)이든 로프를 전혀 사용하지 않는 **Free solo** 클라이밍 스타일입니다. |
+| 딥 워터 솔로  | **Deep water solo** 클라이밍 스타일입니다.                                      |
+| 에이드 솔로   | **Aid solo** 틱입니다.                                                    |
 
-For each kind you see how many ascents and sends, the years they span, and your **hardest send**. That uses the grade you climbed, so a partial multipitch counts at the hardest pitch. Routes use Ewbank and boulders use V-grades, and they're never compared with each other. When a kind has both, the hardest route is shown.
+각 유형별로 완등 횟수 및 총 등반 횟수, 활동 기간, 그리고 **최고 난이도 완등** 기록을 확인할 수 있습니다. 이는 직접 등반한 난이도를 기준으로 하므로, 멀티피치 일부를 등반한 경우 가장 어려운 피치의 난이도로 집계됩니다. 루트는 Ewbank 체계를, 볼더링은 V-그레이드를 사용하며, 이 둘은 서로 비교되지 않습니다. 한 유형에 두 종류가 모두 있는 경우, 가장 어려운 루트가 표시됩니다.
 
-## No partner tagged
+## 파트너 태그 없음
 
-The last line counts ascents with nobody in theCrag's **With** field, and how many were sends. That's not the same as soloing. It also includes days you climbed with someone but didn't tag them, and indoor sessions. It's a rough measure of how often you climb without logging a partner, and it includes your roped and free solos.
+마지막 줄은 theCrag의 **With** 항목에 파트너가 입력되지 않은 등반 횟수와 그 중 완등 횟수를 집계합니다. 이는 솔로 등반과 동일하지 않습니다. 누군가와 함께 등반했으나 파트너로 태그하지 않은 날이나 실내 암장 세션도 포함됩니다. 이는 파트너를 기록하지 않고 등반한 빈도를 대략적으로 나타내며, 로프 솔로 및 프리 솔로도 포함됩니다.
 
-## First rope-solo badges
+## 첫 로프 솔로 뱃지
 
-Successful **Lead solo** and **Roped Solo / Top rope solo** ascents unlock separate first-event badges. The card and badges share normalization of explicit solo ticks, including the documented `leadsolo` and `ropedsolo` identifiers and ordinary case/spacing/separator variants. Original provider tick text is retained. The card can count an explicitly classified ascent without a send, but the badges require successful completion and a valid calendar date. See [Badges](/docs/badges).
+성공적인 **Lead solo** 및 **Roped Solo / Top rope solo** 등반은 각각 별도의 첫 달성 뱃지를 해제합니다. 카드와 뱃지는 문서화된 `leadsolo` 및 `ropedsolo` 식별자와 대소문자/공백/구분자 변형을 포함하여 명시적인 솔로 틱의 정규화 방식을 공유합니다. 제공자의 원본 틱 텍스트는 유지됩니다. 카드는 완등이 아니더라도 명시적으로 분류된 등반을 집계할 수 있지만, 뱃지는 성공적인 완등과 유효한 날짜 기록이 필요합니다. [뱃지](/docs/badges) 항목을 참조하세요.
 
-Click a solo-type card to open all matching ascents in the logbook, including attempts. The Solo type filter stays selected when you sort, paginate, or change other filters. The hardest-send link still opens that individual climb on theCrag.
+솔로 유형 카드를 클릭하면 시도를 포함하여 일치하는 모든 등반 기록이 로그북에 열립니다. 솔로 유형 필터는 정렬, 페이지 이동 또는 다른 필터를 변경해도 선택 상태가 유지됩니다. 최고 난이도 완등 링크를 클릭하면 여전히 theCrag에서 해당 개별 등반 페이지가 열립니다.

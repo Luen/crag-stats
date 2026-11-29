@@ -1,37 +1,37 @@
 # CPR (Climber Performance Rating)
 
-**CPR** is theCrag's rating of your climbing ability. Crag Stats shows a CPR timeline for **sport**, **trad** and **boulder** separately, as theCrag does, because the three disciplines rate very differently.
+O **CPR** é a classificação do theCrag para a sua capacidade de escalada. O Crag Stats mostra uma cronologia do CPR para **desportiva**, **tradicional** e **boulder** separadamente, tal como o theCrag faz, porque as três modalidades são classificadas de forma muito diferente.
 
-## How theCrag calculates CPR
+## Como o theCrag calcula o CPR
 
-theCrag built CPR from a statistical analysis of around a million ticks. The main ideas:
+theCrag desenvolveu o CPR através de uma análise estatística de cerca de um milhão de registos. As ideias principais:
 
-- **Each grade is about 5× harder than the one below** (power factor _P_ = 5 on the Ewbank scale). Every unique route you've done adds roughly _P_ to the power of its grade to a total. The total is turned back into a grade with a base-5 logarithm. So five ascents of a grade are worth about the same as one ascent of the next grade up.
-- **Tick shifts.** How you climbed matters. Ticks are shifted by a grade offset before scoring. For example, sport climbers red point about **2.1 grades** harder than they onsight, and on trad a pink point is about **0.8 grades** easier than a red point. Offsets are worked out separately for sport, trad and boulder.
-- **Solidifying a grade.** One tick at a new grade could be a soft route or a fluke. Your _grade_ rises only after about **three** ticks at it, but every ascent still adds to the rating.
-- **Decay.** If you stop climbing, CPR drops by about **0.7 Ewbank grades per year** (roughly three quarters of a grade).
-- **Repeats** of a route only count once (the best tick), and the route's assigned grade is used rather than your personal opinion.
+- **Cada grau é cerca de 5× mais difícil do que o anterior** (fator de potência _P_ = 5 na escala Ewbank). Cada via única que completou adiciona aproximadamente _P_ elevado à potência do seu grau a um total. O total é convertido novamente num grau através de um logaritmo de base 5. Assim, cinco ascensões de um determinado grau valem sensivelmente o mesmo que uma ascensão do grau seguinte.
+- **Ajustes de registo.** A forma como escalou é importante. Antes de calcular a pontuação, aplica-se um ajuste de grau a cada registo. Por exemplo, na escalada desportiva os escaladores fazem red point cerca de **2.1 graus** acima do seu nível à vista, e em tradicional um pink point é cerca de **0.8 graus** mais fácil que um red point. Os desvios são calculados separadamente para desportiva, tradicional e boulder.
+- **Solidificar um grau.** Um único registo num novo grau pode ser uma via generosa ou sorte. O seu _grau_ sobe apenas após cerca de **três** registos no mesmo, mas cada ascensão continua a somar para a classificação.
+- **Declínio.** Se parar de escalar, o CPR desce cerca de **0.7 graus Ewbank por ano** (aproximadamente três quartos de um grau).
+- As **repetições** de uma via contam apenas uma vez (o melhor registo), e é utilizado o grau atribuído à via em vez da sua opinião pessoal.
 
-theCrag keeps a decayed and an undecayed rating for each of sport, trad and boulder.
+theCrag mantém duas classificações para escalada desportiva, tradicional e boulder: uma que diminui com o tempo e outra que se mantém.
 
-## Where Crag Stats gets it
+## De onde o Crag Stats obtém os dados
 
-- **From theCrag's API (preferred).** When you sync with a supporter API key, each ascent can carry theCrag's own CPR values. If enough of your ascents in a discipline have them (at least 3, and at least 20% of that discipline's ascents), the timeline uses **theCrag's decayed CPR**, labelled _theCrag CPR_.
-- **Approximate model (fallback).** Otherwise Crag Stats calculates its own CPR, labelled _Approx._ It uses the same ideas: _P_ = 5, the best tick per route, tick shifts and 0.7 grades/year decay. The tick shifts are estimates, for example sport onsight +2.1, flash +1.4, red point 0, pink point −0.5, attempts −3. **It is not a copy of theCrag's proprietary implementation**, so expect small differences.
+- **Da API do theCrag (preferencial).** Quando sincroniza com uma chave de API de apoiante, cada ascensão pode conter os valores de CPR do próprio theCrag. Se um número suficiente das suas ascensões numa modalidade os tiver (pelo menos 3, e pelo menos 20% das ascensões dessa modalidade), a cronologia utiliza o **CPR com declínio do theCrag**, identificado como _theCrag CPR_.
+- **Modelo aproximado (alternativa).** Caso contrário, o Crag Stats calcula o seu próprio CPR, identificado como _Aprox._ Utiliza os mesmos princípios: _P_ = 5, o melhor registo por via, ajustes de registo e um declínio de 0.7 graus/ano. Os ajustes de registo são estimativas, por exemplo: desportiva à vista +2.1, flash +1.4, red point 0, pink point −0.5, tentativas −3. **Não é uma cópia da implementação proprietária do theCrag**, por isso conte com pequenas diferenças.
 
-## Reading the timeline
+## Como ler a cronologia
 
-- Each **column** is one quarter of a year.
-- **Candles** show the range of grades you climbed with each tick type in that quarter. As on theCrag, the purest tick sits on top: onsight green, flash yellow, red point red, pink point pink, send/clean blue, attempts grey.
-- The **black line** is your CPR over time. A ring marks your **peak**, and a hollow dot your **current** rating.
-- The **coloured background** shows the grade bands (Beginner → Elite) at their real grade boundaries.
-- **Bars** underneath show how many ascents you logged that quarter. Click one to open those ascents in the logbook.
-- A **dashed divider** with **⋯** on the time axis marks a gap of more than one quarter.
-- **Show empty quarters** gives every quarter its own column between your first and last logged quarter. Quarters with no ascents stay empty and **break the black line**, so a long layoff no longer reads as steady progress. The chart scrolls sideways when the extra columns need more room. Leave it unticked to keep the compact view, where only quarters with ascents get a column.
+- Cada **coluna** representa um trimestre.
+- As **velas** mostram o intervalo de graus escalados nesse trimestre para cada tipo de registo. Tal como no theCrag, o registo mais puro fica no topo: à vista verde, flash amarelo, red point vermelho, pink point rosa, encadeado/limpo azul, tentativas cinzento.
+- A **linha preta** representa o seu CPR ao longo do tempo. Um círculo marca o seu **pico** e um ponto vazio a sua classificação **atual**.
+- O **fundo colorido** mostra as faixas de nível (Iniciante → Elite) nos seus limites de grau reais.
+- As **barras** por baixo mostram quantas ascensões registou nesse trimestre. Clique numa delas para abrir essas ascensões na caderneta.
+- Uma **divisória tracejada** com **⋯** no eixo do tempo marca um intervalo de mais de um trimestre.
+- **Mostrar trimestres vazios** atribui a cada trimestre a sua própria coluna entre o seu primeiro e o seu último registo. Os trimestres sem ascensões permanecem vazios e **quebram a linha preta**, para que uma paragem longa não seja interpretada como um progresso constante. O gráfico desliza lateralmente quando as colunas extra precisam de mais espaço. Deixe a opção desmarcada para manter a vista compacta, onde apenas os trimestres com ascensões têm uma coluna.
 
-theCrag notes that a **grey top** above the line (failed attempts at a higher grade) often comes just before a jump up a grade.
+theCrag observa que um **topo cinzento** acima da linha (tentativas falhadas num grau superior) aparece muitas vezes pouco antes de uma subida de grau.
 
-## Sources
+## Fontes
 
 - theCrag: [Climber Performance Rating (CPR)](https://www.thecrag.com/en/article/cpr)
-- theCrag: [CPR timeline explained](https://www.thecrag.com/en/article/cprtimeline)
+- theCrag: [Explicação da cronologia do CPR](https://www.thecrag.com/en/article/cprtimeline)

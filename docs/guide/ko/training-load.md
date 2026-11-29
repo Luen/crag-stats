@@ -1,63 +1,63 @@
-# Training load
+# 훈련 부하
 
-The **Training load** card (and the dedicated [`/training-load`](/training-load) page) estimates how hard you've been climbing recently compared with what your body is used to. A quick increase is when finger and shoulder injuries most often happen. The dashboard card summarises the newest 12 weeks; the page shows 26 weeks plus a 28-day daily load strip.
+**훈련 부하** 카드(및 전용 [`/training-load`](/training-load) 페이지)는 신체가 평소 적응된 수준과 비교해 최근 얼마나 강도 높게 등반했는지 추정합니다. 부하가 급격히 증가할 때 손가락과 어깨 부상이 가장 자주 발생합니다. 대시보드 카드는 최근 12주를 요약해 주며, 전용 페이지에서는 26주 기록과 함께 28일 일일 부하 스트립을 확인할 수 있습니다.
 
-## 1. Load per ascent
+## 1. 등반당 부하
 
-Each ascent gets a load score:
+각 등반에는 부하 점수가 부여됩니다:
 
-> **load = 10 × intensity × style factor**
+> **부하 = 10 × 강도 × 스타일 계수**
 
-**Intensity** compares the ascent's grade with your **hardest send of the last 12 months** in the same discipline. Routes are compared on Ewbank and boulders on the V-scale.
+**강도**는 해당 등반의 등급을 같은 종목에서 기록한 **최근 12개월 최고 완등** 등급과 비교합니다. 루트는 Ewbank 등급으로, 볼더는 V-스케일로 비교합니다.
 
-| Grade compared with your 12-month max                      | Intensity |
-| ---------------------------------------------------------- | --------- |
-| At your max                                                | 1.0       |
-| 2 Ewbank grades (1 V-grade) below                          | 0.5       |
-| 4 Ewbank grades (2 V-grades) below                         | 0.25      |
-| Above your max (a new high)                                | up to 1.5 |
-| Working an ungraded route or a theCrag Project (see below) | 1.0       |
-| Ungraded send, or no sends in 12 months                    | 0.3       |
+| 최근 12개월 최고 등급 대비 차이                 | 강도     |
+| ----------------------------------- | ------ |
+| 최고 등급과 동일                           | 1.0    |
+| Ewbank 2등급(V-등급 1단계) 아래             | 0.5    |
+| Ewbank 4등급(V-등급 2단계) 아래             | 0.25   |
+| 최고 등급 초과 (신기록)                      | 최대 1.5 |
+| 무등급 루트 또는 theCrag 프로젝트 작업 중 (아래 참조) | 1.0    |
+| 무등급 완등 또는 12개월 내 완등 없음              | 0.3    |
 
-Climbing near your limit counts much more than mileage well below it. A day of ten easy routes and a day spent on one project can come out similar.
+한계에 가까운 등반은 그보다 훨씬 낮은 난이도를 많이 등반하는 것보다 훨씬 크게 반영됩니다. 쉬운 루트 열 개를 등반한 날과 프로젝트 하나에 매달린 날의 점수가 비슷하게 나올 수 있습니다.
 
-**Ungraded and flagged projects:** an attempt, hang-dog or other unsent tick on a route with **no grade**, or on a route theCrag marks with the **Project** flag (from the optional route-info import), is treated as climbing **at your max**. Ungraded routes you keep working are usually new lines near your limit; the flag is the definite case when we have it. The same attempts also count towards the near-limit share. If you gave the tick a grade yourself on theCrag, that grade is used instead. An ungraded _send_ still counts as light (0.3), since an unnamed easy route shouldn't look like a limit day.
+**무등급 및 프로젝트 표시 루트:** **등급이 없는** 루트나 theCrag에 **Project** 플래그가 표시된 루트(선택적 루트 정보 가져오기 기능 사용 시)에서의 시도, 행독 또는 기타 미완등 기록은 **최고 등급 수준**의 등반으로 처리됩니다. 계속 작업하는 무등급 루트는 대개 본인의 한계 수준에 가까운 새 라인이며, 해당 플래그가 있는 경우는 확실한 프로젝트로 간주됩니다. 동일한 시도 기록은 한계 근접 비율에도 포함됩니다. theCrag에서 해당 기록에 직접 등급을 입력한 경우에는 그 등급이 대신 사용됩니다. 이름 없는 쉬운 루트가 한계 등반일처럼 보이지 않도록, 무등급 _완등_은 여전히 가벼운 부하(0.3)로 계산됩니다.
 
-**Style factor:** a lead send is 1.0. Attempts and hang-dogs are 0.8, because working a route is still real effort. Top-roping or seconding is 0.8× on top of that.
+**스타일 계수:** 리드 완등은 1.0입니다. 시도와 행독은 루트를 작업하는 것 역시 실질적인 운동량이므로 0.8입니다. 톱로핑이나 세컨드 등반에는 여기에 추가로 0.8×가 곱해집니다.
 
-## 2. Fatigue and fitness
+## 2. 피로도와 체력
 
-Daily loads are averaged two ways, both weighted towards recent days:
+일일 부하는 최근 날짜에 더 높은 가중치를 두는 두 가지 방식으로 평균을 냅니다:
 
-- **Fatigue (acute):** a 7-day exponentially weighted average.
-- **Fitness (chronic):** a 28-day exponentially weighted average.
+- **피로도(급성):** 7일 지수 가중 평균입니다.
+- **체력(만성):** 28일 지수 가중 평균입니다.
 
-## 3. Acute : chronic ratio
+## 3. 급성 : 만성 비율
 
-**ratio = fatigue ÷ fitness**
+**비율 = 피로도 ÷ 체력**
 
-| Ratio     | Status      | Meaning                                                    |
-| --------- | ----------- | ---------------------------------------------------------- |
-| —         | Resting     | Nothing logged recently                                    |
-| < 0.8     | Below usual | Lighter than normal: fresh, tapering, or losing fitness    |
-| 0.8 – 1.3 | Sweet spot  | In line with what you're used to                           |
-| 1.3 – 1.5 | Ramping up  | Climbing more than usual; keep an eye on recovery          |
-| > 1.5     | Spike       | A big jump; the zone most associated with overuse injuries |
+| 비율        | 상태      | 의미                                |
+| --------- | ------- | --------------------------------- |
+| —         | 휴식 중    | 최근 기록된 등반 없음                      |
+| < 0.8     | 평소보다 낮음 | 평소보다 가벼움: 컨디션 양호, 테이퍼링 중 또는 체력 저하 |
+| 0.8 – 1.3 | 적정 구간   | 평소 적응된 수준과 일치함                    |
+| 1.3 – 1.5 | 부하 증가 중 | 평소보다 많이 등반 중; 회복 상태에 유의 필요        |
+| > 1.5     | 급증      | 큰 폭의 증가; 과사용 부상과 가장 밀접한 구간        |
 
-These bands come from the acute:chronic workload ratio used in sports science and climbing coaching. Treat them as a nudge, not a diagnosis.
+이 구간 기준은 스포츠 과학과 클라이밍 코칭에서 사용되는 급성:만성 작업부하 비율에서 유래했습니다. 진단이 아니라 참고용 신호로 받아들이세요.
 
-## Also on the card / page
+## 카드 및 페이지의 추가 정보
 
-- **Weekly load:** the total load for each week (12 on the card, 26 on the page). The current week is the highlighted bar.
-- **Daily load (page):** the last 28 days of intensity-weighted load, including rest days.
-- **Near-limit sends · 28d:** sends in the last 28 days within 2 Ewbank grades (1 V-grade) of your 12-month max.
-- **Near-limit share:** the percentage of the last 28 days' graded ascents that were near your limit. A high share over several weeks means a lot of limit climbing; consider deload weeks.
-- **Last 7 / 28 days:** ascents, sends, active and rest days, height climbed and send rate.
+- **주간 부하:** 각 주의 총 부하입니다(카드에서는 12주, 페이지에서는 26주 표시). 이번 주는 강조된 막대로 표시됩니다.
+- **일일 부하(페이지):** 휴식일을 포함한 최근 28일간의 강도 가중 부하입니다.
+- **한계 근접 완등 · 28일:** 최근 28일 동안 12개월 최고 등급 기준 Ewbank 2등급(V-등급 1단계) 이내의 완등 수입니다.
+- **한계 근접 비율:** 최근 28일간의 등급이 있는 등반 중 한계 수준에 가까운 등반이 차지하는 비율입니다. 여러 주에 걸쳐 비율이 높다면 한계 등반이 많다는 뜻이므로, 훈련 부하를 줄이는 주간을 고려해 보세요.
+- **최근 7일 / 28일:** 등반 수, 완등 수, 활동일 및 휴식일, 등반 고도 및 완등률입니다.
 
-## Caveats
+## 주의사항
 
-- **Only what you log counts.** Gym sessions, hangboarding and other training you don't log are invisible.
-- **Grades are noisy**, and a soft or sandbagged route skews intensity.
-- **The ratio needs history.** With fewer than a few weeks of logs, "fitness" is low and the ratio jumps around.
+- **기록한 내용만 반영됩니다.** 기록하지 않은 실내 암장 세션, 행보드 훈련 및 기타 트레이닝은 집계되지 않습니다.
+- **등급에는 편차가 있으며**, 후하거나 짠 등급의 루트는 강도 수치를 왜곡할 수 있습니다.
+- **비율 계산에는 누적 기록이 필요합니다.** 기록이 몇 주 미만이면 "체력" 수치가 낮아 비율이 크게 요동칩니다.
 
-For Project routes, a personal grade must come from the ascent or a climbed pitch (or the CSV Ascent Grade field). An effective grade copied from the route is only a fallback, so it does not disable the at-max Project assumption.
+Project 루트의 경우, 개인 등급은 등반 기록이나 등반한 피치(또는 CSV의 Ascent Grade 필드)에서 가져와야 합니다. 루트에서 복사된 유효 등급은 보조 수단일 뿐이므로, 프로젝트의 최고 등급 가정을 비활성화하지 않습니다.

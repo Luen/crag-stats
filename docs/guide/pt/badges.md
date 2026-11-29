@@ -1,110 +1,103 @@
 # Badges
 
-Most badges celebrate climbing milestones: your first session or send, ascent totals, grades and more. These use the dates of the relevant climbs in your logbook. Importing an older climb can therefore move a climbing milestone earlier.
+A maioria dos badges celebra marcos na escalada: o seu primeiro treino ou encadeamento, totais de ascensões, graus e muito mais. Estes utilizam as datas das escaladas relevantes no seu livro de registos. Importar uma escalada mais antiga pode, portanto, antecipar um marco de escalada.
 
-**First Moves** celebrates bringing your logbook into Crag Stats. Its date is the first successful import or sync containing at least one ascent, and its count is saved with that import. Later syncs and imported older climbs do not move it. It has no link to an individual climb. Import timestamps use the site's display time zone.
+**Primeiros Movimentos** celebra a integração do seu livro de registos no Crag Stats. A sua data corresponde à primeira importação ou sincronização bem-sucedida que contenha pelo menos uma ascensão, e a sua contagem é guardada com essa importação. Sincronizações posteriores e importações de escaladas mais antigas não a alteram. Não possui ligação a uma escalada individual. Os carimbos temporais de importação utilizam o fuso horário de exibição do site.
 
-If an older database has no saved import date, the next successful non-empty import supplies it. Existing saved dates are preserved.
+Se uma base de dados mais antiga não tiver uma data de importação guardada, a próxima importação bem-sucedida que não esteja vazia irá fornecê-la. As datas guardadas existentes são preservadas.
 
-Wiping local data resets this milestone along with the logbook; the next successful non-empty import starts a new one.
+Limpar os dados locais redefine este marco juntamente com o livro de registos; a próxima importação bem-sucedida e não vazia iniciará um novo.
 
-## Order
+## Ordem
 
-Earned badges are listed by the climb that earned them, most recent first. The dashboard card shows the latest eight. Badges earned on the same day keep their gallery order. First Moves and the community-ascent estimates are not tied to a climb, so they come after every climb-dated badge.
+Os badges obtidos são listados pela escalada que os rendeu, começando pela mais recente. O cartão do painel mostra os últimos oito. Os badges obtidos no mesmo dia mantêm a sua ordem na galeria. O badge Primeiros Movimentos e as estimativas de ascensão da comunidade não estão associados a uma escalada, pelo que aparecem depois de todos os badges com data de escalada.
 
-## Counted tick types
+## Tipos de registos contabilizados
 
-The **Counted tick types** setting in Settings → Display & visibility decides which of your logged ascents each badge follows. See [Tick types](/docs/tick-types) for the setting itself.
+A definição **Tipos de registos contabilizados** em Definições → Visualização e visibilidade decide quais das suas ascensões registadas cada badge segue. Consulte [Tipos de registo](/docs/tick-types) para obter informações sobre a definição em si.
 
-- Tick types set to **Projects & goals only** are out of headline ascents and dashboard totals, but they still earn badges: **Persistence Pays**, the consecutive-day streaks, **Multipitch Day**, **Travel Week**, the height milestones, and other activity badges all keep counting them. Height milestones therefore keep growing from working burns even though your ascent totals stay lean.
-- Tick types set to **Hide** earn nothing: those ascents are excluded from badges as well as every other analytic.
+- Tipos de registos configurados como **Apenas projetos e objetivos** ficam fora das ascensões principais e dos totais do painel, mas continuam a ganhar badges: **A Persistência Compensa**, as sequências de dias consecutivos, **Dia de Várias Enfiadas**, **Semana de Viagem**, os marcos de altura e outros badges de atividade continuam a contabilizá-los. Os marcos de altura, portanto, continuam a crescer a partir de entradas de projeto, mesmo que os seus totais de ascensões permaneçam baixos.
+- Tipos de registos configurados como **Ocultar** não ganham nada: essas ascensões são excluídas tanto dos badges como de qualquer outra análise.
 
-The distinction is deliberate. Headline totals filter what you send, while badges describe what you did — a working burn is still a day on the rock, and it still counts towards the badges that celebrate that. If a badge you expect has not appeared, check whether its tick type is hidden rather than merely out of the totals.
+A distinção é deliberada. Os totais principais filtram o que encadeou, enquanto os badges descrevem o que fez — uma entrada de projeto continua a ser um dia na rocha e continua a contar para os badges que celebram isso. Se um badge que espera não apareceu, verifique se o seu tipo de registo está oculto em vez de estar apenas fora dos totais.
 
-## Distance climbed
+## Distância escalada
 
-Height badges count the total height of your logged climbs: 1, 5, 10, 20, 50, 100, and 150 km. Each one is dated by the climb that takes your running total past the mark. **250m Day** instead sums the height climbed on a single calendar day.
+Os badges de altura contam a altura total das suas escaladas registadas: 1, 5, 10, 20, 50, 100 e 150 km. Cada um é datado pela escalada que faz o seu total acumulado ultrapassar a marca. O badge **Dia de 250m**, em vez disso, soma a altura escalada num único dia do calendário.
 
-Badge thresholds are defined in metric and never change with the display-unit setting. Only the wording converts: with imperial units selected, **1 km climbed** reads in miles and **250m Day** reads in feet. The same climbs earn exactly the same badges in either unit system. See [Display settings](/docs/display-settings).
+Os limites dos badges são definidos no sistema métrico e nunca mudam com a definição da unidade de visualização. Apenas o texto é convertido: com as unidades imperiais selecionadas, **1 km escalado** lê-se em milhas e **Dia de 250m** lê-se em pés. As mesmas escaladas rendem exatamente os mesmos badges em qualquer sistema de unidades. Consulte [Definições de visualização](/docs/display-settings).
 
-## Weather
+## Clima
 
-**Heat Wave**, **Freeze Frame**, **Rain Check**, **Climbing in the Snow**, **Blown Away**, **Bluebird**, **Sticky**, **Storm Send**, and **Four Seasons** need the optional outdoor weather cache (`WEATHER_IMPORT`). See [Weather](/docs/weather). Until those days are fetched, the badges stay locked. **Storm Send** requires a successful send on a heavy-rain day; attempts alone do not count.
+**Onda de Calor**, **Quadro Congelado**, **Pausa pela Chuva**, **Escalar na Neve**, **Levado pelo Vento**, **Céu Azul**, **Aderência**, **Encadeamento na Tempestade** e **Quatro Estações** necessitam da cache opcional de meteorologia exterior (`WEATHER_IMPORT`). Consulte [Clima](/docs/weather). Até que esses dias sejam obtidos, os badges permanecem bloqueados. **Encadeamento na Tempestade** requer um encadeamento bem-sucedido num dia de chuva forte; apenas as tentativas não contam.
 
-## Almost there
+## Quase lá
 
-On the full **[Badges](/badges)** page, **Almost there** lists up to three locked badges that are closest to completion. Only **countable** thresholds qualify (ascent totals, height, grade-band sends, FA/FFA counts, routes set, and similar). One-shot badges such as holiday days, weather days or First Moves are excluded. Progress is ranked by percent of the target (capped below 100% until earned), then by smaller targets when percentages tie. The dashboard badges card still shows recent earned badges only.
+Na página completa de **[Badges](/badges)**, a secção **Quase lá** lista até três badges bloqueados que estão mais próximos de serem concluídos. Apenas limites **contabilizáveis** se qualificam (totais de ascensões, altura, encadeamentos por faixa de grau, contagens de FA/FFA, rotas abertas e semelhantes). Badges de oportunidade única, como dias feriados, dias meteorológicos ou Primeiros Movimentos, estão excluídos. O progresso é classificado pela percentagem do objetivo (limitado a 100% até ser obtido) e, em seguida, por objetivos menores em caso de empate nas percentagens. O cartão de badges do painel continua a mostrar apenas os badges obtidos recentemente.
 
-## Partners, multipitch and travel
+## Parceiros, várias enfiadas e viagens
 
-These four badges use fields already in your logbook and are dated by the climb that completes them:
+Estes quatro badges utilizam campos que já constam no seu livro de registos e são datados pela escalada que os completa:
 
-| Badge                | Rule                                                                                                                                                                                                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Crowded Belay**    | One ascent lists 3 or more different partners (names are matched ignoring case).                                                                                                                                                           |
-| **Multipitch Day**   | You send 3 or more pitches in one calendar day: pitch ranges and lists are expanded and deduplicated per route/day. Whole-route and individual-pitch logs do not double-count. When cached API pitch ticks exist, only sent pitches count. |
-| **Travel Week**      | You log climbs at 4 different outdoor crags within any 7 consecutive days. Gyms and unknown crags do not count.                                                                                                                            |
-| **Persistence Pays** | You send a route for the first time after logging it on 4 or more different days (attempts included). Repeating a route you already sent does not count.                                                                                   |
+| Badge                       | Regra                                                                                                                                                                                                                                                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Parada Cheia**            | Uma ascensão lista 3 ou mais parceiros diferentes (os nomes são comparados ignorando maiúsculas e minúsculas).                                                                                                                                                                                                     |
+| **Dia de Várias Enfiadas**  | Encadeia 3 ou mais enfiadas num dia do calendário: os intervalos e listas de enfiadas são expandidos e os duplicados removidos por rota/dia. Registos da rota completa e de enfiadas individuais não contam duas vezes. Quando existem registos de enfiadas da API em cache, apenas as enfiadas encadeadas contam. |
+| **Semana de Viagem**        | Regista escaladas em 4 falésias naturais diferentes num período de 7 dias consecutivos. Ginásios e falésias desconhecidas não contam.                                                                                                                                                                              |
+| **A Persistência Compensa** | Encadeia uma rota pela primeira vez após registá-la em 4 ou mais dias diferentes (tentativas incluídas). Repetir uma rota que já encadeou não conta.                                                                                                                                                               |
 
-They are one-shot badges, so they do not appear in **Almost there**.
+São badges de oportunidade única, por isso não aparecem em **Quase lá**.
 
-## Repeats and new routes
+## Repetições e novas rotas
 
-These badges share the rules of the [Repeats vs new routes](/docs/repeats) card. Routes are matched by their theCrag route ID, attempts count, and each badge is dated by the climb that completes it.
+Estes badges partilham as regras do cartão [Repetições vs novas rotas](/docs/repeats). As rotas são associadas pelo seu ID de rota do theCrag, as tentativas contam e cada badge é datado pela escalada que o completa.
 
-| Badge                  | Rule                                                                                                          |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
-| **Explorer**           | Ascents logged on 50 different routes.                                                                        |
-| **Wanderer**           | Ascents logged on 100 different routes.                                                                       |
-| **Route Collector**    | Ascents logged on 250 different routes.                                                                       |
-| **Guidebook Explorer** | Ascents logged on 500 different routes.                                                                       |
-| **Old Faithful**       | One route climbed on 10 different days. Several ascents on one day count once.                                |
-| **Home Turf**          | 25 repeat ascents (any day after a route's first logged day) on routes at one crag. First visits don't count. |
+| Badge                     | Regra                                                                                                                                         |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Explorador**            | Ascensões registadas em 50 rotas diferentes.                                                                                                  |
+| **Viajante**              | Ascensões registadas em 100 rotas diferentes.                                                                                                 |
+| **Colecionador de Rotas** | Ascensões registadas em 250 rotas diferentes.                                                                                                 |
+| **Explorador de Guia**    | Ascensões registadas em 500 rotas diferentes.                                                                                                 |
+| **Velho Fiel**            | Uma rota escalada em 10 dias diferentes. Várias ascensões no mesmo dia contam como uma só.                                                    |
+| **Território Conhecido**  | 25 ascensões repetidas (qualquer dia após o primeiro dia registado de uma rota) em rotas numa mesma falésia. As primeiras visitas não contam. |
 
-All six are countable, so they can appear in **Almost there**.
+Todos os seis são contabilizáveis, pelo que podem aparecer no **Quase lá**.
 
-## Summer Sun Face
+## Face ao Sol de Verão
 
-Log an outdoor climb on an equator-facing route in local meteorological summer: N/NE/NW during December–February in the southern hemisphere, or S/SE/SW during June–August in the northern hemisphere. This conservative version covers absolute latitudes from 25° up to (but not including) 60°. Attempts count as logged climbs, as with weather-day badges. The badge unlocks once on the earliest qualifying day and has no Almost there counter.
+Regista uma escalada no exterior numa rota voltada para o equador no verão meteorológico local: N/NE/NO durante dezembro–fevereiro no hemisfério sul, ou S/SE/SO durante junho–agosto no hemisfério norte. Esta versão conservadora cobre latitudes absolutas de 25° até (mas não incluindo) 60°. As tentativas contam como escaladas registadas, tal como nos badges de dias meteorológicos. O badge é desbloqueado uma vez no primeiro dia de qualificação e não possui contador no Quase lá.
 
-Use the route's own sun/aspect tags first. When it has no exposure tags of its own, tags inherited from its **immediate parent** (for example its sector, cliff or boulder) can fill in. The cached tag's source ID must match that exact parent. Tags from higher ancestors, unknown sources and broad geographic areas never fill in. A route's own exposure tags take priority even when the parent says something different; unknown or conflicting route directions do not trigger a parent fallback.
+Utilize primeiro as etiquetas de sol/orientação da própria rota. Quando não possui etiquetas de exposição próprias, as etiquetas herdadas do seu **pai imediato** (por exemplo, o seu setor, falésia ou bloco) podem preencher a lacuna. O ID de origem da etiqueta em cache deve corresponder exatamente a esse pai. Etiquetas de antepassados superiores, fontes desconhecidas e áreas geográficas amplas nunca são utilizadas. As etiquetas de exposição da própria rota têm prioridade, mesmo quando o pai indica algo diferente; direções de rota desconhecidas ou conflituosas não ativam a herança do pai.
 
-At the chosen level, **All day sun** can qualify without a facing direction. **Always shady** prevents the award. Otherwise, the aspect must face the equator as described above; morning/noon/afternoon-only sun tags do not qualify on their own. Both sun and aspect tags are not required together.
+No nível escolhido, **Sol o dia todo** pode qualificar-se sem uma direção frontal. **Sempre à sombra** impede a atribuição. Caso contrário, a orientação deve estar voltada para o equador, conforme descrito acima; as etiquetas de sol apenas de manhã/meio-dia/tarde não se qualificam por si só. Não é obrigatório que as etiquetas de sol e de orientação existam em conjunto.
 
-Indoor climbs, invalid dates, tropical/high-latitude locations, legacy points of unknown precision and nearby-town approximations do not qualify. Cached-data upgrades recover route/parent/higher-ancestor provenance without another sync or external request.
+Escaladas em pavilhão, datas inválidas, localizações tropicais ou de alta latitude, pontos antigos de precisão desconhecida e aproximações de cidades próximas não se qualificam. As atualizações de dados em cache recuperam a proveniência da rota/pai/antepassado superior sem necessidade de outra sincronização ou pedido externo.
 
-This records provider-described exposure plus a seasonal heuristic. It does not establish the time you climbed, actual sunshine, shade from overhangs or rock temperature, and requires no Open-Meteo cache. The separate heat badge describes cached high air temperature. Minimized real API tag fixtures and their provenance are documented in the repository.
+Isto regista a exposição descrita pelo fornecedor mais uma heurística sazonal. Não estabelece a hora a que escalou, a exposição solar real, a sombra de teto ou a temperatura da rocha, e não requer a cache do Open-Meteo. O badge de calor separado descreve a temperatura máxima do ar em cache. Os registos de teste de etiquetas reais da API minimizados e a sua proveniência estão documentados no repositório.
 
 ## Greenpoint
 
-**Greenpoint** is a one-shot badge for leading a bolted sport route on your own trad gear. It unlocks the first time you either:
+**Greenpoint** é um badge de oportunidade única por guiar uma rota desportiva equipada com o seu próprio material de tradicional. O emblema é atribuído assim que cumprir uma destas condições:
 
-- log a theCrag **Green point**, **Green point onsight** or **Green point flash** tick that counts as a send, or
-- send a route listed as **Sport** with your ascent recorded as **Trad**, using a clean lead tick (onsight, flash, red point, pink point, ground-up red point or Lead).
+- regista um registo do theCrag de **Green point**, **Green point onsight** ou **Green point flash** que conte como encadeamento, ou
+- encadeia uma rota listada como **Sport** com a sua ascensão registada como **Trad**, utilizando um registo limpo de guia (à vista, flash, red point, pink point, red point do chão ou Guia).
 
-Generic Tick/Send/Clean entries, attempts, top-rope and seconding don't count for the second path, because they don't show that you led on gear. Like the badges above, it does not appear in **Almost there**. See theCrag's [tick types](https://www.thecrag.com/en/article/ticktypes) for how Green point ticks are defined.
+Entradas genéricas de Registo/Encadeamento/Limpo, tentativas, top-rope e segundo não contam para o segundo caminho, porque não comprovam que guiou com material. Tal como os badges acima, não aparece no **Quase lá**. Consulte os [tipos de registo](https://www.thecrag.com/en/article/ticktypes) do theCrag para saber como os registos de Green point são definidos.
 
-## First rope-solo ascents
+## Primeiras ascensões em solo com corda
 
-**First Lead Rope Solo** unlocks on your first successful ascent explicitly logged as Lead solo. **First Top-Rope Solo** unlocks separately on your first successful Roped Solo / Top rope solo ascent. Each links to the earliest qualifying climb, using ascent ID to break same-day ties, and neither appears in Almost there.
+**Primeiro Solo com Corda a Guiar** desbloqueia na sua primeira ascensão bem-sucedida explicitamente registada como Lead solo. **Primeiro Solo em Top-Rope** desbloqueia separadamente na sua primeira ascensão bem-sucedida em Roped Solo / Top rope solo. Cada um liga-se à escalada de qualificação mais antiga, utilizando o ID da ascensão para desempatar no mesmo dia, e nenhum aparece no Quase lá.
 
-Classification matches the Solo climbing card. The [provider API](https://www.thecrag.com/en/article/api) documents `leadsolo` and `ropedsolo`; display labels and their case/spacing/separator variants are recognized without changing the original tick text. A cached-data upgrade repairs old completion flags only when the stored provider payload confirms the same explicit solo method. Route discipline and ascent style remain separate.
+A classificação corresponde ao cartão de escalada a Solo. A [API do fornecedor](https://www.thecrag.com/en/article/api) documenta `leadsolo` e `ropedsolo`; as etiquetas de exibição e as suas variantes de maiúsculas/espaçamento/separadores são reconhecidas sem alterar o texto original do registo. Uma atualização de dados em cache repara indicadores de conclusão antigos apenas quando o payload guardado do fornecedor confirma o mesmo método solo explícito. A disciplina da rota e o estilo de ascensão permanecem separados.
 
-Attempts, hangdogs, retreats, free solos, deep-water solos, aid solos, ordinary top-rope ascents and entries with unknown completion do not qualify. An ascent explicitly recorded as Boulder or Second also contradicts either rope-solo method and cannot unlock these badges. Missing partners alone do not establish solo climbing. These milestones apply to indoor and outdoor climbs and need neither coordinates nor weather imports.
+Tentativas, hangdogs, desistências, free solos, deep-water solos, solos em artificial, ascensões comuns em top-rope e entradas com conclusão desconhecida não se qualificam. Uma ascensão explicitamente registada como Boulder ou Segundo também contradiz qualquer método de solo com corda e não pode desbloquear estes badges. Apenas a ausência de parceiros não estabelece uma escalada a solo. Estes marcos aplicam-se a escaladas em pavilhão e no exterior e não necessitam de coordenadas nem de importações meteorológicas.
 
-## Consecutive-day streaks
+## Sequências de dias consecutivos
 
-**7-Day Streak**, **10-Day Streak** and **30-Day Streak** celebrate logging at
-least one climb on every consecutive calendar day. Attempts count, and indoor
-and outdoor climbs both count, matching the Streaks card. Multiple ascents on one
-day count once; missing or invalid dates do not establish a day. Climbing dates,
-not logging times, determine the streak without shifting their written dates
-between time zones.
+**Sequência de 7 Dias**, **Sequência de 10 Dias** e **Sequência de 30 Dias** celebram o registo de pelo menos uma escalada em cada dia consecutivo do calendário. As tentativas contam, e tanto as escaladas em pavilhão como no exterior contam, correspondendo ao cartão de Sequências. Várias ascensões num único dia contam como uma; datas ausentes ou inválidas não estabelecem um dia. As datas das escaladas, e não os horários de registo, determinam a sequência sem alterar as suas datas escritas entre fusos horários.
 
-Each badge is dated to the earliest day its threshold was reached. Taking a break
-does not erase a milestone in your recorded history. These are one-shot awards
-and do not appear in Almost there.
+Cada badge é datado no dia mais antigo em que o seu limite foi atingido. Fazer uma pausa não apaga um marco no seu histórico registado. Estes são prémios de oportunidade única e não aparecem no Quase lá.
 
-## Who you climbed with
+## Com quem escalou
 
-Earned badges with a qualifying climb show its recorded companions. “Partners on this ascent” refers only to the linked climb, including badges earned across several pitches, days or routes. It is not a list of everyone who contributed to the whole achievement. Missing names do not imply a solo ascent.
+Os badges obtidos com uma escalada de qualificação mostram os companheiros registados. “Parceiros nesta ascensão” refere-se apenas à escalada vinculada, incluindo badges obtidos através de várias enfiadas, dias ou rotas. Não é uma lista de todas as pessoas que contribuíram para a conquista completa. A ausência de nomes não implica uma ascensão a solo.

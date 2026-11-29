@@ -1,23 +1,23 @@
-# Climber profile
+# Perfil do escalador
 
-The **Climber profile** radar compares how you have been climbing over the **last 30 days** (inner series) with the **last 90 days** (outer series). Each axis is scored 0–100 from your local logbook — not a theCrag leaderboard score.
+O radar do **Perfil do escalador** compara o seu desempenho na escalada nos **últimos 30 dias** (série interna) com os **últimos 90 dias** (série externa). Cada eixo é pontuado de 0 a 100 a partir da sua caderneta local — não é uma pontuação de ranking do theCrag.
 
-## Axes
+## Eixos
 
-| Axis              | What it rewards                                                                 |
-| ----------------- | ------------------------------------------------------------------------------- |
-| **Volume**        | How many ascents you logged relative to the window length.                      |
-| **Style variety** | How many distinct climb styles appear (sport, trad, boulder, …).                |
-| **Density**       | How many distinct active days you climbed, relative to the window.              |
-| **Height**        | Metres climbed (ascent or route height) relative to the window.                 |
-| **Intensity**     | Average and peak effective grades in the window (harder ticks push this up).    |
-| **Consistency**   | Mix of send rate and onsight/flash share — finishing climbs and first-go ticks. |
+| Eixo                     | O que recompensa                                                                                      |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| **Volume**               | Quantas ascensões registou em relação à duração do período.                                           |
+| **Variedade de estilos** | Quantos estilos de escalada distintos aparecem (desportiva, tradicional, boulder, …).                 |
+| **Densidade**            | Quantos dias ativos distintos escalou, em relação ao período.                                         |
+| **Altura**               | Metros escalados (altura da ascensão ou da via) em relação ao período.                                |
+| **Intensidade**          | Graus médios e de pico efetivos no período (registos mais difíceis aumentam este valor).              |
+| **Consistência**         | Mistura de taxa de encadeamento e proporção de à vista/flash — finalizar vias e registos de primeira. |
 
-Scores are capped at 100. Quiet periods pull axes in; a busy trip or projecting block pushes them out. Treat the shape as a nudge, not a diagnosis.
+As pontuações são limitadas a 100. Períodos de inatividade retraem os eixos; uma viagem intensa ou bloco de projetos os expande. Considere a forma como um incentivo, não um diagnóstico.
 
-## Reading 30 vs 90
+## Lendo 30 vs 90
 
-- **Last 90 days** (teal fill) is your recent baseline.
-- **Last 30 days** (blue outline) shows whether the latest month is above or below that baseline on each axis.
+- **Últimos 90 dias** (preenchimento verde-azulado) é a sua base de referência recente.
+- **Últimos 30 dias** (contorno azul) mostra se o mês mais recente está acima ou abaixo dessa base em cada eixo.
 
-If either polygon is empty, you do not have enough dated ascents in that window yet.
+Se algum dos polígonos estiver vazio, ainda não tem ascensões datadas suficientes nesse período.

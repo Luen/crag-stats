@@ -1,30 +1,30 @@
-# Route popularity
+# 루트 인기도
 
-The **Route popularity** card uses community stats theCrag caches on each route: **ascent count**, **popularity**, and **relative popularity** (0–100). Crag Stats stores these when route data import runs (`ROUTE_DATA_IMPORT=true` on the server, then restart and sync).
+**루트 인기도** 카드는 theCrag가 각 루트에 캐시한 커뮤니티 통계인 **등반 횟수**, **인기도**, **상대 인기도**(0–100)를 사용합니다. Crag Stats는 루트 데이터 가져오기가 실행될 때 이 데이터를 저장합니다(서버에서 `ROUTE_DATA_IMPORT=true` 설정 후 재시작 및 동기화).
 
-## Beaten track vs off the beaten track
+## 잘 알려진 루트 vs 한적한 루트
 
-For each ascent where popularity data exists, we compare **relative popularity** when present, otherwise **global popularity**:
+인기도 데이터가 있는 각 등반 기록에 대해 **상대 인기도**가 있으면 이를 사용하고, 없으면 **전체 인기도**를 비교합니다:
 
-| Bucket                   | Rule          |
-| ------------------------ | ------------- |
-| **Beaten track**         | Score ≥ 50    |
-| **Off the beaten track** | Score &lt; 50 |
+| 분류           | 기준         |
+| ------------ | ---------- |
+| **잘 알려진 루트** | 점수 ≥ 50    |
+| **한적한 루트**   | 점수 &lt; 50 |
 
-The card shows what **share of those ticks** fall in each bucket. Ascents on routes without cached stats are excluded from the percentages.
+카드는 각 분류에 해당하는 **등반 기록의 비율**을 보여줍니다. 캐시된 통계가 없는 루트의 등반 기록은 백분율 계산에서 제외됩니다.
 
-## Hidden gems
+## 숨은 보석
 
-**Hidden gems** are **sends** on routes that are both well regarded (`qualityScore` ≥ 70, or at least ★★★, or a strong quality label on your tick) and quiet (community **ascent count** ≤ 100 and popularity score &lt; 50). Up to three distinct routes are listed, ranked by quality.
+**숨은 보석**은 평가가 좋으면서(`qualityScore` ≥ 70, 별점 ★★★ 이상, 또는 기록에 높은 품질 라벨이 있는 경우) 한적한(커뮤니티 **등반 횟수** ≤ 100 및 인기도 점수 &lt; 50) 루트에서의 **완등**을 의미합니다. 품질 순으로 서로 다른 루트가 최대 세 개까지 표시됩니다.
 
-## Logbook
+## 로그북
 
-Sort by **Pop.** to order ticks by route popularity (highest first by default). Rows without cached stats sort to the bottom.
+**인기도** 기준으로 정렬하면 루트 인기도순(기본값: 높은 순)으로 등반 기록이 정렬됩니다. 캐시된 통계가 없는 행은 맨 아래로 정렬됩니다.
 
-## Source
+## 출처
 
-Numbers come from theCrag’s route API (`show=info`). They reflect the whole community, not just your logbook.
+수치는 theCrag의 루트 API(`show=info`)에서 가져옵니다. 이 수치는 내 로그북만이 아니라 전체 커뮤니티 데이터를 반영합니다.
 
-Popularity uses relative popularity when available, then global popularity. Community ascent counts are shown separately and never compared numerically with popularity scores.
+인기도는 상대 인기도가 있으면 이를 우선 사용하고, 없으면 전체 인기도를 사용합니다. 커뮤니티 등반 횟수는 별도로 표시되며 인기도 점수와 수치적으로 비교하지 않습니다.
 
-To keep community ascent totals, popularity and ratings fresh, the server owner can set `ROUTE_DATA_REFRESH_DAYS` to a whole number of days from 30 through 3650 (e.g. `90` recommended, or `180` for about half a year), with `ROUTE_DATA_IMPORT=true`. These are rolling day intervals. After successful logbook syncs, new routes take priority, then the oldest stale fetches refresh within the same 100-route limit and pacing. A backlog can take several syncs. Unset, `0`, under 30, or over 3650 keeps the default fetch-once cache; **Refresh all** remains available in Settings.
+커뮤니티 총 등반 횟수, 인기도 및 평점을 최신 상태로 유지하려면 서버 관리자가 `ROUTE_DATA_IMPORT=true` 설정과 함께 `ROUTE_DATA_REFRESH_DAYS`를 30에서 3650 사이의 정수 일수로 지정할 수 있습니다(예: `90` 권장, 또는 약 반년 주기의 경우 `180`). 이는 이동 일수 간격으로 적용됩니다. 로그북 동기화가 성공하면 새 루트가 우선 처리되며, 이후 가장 오래되어 만료된 항목들이 동일한 100개 루트 제한 및 속도 조절 범위 내에서 새로고침됩니다. 밀린 항목이 많은 경우 여러 번의 동기화가 필요할 수 있습니다. 값을 설정하지 않거나 `0`, 30 미만 또는 3650 초과로 지정하면 기본값인 한 번만 가져오는 캐시가 유지되며, 설정에서 **모두 새로고침**을 계속 사용할 수 있습니다.

@@ -1,64 +1,64 @@
-# Projects
+# 프로젝트
 
-Crag Stats lists outdoor routes as **open projects** after unsent attempts on **at least two separate climbing days** in the logbook. Multiple tries on one day alone do not create an open project. Open projects disappear after a year without activity.
+Crag Stats는 완등하지 못한 시도가 로그북에 **최소 이틀 이상의 서로 다른 등반일**에 기록된 경우, 해당 야외 루트를 **진행 중인 프로젝트**로 분류합니다. 단 하루 동안 여러 번 시도한 것만으로는 진행 중인 프로젝트로 분류되지 않습니다. 진행 중인 프로젝트는 한 해 동안 활동이 없으면 사라집니다.
 
-A **completed project** is a route sent after work across at least two days, or after **at least two unsuccessful tries on the send day** (three or more tries including the send). Attempts can be separate log entries or recorded in the send’s attempt count. Separate entries and the send count are not added together, to avoid counting the same tries twice. First-go sends and one failed try followed by a same-day send are not projects. Only work up to the first send counts; later repeats do not turn an earlier send into a project. Missing or invalid dates do not establish sessions. Completed projects appear on the **Recently sent** shelf for the past six calendar months.
+**완료된 프로젝트**는 최소 이틀에 걸친 시도 끝에 완등한 루트이거나, **완등 당일에 최소 두 번의 실패한 시도**를 거친 루트(완등을 포함해 총 세 번 이상의 시도)를 의미합니다. 시도 횟수는 별도의 로그 항목으로 기록하거나 완등 기록 내의 시도 횟수에 포함해 기록할 수 있습니다. 동일한 시도가 중복 집계되는 것을 방지하기 위해, 별도의 로그 항목과 완등 기록의 시도 횟수는 합산되지 않습니다. 첫 시도 완등이나 한 번의 실패 후 같은 날 완등한 경우는 프로젝트가 아닙니다. 첫 완등 이전까지의 시도만 집계되며, 이후의 반복 완등으로 인해 이전 완등이 프로젝트로 변경되지는 않습니다. 날짜가 누락되었거나 유효하지 않은 기록은 세션으로 인정되지 않습니다. 완료된 프로젝트는 지난 여섯 달 동안 **Recently sent** 선반에 표시됩니다.
 
-When both an attempt and the first send include timestamps, attempts after that send are excluded from the classification. Date-only entries on the send day are treated as work leading to it because their within-day order is unknown. Multiple sends tied on a date without usable times use their stored ascent order, so a later repeat does not replace the first recorded send. Session totals on cards and the dashboard use the same valid calendar days as the classifier.
+시도 기록과 첫 완등 기록 모두에 타임스탬프가 포함되어 있는 경우, 해당 완등 이후의 시도는 분류에서 제외됩니다. 완등 당일의 날짜만 기록된 항목은 하루 중 정확한 순서를 알 수 없으므로 완등을 위한 시도 과정으로 처리됩니다. 사용 가능한 시간 정보 없이 동일한 날짜에 여러 완등 기록이 겹치는 경우 저장된 등반 순서를 사용하므로, 나중에 기록된 반복 완등이 첫 번째 완등 기록을 대체하지 않습니다. 카드 및 대시보드에 표시되는 총 세션 수는 분류 기준과 동일하게 유효한 달력상의 날짜를 사용합니다.
 
-**Recently sent** covers the past six calendar months in UTC, including the boundary day for date-only sends. At month ends the boundary clamps to the last valid day (31 October looks back to 30 April). Future dates are excluded. Timestamp sends preserve the reference clock at the boundary. The dashboard uses the same window when filling spare project slots with recent sends.
+**Recently sent**는 UTC 기준으로 지난 여섯 달을 포함하며, 날짜만 기록된 완등의 기준일도 포함합니다. 월말에는 기준일이 마지막 유효 일자로 제한됩니다(시월 31일은 사월 30일까지 소급). 미래 날짜는 제외됩니다. 타임스탬프가 있는 완등 기록은 경계 시점에서 기준 시각을 유지합니다. 대시보드는 빈 프로젝트 슬롯을 최근 완등 기록으로 채울 때 동일한 기간을 적용합니다.
 
-## Choosing your own projects
+## 직접 프로젝트 선택하기
 
-The owner sees compact project pills beside the FA/FFA controls in the logbook and on project cards/details:
+계정 소유자는 로그북의 FA/FFA 컨트롤 옆과 프로젝트 카드/상세 페이지에서 컴팩트한 프로젝트 알약 버튼을 볼 수 있습니다:
 
-- **Mark project** selects a logged outdoor route even after just one session or a year without activity.
-- **Not a project** / **Unmark project** dismisses it from Projects, the dashboard and the active-project count until the owner marks it again or restores detection.
-- **Use automatic** removes the manual choice and restores the rules above.
+- **프로젝트로 표시**를 사용하면 단 한 번의 세션 후이거나 한 해 동안 활동이 없었던 경우에도 기록된 야외 루트를 프로젝트로 선택할 수 있습니다.
+- **프로젝트 아님** / **프로젝트 해제**를 선택하면 소유자가 다시 표시하거나 자동 감지를 복원할 때까지 프로젝트 목록, 대시보드 및 활성 프로젝트 수에서 해당 루트가 제외됩니다.
+- **자동 사용**을 선택하면 수동 설정이 제거되고 위의 규칙이 다시 적용됩니다.
 
-Each pill saves directly. Logbook pills keep you on the same filtered page; project-card/detail pills return to the project list. The Project / Not a project tag shows a manual choice without relying on colour.
+각 알약 버튼을 누르면 변경 사항이 즉시 저장됩니다. 로그북의 알약 버튼은 현재 필터링된 페이지를 유지하고, 프로젝트 카드/상세 페이지의 알약 버튼은 프로젝트 목록으로 돌아갑니다. 프로젝트 / 프로젝트 아님 태그는 색상에 의존하지 않고 수동 선택 상태를 보여줍니다.
 
-Selections are local metadata and survive syncs, cache rebuilds and even a route being removed upstream and later returning. They do not change theCrag's logbook or its public Project flag. Only a real logged send makes a selected project sent. Selected sends outside the six-month window appear under **Earlier selected sends** instead of Recently sent. Settings → Wipe clears selections. Visitors can read the resulting projects but cannot change the choices. Indoor and unlogged routes cannot be manually included.
+선택 항목은 로컬 메타데이터로 저장되어 동기화, 캐시 재구성, 심지어 외부 소스에서 루트가 삭제되었다가 나중에 다시 추가되더라도 유지됩니다. 이 설정은 theCrag의 로그북이나 공개 프로젝트 플래그를 변경하지 않습니다. 실제로 기록된 완등이 있어야만 선택한 프로젝트가 완등 상태로 전환됩니다. 여섯 달 기간을 벗어난 선택된 완등 기록은 Recently sent 대신 **Earlier selected sends** 아래에 표시됩니다. 설정 → 초기화를 통해 선택 항목을 지울 수 있습니다. 방문자는 결과로 생성된 프로젝트를 볼 수 있지만 선택 항목을 변경할 수는 없습니다. 실내 루트 및 기록되지 않은 루트는 수동으로 포함할 수 없습니다.
 
-## Project details, progression and estimates
+## 프로젝트 상세, 진행 상황 및 예상치
 
-Click a project name on the Projects page or dashboard to open its detail page. It shows the route, public guidebook excerpts when cached, dated session progression, and previous tries/sends (including climbed pitch labels). The bottom link opens every logbook entry for that exact route, including older repeats. Private ascent notes stay in the logbook under the existing owner-only visibility setting.
+프로젝트 페이지나 대시보드에서 프로젝트 이름을 클릭하면 상세 페이지가 열립니다. 상세 페이지에는 루트 정보, 캐시된 공개 가이드북 요약, 날짜별 세션 진행 상황, 이전 시도/완등 기록(등반한 피치 라벨 포함)이 표시됩니다. 하단 링크를 통해 이전 반복 완등을 포함해 해당 루트의 모든 로그북 기록을 열어볼 수 있습니다. 비공개 등반 메모는 기존의 소유자 전용 공개 범위 설정에 따라 로그북에만 유지됩니다.
 
-The **approximate readiness** bar follows the goals readiness approach: it measures supporting evidence, not a percentage of a grade or the probability of sending. Only a logged send on this route completes the bar. Another route at the same grade cannot do that. Earlier sessions use only evidence available by that climbing day, so a later send does not rewrite their readiness.
+**대략적인 준비도** 막대는 목표 준비도 방식을 따릅니다. 이는 난이도 등급의 백분율이나 완등 확률이 아니라 뒷받침하는 근거 데이터를 측정합니다. 이 루트에서 완등 기록이 올라와야만 막대가 완료됩니다. 동일한 난이도의 다른 루트를 완등하는 것으로는 막대를 채울 수 없습니다. 이전 세션은 해당 등반일까지 축적된 근거 데이터만을 사용하므로, 나중에 완등하더라도 이전 세션의 준비도가 소급되어 변경되지 않습니다.
 
-For each reference day, the model uses the preceding 365 days (including that day) of outdoor sends in the same discipline and grade scale, using effective climbed grades. Supporting pyramid counts use distinct routes; repeats do not fill the pyramid again. The target route is excluded from supporting evidence.
+각 기준일별로, 모델은 동일한 종목 및 등급 체계에서 실제 등반 난이도를 기준으로 당일을 포함한(해당 일 포함) 이전 365일간의 야외 완등 기록을 활용합니다. 준비도 피라미드 집계에는 서로 다른 루트만 반영되며, 반복 완등은 피라미드에 중복 집계되지 않습니다. 목표 루트 자체는 준비도 근거 데이터에서 제외됩니다.
 
-- Best recent send at/above target: 60 points; one step below: 35; two steps below: 10; otherwise zero.
-- Two distinct routes one step below add up to 20 points, and four two steps below add up to 25 points.
-- Unsuccessful tries on the target add up to 15 points, against a soft target of 15, 35 or 75 tries. The horizon is **Short-term** when the gap to your recent best is at most one step, **Medium** for two, otherwise **Long-haul** (also when no recent send is known).
-- The base model caps at 94%, then gains one point per additional valid climbing day on this route (the first day establishes the baseline), up to 99% until this project has a logged send. Unknown grades have no estimate. V-scale zero/negative grades are supported and never mixed with route grades.
+- 목표 등급 이상에서의 최근 최고 완등: 60점; 한 단계 아래: 35점; 두 단계 아래: 10점; 그 외: 영점.
+- 한 단계 아래의 서로 다른 루트 두 개는 총 20점이 합산되며, 두 단계 아래의 루트 네 개는 총 25점이 합산됩니다.
+- 목표 루트에서의 실패한 시도는 15, 35 또는 75회의 완만한 목표치에 비례하여 최대 15점까지 추가됩니다. 목표 달성 기간은 최근 최고 기록과의 차이가 최대 한 단계일 때 **단기**, 두 단계일 때 **중기**, 그 외의 경우(최근 완등 기록이 없는 경우 포함) **장기**로 분류됩니다.
+- 기본 모델은 최대 94%까지 제한되며, 이후 이 프로젝트에 완등 기록이 남을 때까지 이 루트에서의 유효 등반일이 하루 추가될 때마다 한 점씩 증가하여(첫째 날이 기준선을 설정함) 최대 99%까지 높아집니다. 난이도 등급을 알 수 없는 경우 예상치가 제공되지 않습니다. V-스케일의 영 또는 음수 등급이 지원되며, 루트 등급과 절대 혼용되지 않습니다.
 
-Practice can raise this bar without proving that a particular move is solved. Grades and logged effort cannot reveal beta, conditions, injuries or confidence, so this is an explainable heuristic, not a scientifically validated model.
+연습을 통해 이 막대를 올릴 수 있지만, 특정 동작을 해결했다는 증명이 되는 것은 아닙니다. 난이도 등급과 기록된 시도만으로는 베타, 암벽 상태, 부상 여부 또는 자신감을 파악할 수 없으므로, 이는 설명 가능한 휴리스틱일 뿐 과학적으로 검증된 모델은 아닙니다.
 
-**Estimated work remaining** compares your history of completed outdoor projects in the same discipline and scale, within one numeric grade step. First-go sends do not enter this cohort; partial-pitch sends below the route grade do not stand in for whole-route sends. For each metric separately, at least three completed projects must have taken more sessions/tries than you have logged so far. The displayed range is the middle half (25th–75th percentile, using enclosing observed ranks) of those totals minus your logged work; remaining tries include the eventual send. When you exceed that history or there are too few comparisons, the estimate is withheld rather than inventing a deadline. Cohorts include all recorded years, while readiness uses recent sends.
+**Estimated work remaining**은 동일한 종목 및 등급 체계에서 한 단계의 숫자 등급 이내에 있는 완료된 야외 프로젝트 기록을 비교합니다. 첫 시도 완등은 이 비교 그룹에 포함되지 않으며, 루트 등급보다 낮은 부분 피치 완등은 전체 루트 완등을 대체하지 않습니다. 각 지표별로 개별 적용되며, 완료된 프로젝트 중 적어도 세 개 이상이 지금까지 기록된 것보다 더 많은 세션/시도를 필요로 했어야 합니다. 표시되는 범위는 해당 총량의 중간 절반(관측된 순위를 포함하는 25~75백분위수)에서 이미 기록된 작업량을 뺀 수치이며, 남은 시도 횟수에는 최종 완등 시도가 포함됩니다. 과거 기록을 초과했거나 비교할 데이터가 너무 적은 경우, 자의적인 기한을 산출하기보다 예상치 제공을 보류합니다. 비교 그룹에는 기록된 모든 연도가 포함되는 반면, 준비도는 최근 완등 기록만을 사용합니다.
 
-These estimates describe completed projects only: unsent projects and unlogged attempts are absent, and ability changes over time. They are rough personal comparisons, not guaranteed remaining effort. Session totals count valid written calendar days. Missing, invalid and future dates are listed in history but excluded from progression/estimates. Send-entry attempt counts include the successful try and may overlap separate failure entries; summaries use the larger failure total instead of adding both. A later repeat remains visible without changing which send first completed the project.
+이러한 예상치는 완료된 프로젝트만을 대상으로 합니다. 미완등 프로젝트와 기록되지 않은 시도는 반영되지 않으며, 실력은 시간에 따라 변할 수 있습니다. 이는 개인 기록에 기반한 대략적인 비교 수치일 뿐, 보장된 남은 시도 횟수를 의미하지 않습니다. 총 세션 수는 기록된 유효한 달력상의 일수를 집계합니다. 누락되거나 유효하지 않은 날짜 및 미래 날짜는 기록 내역에 표시되지만 진행 상황 및 예상치 계산에서는 제외됩니다. 완등 기록의 시도 횟수에는 성공한 시도가 포함되며 별도의 실패 기록과 중복될 수 있습니다. 요약 정보에서는 두 값을 더하는 대신 실패 횟수가 더 큰 항목을 사용합니다. 나중에 기록된 반복 완등도 계속 표시되지만, 프로젝트를 처음 완료한 완등 기록이 변경되지는 않습니다.
 
-## New route?
+## 새로운 루트인가요?
 
-When a project has **no grade** on theCrag (or is literally graded “Project” / “Proj”), cards show a **New route?** badge — usually a new line you are bolting or still working. The same badge also appears for **wide provisional spans** such as `21-23` or `V1-3`, which often mean the grade is still being dialled in. Adjacent half-grades like `V1/2` stay ordinary published grades and do not get the badge. The grade chip still shows the parsed midpoint when one exists; only the badge changes. A definite theCrag **Project** flag (from route-info import) shows the separate Project badge instead.
+theCrag에서 프로젝트에 **난이도 등급이 없거나**(또는 문자 그대로 “Project” / “Proj”로 등록된 경우), 카드에 **New route?** 배지가 표시됩니다 — 이는 보통 개척 중이거나 작업 중인 신규 라인을 의미합니다. 난이도가 아직 확정되지 않았음을 뜻하는 `21-23` 또는 `V1-3`과 같은 **넓은 범주의 임시 등급**에도 동일한 배지가 표시됩니다. `V1/2`와 같이 인접한 반 등급은 일반적인 공식 등급으로 유지되며 이 배지가 표시되지 않습니다. 중간값이 존재하는 경우 난이도 칩에는 파싱된 중간값이 계속 표시되며 배지만 변경됩니다. theCrag의 명확한 **Project** 플래그(루트 정보 가져오기에서 생성됨)가 있는 경우, 별도의 Project 배지가 대신 표시됩니다.
 
-## Guidebook text on project cards
+## 프로젝트 카드상의 가이드북 텍스트
 
-When **route data import** has cached public guidebook data for a route, project cards can show:
+**루트 데이터 가져오기**를 통해 캐시된 공개 가이드북 데이터가 있는 경우, 프로젝트 카드에 다음 항목이 표시될 수 있습니다:
 
-- A short **description** excerpt
-- An **access** warning when the guidebook lists access issues (for example closed or tolerated crags)
+- 짧은 **설명** 요약
+- 가이드북에 접근성 문제가 나열되어 있을 때의 **접근성** 경고(예: 폐쇄되었거나 묵인된 암장)
 
-That text comes from theCrag’s public route pages (`beta` fields such as Description and Access issues). It is **not** your private logbook notes.
+해당 텍스트는 theCrag의 공개 루트 페이지(설명 및 접근 문제와 같은 `beta` 필드)에서 가져옵니다. 이는 개인의 비공개 로그북 메모가 **아닙니다**.
 
-### Privacy
+### 개인정보 보호
 
-- **Private ascent notes** (`ascents.comment`) stay separate. They only appear in the logbook when you opt in under Settings, and never on project cards or dashboard stats.
-- **Guidebook beta** is public community content. Crag Stats stores short excerpts in `routes.beta_json` during the same opt-in route import as FA history — never mixed with notes.
+- **비공개 등반 메모**(`ascents.comment`)는 별도로 유지됩니다. 이 메모는 설정에서 동의한 경우에만 로그북에 표시되며, 프로젝트 카드나 대시보드 통계에는 절대로 표시되지 않습니다.
+- **Guidebook beta**는 커뮤니티 공개 콘텐츠입니다. Crag Stats는 FA 기록과 동일한 수동 동의 루트 가져오기 과정에서 `routes.beta_json`에 짧은 요약을 저장하며, 메모와는 절대 섞이지 않습니다.
 
-### Licensing & attribution
+### 라이선스 및 저작권 표시
 
-theCrag guidebook content may be licensed under terms such as [Creative Commons BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Route pages often credit contributors (for example local clubs). Crag Stats shows **short excerpts** only, links back to the **route page on theCrag**, and labels the source (CC BY-SA). For the full description, ethics, approach and current access status, use the link on the card.
+theCrag 가이드북 콘텐츠는 [Creative Commons BY-SA](https://creativecommons.org/licenses/by-sa/4.0/)와 같은 조건에 따라 라이선스가 부여될 수 있습니다. 루트 페이지에는 기여한 사람들(예: 지역 클럽 등)이 표기되는 경우가 많습니다. Crag Stats는 **짧은 요약**만 표시하고 **theCrag의 루트 페이지**로 연결되는 링크를 제공하며 출처(CC BY-SA)를 명시합니다. 전체 설명, 등반 윤리, 어프로치 방법 및 현재 접근 상태에 대해서는 카드의 링크를 이용하세요.
 
-Route import is **off by default** (`ROUTE_DATA_IMPORT`). Set `ROUTE_DATA_IMPORT=true` on the server and restart if you want guidebook excerpts and automatic FA hints; see [First ascents](/docs/first-ascents) for the privacy and pacing limits.
+루트 가져오기 기능은 **기본적으로 비활성화**되어 있습니다(`ROUTE_DATA_IMPORT`). 가이드북 요약 및 자동 FA 힌트를 사용하려면 서버에서 `ROUTE_DATA_IMPORT=true`로 설정하고 재시작하세요. 개인정보 보호 및 요청 조절 제한에 대해서는 [First ascents](/docs/first-ascents) 문서를 참조하세요.

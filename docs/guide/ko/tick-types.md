@@ -1,32 +1,32 @@
-# Tick types
+# 틱 유형
 
-A **tick type** records _how_ you climbed something, not just whether you reached the top. An onsight is worth more than a red point of the same route. That's why theCrag (and Crag Stats) keep them apart.
+**틱 유형**은 단순히 정상에 도달했는지 여부뿐만 아니라 _어떻게_ 등반했는지를 기록합니다. 같은 루트라도 온사이트는 레드포인트보다 더 높은 가치를 지닙니다. 그렇기 때문에 theCrag(그리고 Crag Stats)은 이 둘을 구분합니다.
 
-In the tables below, **Send** means Crag Stats counts the tick as a successful (clean) ascent, for example in "successful ascents", send rates and pyramids. **Attempt** means it's logged as an attempt: it shows as grey in charts, still counts as climbing volume, and can mark a route as a project.
+아래 표에서 **완등**은 Crag Stats가 해당 틱을 성공적인(클린) 등반으로 집계함을 의미하며, 예를 들어 "성공한 등반", 완등률 및 피라미드 등에 반영됩니다. **시도**는 시도로 기록됨을 의미합니다. 차트에는 회색으로 표시되며, 등반량에는 여전히 포함되고, 루트를 프로젝트로 표시하는 데 사용될 수 있습니다.
 
 <!-- component:tick-types -->
 
-## How ticks are used here
+## 틱의 활용 방식
 
-- **Pyramids and charts** colour each tick type consistently: onsight green, flash yellow, red point red, pink point pink, send/clean blue, attempts grey.
-- **CPR** shifts each tick by a grade offset (an onsight counts as harder than a red point); see [CPR](/docs/cpr).
-- **Projects** are routes with attempts but no send yet. A route you sent first go (onsight or flash) is never a project.
-- **Training load** counts attempts at 0.8× a send, since working a route is still hard work; see [Training load](/docs/training-load).
+- **피라미드와 차트**는 각 틱 유형을 일관된 색상으로 표시합니다. 온사이트는 초록색, 플래시는 노란색, 레드포인트는 빨간색, 핑크포인트는 분홍색, 완등/클린은 파란색, 시도는 회색입니다.
+- **CPR**은 각 틱에 난이도 오프셋을 적용해 조정합니다(온사이트는 레드포인트보다 더 어려운 난이도로 계산됩니다). 자세한 내용은 [CPR](/docs/cpr)을 참조하세요.
+- **프로젝트**는 시도 기록은 있지만 아직 완등하지 못한 루트입니다. 첫 시도(온사이트 또는 플래시)에 완등한 루트는 프로젝트로 간주되지 않습니다.
+- **훈련 부하**는 루트를 연습하는 것 역시 힘든 작업이므로 시도를 완등의 0.8배로 계산합니다. 자세한 내용은 [훈련 부하](/docs/training-load)를 참조하세요.
 
-## Counted tick types in analytics
+## 분석에 집계되는 틱 유형
 
-On theCrag, non-send attempts (such as `Working`, `Attempt`, `Hang dog`, or `Retreat`) are logged as ascents. If you log numerous working burns while projecting, counting every attempt in dashboard totals can skew your headline ascent count, style share, and climber type.
+theCrag에서는 완등하지 않은 시도(`Working`, `Attempt`, `Hang dog` 또는 `Retreat` 등)도 등반으로 기록됩니다. 프로젝트를 진행하며 수많은 연습 등반을 기록할 경우, 대시보드 합계에 모든 시도를 포함하면 주요 등반 횟수, 스타일 비율 및 클라이머 유형이 왜곡될 수 있습니다.
 
-In **Settings → Display & visibility → Counted tick types**, you can configure how each tick type is treated across Crag Stats:
+**설정 → 표시 및 공개 범위 → 집계되는 틱 유형**에서 Crag Stats 전반에 걸쳐 각 틱 유형을 어떻게 처리할지 구성할 수 있습니다:
 
-- **Enable (Count everywhere):** Included in headline ascents, discipline breakdown, crags and sectors, pyramids, map totals, Eddington numbers, route repeats, the climber profile axes, activity heatmaps, training load, badges, projects, and goals.
-- **Projects & goals only (Out of totals):** Excluded from headline ascents, discipline share, crags, sectors, pyramids, map totals, Eddington numbers, route repeats, and the climber profile axes, but still counted towards project detection, session activity (heatmap, streaks, sessions per week, and weekday charts), training load fatigue, badges, and grade goals.
-- **Hide (Exclude completely):** Excluded across all analytics, projects, goals, and badges.
+- **활성화(모든 곳에 집계):** 주요 등반 횟수, 종목별 분포, 크래그 및 섹터, 피라미드, 지도 합계, 에딩턴 수, 루트 반복 등반, 클라이머 프로필 축, 활동 히트맵, 훈련 부하, 배지, 프로젝트 및 목표에 모두 포함됩니다.
+- **프로젝트 및 목표에만 포함(합계 제외):** 주요 등반 횟수, 종목별 비율, 크래그, 섹터, 피라미드, 지도 합계, 에딩턴 수, 루트 반복 등반 및 클라이머 프로필 축에서는 제외되지만, 프로젝트 감지, 세션 활동(히트맵, 연속 기록, 주간 세션 수 및 요일별 차트), 훈련 부하 피로도, 배지 및 난이도 목표에는 계속 포함됩니다.
+- **숨김(완전히 제외):** 모든 분석, 프로젝트, 목표 및 배지에서 제외됩니다.
 
-The logbook always preserves and displays all your logged ascents with full filtering regardless of this setting. For which badges follow each choice, see [Badges](/docs/badges).
+등반 일지는 이 설정과 관계없이 기록된 모든 등반 내역을 전체 필터링 기능과 함께 항상 보존하고 표시합니다. 각 선택에 따라 어떤 배지가 적용되는지는 [배지](/docs/badges)를 참조하세요.
 
-When a configured tick type excludes some of your logged ascents, the dashboard also recalculates the profile figures that normally come from theCrag (outdoor and indoor ascents, routes ticked, total height, and climber type) from your counted ascents, so every total on the page describes the same set of ticks. Clear the configuration with the **All logged ticks** preset to go back to theCrag's own totals.
+구성된 틱 유형 설정에 따라 일부 기록된 등반이 제외되면, 대시보드는 일반적으로 theCrag에서 가져오는 프로필 수치(실외 및 실내 등반, 틱한 루트 수, 총 등반 높이, 클라이머 유형)도 집계된 등반을 기준으로 다시 계산하여 페이지의 모든 합계가 동일한 틱 집합을 반영하도록 합니다. **모든 기록된 틱** 프리셋으로 구성을 초기화하면 theCrag 자체 합계로 되돌아갑니다.
 
-## Source
+## 출처
 
-Definitions are paraphrased from theCrag's [Tick types](https://www.thecrag.com/en/article/ticktypes) article. Not every tick type applies to every gear style.
+정의는 theCrag의 [Tick types](https://www.thecrag.com/en/article/ticktypes) 문서를 바탕으로 재구성되었습니다. 모든 틱 유형이 모든 장비 스타일에 적용되는 것은 아닙니다.

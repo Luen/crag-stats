@@ -1,41 +1,41 @@
-# Best months
+# Melhores meses
 
-The **Best months** card compares [theCrag seasonality](https://www.thecrag.com/article/Seasonality) for the crags you climb most with **when you actually climb there**.
+O cartão **Melhores meses** compara a [sazonalidade do theCrag](https://www.thecrag.com/article/Seasonality) das zonas onde mais escala com a altura do ano em que **escalou nessas zonas**.
 
-## Where the data comes from
+## De onde vêm os dados
 
-theCrag stores a **12-value seasonality curve** per route (one value per calendar month). Crag Stats caches it on each route during the optional route data import (`ROUTE_DATA_IMPORT`, off by default). Until a route has been fetched at least once, there is no seasonality to show.
+theCrag guarda uma **curva de sazonalidade de 12 valores** para cada via (um valor por mês do calendário). O Crag Stats a armazena em cache em cada via durante a importação opcional de dados de vias (`ROUTE_DATA_IMPORT`, desativada por predefinição). Até que uma via tenha sido buscada pelo menos uma vez, não há sazonalidade para exibir.
 
-## How we aggregate it
+## Como os agregamos
 
-For each crag in your logbook:
+Para cada falésia em seu livro de ascensões:
 
-1. **Your volume** — count your ascents by calendar month (all years combined).
-2. **theCrag seasonality** — for each route you have ticked at that crag, take the cached 12-month curve and weight it by **how many times you climbed that route**. Routes with more of your ticks influence the crag average more.
+1. **Seu volume** — conta suas ascensões por mês do calendário (todos os anos combinados).
+2. **Sazonalidade do theCrag** — para cada via registada nessa zona, usa a curva de 12 meses em cache e pondera-a pelo **número de vezes que escalou essa via**. Vias com mais registos seus influenciam mais a média da falésia.
 
-We show up to **six** crags ranked by your total ascents there, but only crags where at least one climbed route has seasonality cached.
+Exibimos até **seis** falésias classificadas pelo seu total de ascensões nelas, mas apenas falésias onde pelo menos uma via escalada tenha a sazonalidade em cache.
 
-## Reading the chart
+## Lendo o gráfico
 
-- **Orange bars** — weighted mean seasonality (higher = more popular on theCrag that month).
-- **Grey bars** — your ascents that month at that crag.
+- **Barras laranjas** — média ponderada da sazonalidade (mais alto = mais popular no theCrag naquele mês).
+- **Barras cinzentas** — as suas ascensões nesse mês, nessa zona.
 
-When the grey bars peak in different months than the orange strip, you may be climbing off-peak — or your sample is small.
+Se o pico das barras cinzentas cair em meses diferentes da faixa laranja, poderá estar a escalar fora da época de maior atividade ou ter uma amostra pequena.
 
-## Refreshing seasonality
+## Atualizando a sazonalidade
 
-Run **Sync** from Settings. With route data import enabled, seasonality backfills in the background (rate-limited, up to 100 routes per run).
+Execute **Sincronizar** em Definições. Com a importação de dados de vias ativada, a sazonalidade é preenchida em segundo plano (com limite de taxa, até 100 vias por execução).
 
-The Sectors page can also show [weather on your cached visit days](/docs/weather). This describes conditions on your logged days, separately from the route seasonality used here.
+A página de Setores também pode mostrar o [clima nos seus dias de visita em cache](/docs/weather). Isto descreve as condições nos seus dias registados, independentemente da sazonalidade da via usada aqui.
 
-## Search by month
+## Pesquisar por mês
 
-Open [Seasonality search](/seasonality) from the Best months card to browse all crags and climbs in your synced logbook with cached monthly data. Choose a month (the current month in your display time zone by default), search a crag, area or climb name, and switch between **Crags** and **Climbs**. Searches, month selection, sorting and pages are stored in the URL so you can bookmark or share them. Choose **View climbs** to narrow to one crag, or **Search all crags** to leave that scope.
+Abra a [Pesquisa de sazonalidade](/seasonality) a partir do cartão Melhores meses para navegar por todas as falésias e vias em seu livro de ascensões sincronizado com dados mensais em cache. Escolha um mês (por predefinição, o mês atual no fuso horário de apresentação), pesquise pelo nome de uma falésia, zona ou via e alterne entre **Falésias** e **Vias**. As pesquisas, o mês escolhido, a ordenação e as páginas ficam guardados no URL para poder guardar a pesquisa nos favoritos ou partilhá-la. Escolha **Ver vias** para restringir a uma falésia, ou **Pesquisar todas as falésias** para sair desse escopo.
 
-Results are ranked by the selected month’s value divided by the highest value in that result’s annual curve. For example, a value of 5 with an annual peak of 10 shows **50% of annual peak**. Names break ties; you can also sort by name. There is no “in season” cutoff. A zero-only curve has **No seasonal signal** and sorts after curves with a positive peak. The month strip and expandable values table show all twelve months.
+Os resultados são classificados pelo valor do mês selecionado dividido pelo valor mais alto na curva anual desse resultado. Por exemplo, um valor de 5 com um pico anual de 10 mostra **50% do pico anual**. Os nomes servem como critério de desempate; também pode ordenar por nome. Não há um limite para o que é considerado “na temporada”. Uma curva apenas com zeros tem **Sem sinal sazonal** e é ordenada após curvas com um pico positivo. A faixa de meses e a tabela de valores expansível mostram todos os doze meses.
 
-Crag curves use the same ascent-weighted mean as the dashboard: routes with more of your logged ascents have more influence; missing route curves do not enter the mean. Searching a climb name can find its crag, but does not change that crag’s full curve. Crags are kept separate by provider area identity where available. Each crag shows how many of its logged climbs have data; the page also reports coverage among matching climbs. Missing or malformed curves stay unknown and are omitted from ranked results.
+As curvas das falésias usam a mesma média ponderada por ascensão que o painel: vias com mais ascensões registadas têm mais influência; curvas de vias ausentes não entram na média. Pesquisar o nome de uma via pode encontrar sua falésia, mas não altera a curva completa dessa falésia. As falésias são mantidas separadas pela identidade da área do fornecedor, quando disponível. Cada falésia mostra quantas de suas vias registadas têm dados; a página também informa a cobertura entre as vias correspondentes. Curvas ausentes ou malformadas permanecem como desconhecidas e são omitidas dos resultados classificados.
 
-Climb results link to all your logbook entries for that exact climb and to its guidebook page on theCrag. Your browser’s Back button returns to the search. Searching reads the local cache only and does not trigger a provider fetch or search the whole theCrag catalogue. Enable the optional route data import and sync to build coverage.
+Os resultados das vias levam a todos os seus registos no livro de ascensões para aquela via exata e para a página do guia no theCrag. O botão Voltar do seu navegador retorna à pesquisa. A pesquisa lê apenas o cache local e não aciona uma busca no fornecedor nem pesquisa em todo o catálogo do theCrag. Ative a importação opcional de dados de vias e a sincronização para aumentar a cobertura.
 
-Seasonality describes **community climbing patterns**, not forecast weather or measured conditions on your logged visits. See [Weather](/docs/weather) for those visit-day observations.
+A sazonalidade descreve **padrões de escalada da comunidade**, não a previsão do tempo ou as condições medidas em suas visitas registadas. Consulte [Clima](/docs/weather) para essas observações dos dias de visita.

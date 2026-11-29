@@ -1,69 +1,61 @@
-# Logbook sync
+# Sincronização do logbook
 
-Crag Stats gets your logbook in one of two ways:
+O Crag Stats obtém o teu logbook de uma de duas formas:
 
-- **API sync** with a theCrag supporter API key. It runs on the existing schedule (`SYNC_CRON`, daily by default), from **Settings → Sync now** (open **`/settings`**, or **`/login`** first when `APP_PASSWORD` is set), and from the Docker worker. A new installation syncs on startup when a key is configured.
-- **Manual CSV upload**. Export your logbook on theCrag and upload the file in **Settings → CSV import** whenever you want to refresh.
+- **Sincronização por API** com uma chave de API de apoiante do theCrag. Esta corre de acordo com o agendamento existente (`SYNC_CRON`, diariamente por predefinição), a partir de **Definições → Sincronizar agora** (abre **`/settings`**, ou **`/login`** primeiro se `APP_PASSWORD` estiver definida), e a partir do worker do Docker. Uma nova instalação sincroniza ao iniciar quando uma chave está configurada.
+- **Upload manual de CSV**. Exporta o teu logbook no theCrag e faz o upload do ficheiro em **Definições → Importação de CSV** sempre que quiseres atualizar.
 
-## Backup: keep a local copy
+## Backup: manter uma cópia local
 
-Your theCrag account remains the source of truth for the live logbook. Crag Stats stores synced ascents, settings, goals, route-history cache, weather days and related state in **SQLite** (`DATABASE_PATH`, typically `./data/crag-stats.sqlite` or `/data/crag-stats.sqlite` in Docker). Back up the Docker **data volume** (or the host directory you mount at `/data`) with the rest of your homelab backups. For a consistent file backup, stop every app and worker using that database, copy the volume including any `-wal` / `-shm` sidecars, then restart them. Copying these files one at a time while writers are running can produce an inconsistent backup; use a SQLite-aware online backup tool if you need to keep the app running. Compose already persists the volume across image upgrades.
+A tua conta theCrag continua a ser a fonte de verdade para o logbook ativo. O Crag Stats armazena ascensões sincronizadas, definições, objetivos, cache de histórico de vias, dias meteorológicos e estados relacionados em **SQLite** (`DATABASE_PATH`, normalmente `./data/crag-stats.sqlite` ou `/data/crag-stats.sqlite` no Docker). Faz backup do **volume de dados** do Docker (ou do diretório do host que montares em `/data`) com os restantes backups do teu homelab. Para um backup de ficheiro consistente, para todas as aplicações e workers que utilizam essa base de dados, copia o volume incluindo quaisquer ficheiros auxiliares `-wal` / `-shm`, e em seguida reinicia-os. Copiar estes ficheiros um a um enquanto os processos de escrita estão a correr pode produzir um backup inconsistente; utiliza uma ferramenta de backup online compatível com SQLite se precisares de manter a aplicação em execução. O Compose já persiste o volume entre atualizações de imagem.
 
-For a portable spreadsheet-style copy, open **Settings → Privacy & data control** and use **Download logbook CSV** (same action as `/settings/export`). The file is a theCrag-like CSV of the local logbook: routes, ticks, partners, quality, dates and comments/notes. Notes are always included in this download because it is your backup; treat the file like personal data. You can re-import it later with **Settings → CSV import** (upsert only — it does not remove ascents that are missing from the file). Download a CSV before **Wipe all local data** if you want a fallback while rebuilding from theCrag — a volume backup is still the complete restore path.
+Para uma cópia portátil em estilo folha de cálculo, abre **Definições → Privacidade e controlo de dados** e utiliza **Descarregar CSV do logbook** (a mesma ação que `/settings/export`). O ficheiro é um CSV semelhante ao do theCrag do logbook local: vias, ticks, parceiros, qualidade, datas e comentários/notas. As notas são sempre incluídas neste download porque este é o teu backup; trata o ficheiro como dados pessoais. Podes reimportá-lo mais tarde com **Definições → Importação de CSV** (apenas upsert — não remove ascensões que não constem no ficheiro). Descarrega um CSV antes de **Limpar todos os dados locais** se quiseres uma alternativa enquanto reconstróis a partir do theCrag — um backup do volume continua a ser o caminho completo para o restauro.
 
-The Settings CSV is from Crag Stats, not a live pull from theCrag. For an upstream backup of the logbook itself, use theCrag’s own **Action → Export logbook as CSV** in your online logbook as well.
+O CSV das Definições é do Crag Stats, não uma extração direta do theCrag. Para um backup a montante do próprio logbook, utiliza também a opção do próprio theCrag **Ação → Exportar logbook como CSV** no teu logbook online.
 
-## What a manual sync imported
+## O que uma sincronização manual importou
 
-After **Sync now** or **Full re-sync** succeeds, Settings shows processed ascents,
-new ascents, existing ascents refreshed, new routes, and removed ascents/routes.
-A route shared by several ascents counts as one new route. “Refreshed” means an
-existing ascent was processed again; it does not mean its contents changed.
-An unchanged logbook therefore shows zero additions/removals and existing ascents
-refreshed. Skipped runs and errors show their own messages, not a success summary.
+Após o sucesso de **Sincronizar agora** ou **Sincronização total**, as Definições mostram ascensões processadas, novas ascensões, ascensões existentes atualizadas, novas vias e ascensões/vias removidas.
+Uma via partilhada por várias ascensões conta como uma nova via. “Atualizado” significa que uma ascensão existente foi processada novamente; não significa que o seu conteúdo tenha mudado.
+Um logbook sem alterações mostra, portanto, zero adições/remoções e as ascensões existentes como atualizadas. Execuções ignoradas e erros mostram as suas próprias mensagens, não um resumo de sucesso.
 
-Manual CSV uploads show processed/new/refreshed counts too, but never remove
-missing entries. Route data and weather enrichment are separate background
-imports: when enabled, they start after every successful sync or CSV upload
-(including uploads to `POST /api/logbook/csv`), and are not included in these
-logbook counts. The summary describes the
-completed button action; it is not a persistent sync history.
+Os uploads manuais de CSV também mostram contagens de processados/novos/atualizados, mas nunca removem entradas em falta. O enriquecimento de dados de vias e meteorologia são importações separadas em segundo plano: quando ativados, iniciam-se após cada sincronização ou upload de CSV bem-sucedido (incluindo uploads para `POST /api/logbook/csv`), e não estão incluídos nestas contagens de logbook. O resumo descreve a ação do botão concluída; não é um histórico de sincronização persistente.
 
-## API sync
+## Sincronização por API
 
-Set `THECRAG_API_KEY` to your supporter logbook read key. Each sync reads the full logbook and reconciles local ascents, including deletions. This mode provides richer route, profile, and multipitch data, and it is the only way Crag Stats contacts theCrag for your logbook automatically.
+Define `THECRAG_API_KEY` com a tua chave de leitura de logbook de apoiante. Cada sincronização lê o logbook completo e reconcilia as ascensões locais, incluindo eliminações. Este modo fornece dados mais completos sobre as vias, o perfil e as vias de várias enfiadas. É o único modo em que o Crag Stats contacta automaticamente o theCrag para obter os registos de escalada.
 
-### If API sync fails
+### Se a sincronização por API falhar
 
-Settings shows the failure and retains the time of the last successful sync. The message names the cause when theCrag reports one, followed by theCrag's short error code (for example `invalid-api-key`):
+As Definições mostram a falha e retêm a hora da última sincronização bem-sucedida. A mensagem indica a causa quando o theCrag reporta uma, seguida do código de erro curto do theCrag (por exemplo, `invalid-api-key`):
 
-- **Invalid key:** theCrag rejected `THECRAG_API_KEY`. Check it for typos, or replace it if it expired or was revoked, then restart the server.
-- **Access denied:** the key lacks logbook read access. Check your supporter key, or upload your CSV export by hand instead (below).
-- **Usage limit:** the key has hit theCrag's request limit. Wait for it to reset, then sync again.
+- **Chave inválida:** o theCrag rejeitou a `THECRAG_API_KEY`. Verifica se existem erros tipográficos ou substitui-a se tiver expirado ou tiver sido revogada, e depois reinicia o servidor.
+- **Acesso negado:** a chave não tem acesso de leitura ao logbook. Verifica a tua chave de apoiante ou, em alternativa, faz o upload manual da tua exportação CSV (abaixo).
+- **Limite de utilização:** a chave atingiu o limite de pedidos do theCrag. Aguarda que o limite seja reposto e sincroniza novamente.
 
-If a later page fails, updates from earlier pages remain cached, but no missing ascents are deleted and the run is not marked successful. The next scheduled run (daily by default) or **Sync now** retries the full logbook from page 1. API failures do not pause the schedule.
+Se uma página posterior falhar, as atualizações das páginas anteriores permanecem em cache, mas nenhuma ascensão em falta é eliminada e a execução não é marcada como bem-sucedida. A próxima execução agendada (diariamente por predefinição) ou **Sincronizar agora** tenta novamente o logbook completo a partir da página 1. As falhas de API não interrompem o agendamento.
 
-## Manual CSV upload
+## Upload manual de CSV
 
-No supporter key? On theCrag, open your logbook and choose **Action → Export logbook as CSV**, then upload the file in **Settings → CSV import**. Repeat whenever you want to bring in new ticks.
+Sem chave de apoiante? No theCrag, abre o teu logbook e escolhe **Ação → Exportar logbook como CSV**, e depois faz o upload do ficheiro em **Definições → Importação de CSV**. Repete sempre que quiseres importar novos ticks.
 
-Manual uploads add and update ascents but never remove ascents that are missing from the file. To drop deleted ticks, **Wipe all local data** and upload a fresh export. The CSV has fewer fields than the API, including less profile, route metadata, and multipitch information, and it does not include theCrag's private ascent notes (`privateMarkdown`); only the public Comment column is imported. Australian bare boulder digits use Country / path as an AU hint so they do not become fake V-grades.
+Os uploads manuais adicionam e atualizam ascensões, mas nunca removem ascensões que não constem no ficheiro. Para descartar ticks eliminados, seleciona **Limpar todos os dados locais** e faz o upload de uma nova exportação. O CSV tem menos campos do que a API, incluindo menos dados de perfil, metadados de vias e informações de várias enfiadas, e não inclui as notas de ascensão privadas do theCrag (`privateMarkdown`); apenas a coluna pública de comentários é importada. Os dígitos simples de boulder australianos utilizam o País / caminho como uma dica de AU para que não se tornem graus V falsos.
 
-Route data import matches FA/FFA credits against your theCrag username. API sync saves it from your profile, and `THECRAG_USERNAME` is ignored in that mode; a CSV-only install sets it instead. Without a login the import stops before fetching anything, so set it (or mark first ascents by hand in the logbook).
+A importação de dados de vias faz corresponder os créditos de FA/FFA ao teu nome de utilizador do theCrag. A sincronização por API guarda-o do teu perfil, e o `THECRAG_USERNAME` é ignorado nesse modo; uma instalação apenas com CSV define-o manualmente. Sem um login, a importação para antes de obter qualquer informação, por isso define-o (ou marca as primeiras ascensões manualmente no logbook).
 
-## CSV logbook with route data
+## Logbook em CSV com dados de vias
 
-You can keep the logbook in CSV and still have route data (popularity, ascent counts, quality, seasonality, pitches) and automatic FA/FFA marks. Set:
+Podes manter o logbook em CSV e continuar a ter dados de vias (popularidade, contagem de ascensões, qualidade, sazonalidade, enfiadas) e marcações automáticas de FA/FFA. Define:
 
-- `CSV_INGEST_TOKEN`: a long random value. It is what lets a container or script send you a CSV export, so it also tells Crag Stats that uploads are the logbook source: no API sync runs, so uploaded ascents are never removed, and the sync never writes the key holder's climber profile.
-- `THECRAG_API_KEY`: your supporter logbook read key, now used only for route data and crag/sector location lookups.
-- `THECRAG_USERNAME`: your theCrag username, so FA/FFA history matches you (CSV exports don't include it).
+- `CSV_INGEST_TOKEN`: um valor aleatório longo. É o que permite que um contentor ou script te envie uma exportação CSV, por isso também informa o Crag Stats de que os uploads são a fonte do logbook: não correm sincronizações por API, portanto as ascensões carregadas nunca são removidas, e a sincronização nunca escreve o perfil de escalador do titular da chave.
+- `THECRAG_API_KEY`: a tua chave de leitura de logbook de apoiante, agora utilizada apenas para dados de vias e consultas de localização de falésias/setores.
+- `THECRAG_USERNAME`: o teu nome de utilizador do theCrag, para que o histórico de FA/FFA coincida contigo (as exportações CSV não o incluem).
 
-That is the whole configuration: three values, no mode switch. Without `CSV_INGEST_TOKEN`, `THECRAG_API_KEY` syncs the logbook and route data shares the same key. Background route and weather imports start after each successful sync or CSV upload, and also follow `IMPORT_CRON` (daily by default) rather than the logbook schedule, so a weekly or monthly `SYNC_CRON` still gets route data daily. Settings → **Import route data** shows progress and starts a run by hand.
+Esta é toda a configuração: três valores, sem troca de modo. Sem o `CSV_INGEST_TOKEN`, o `THECRAG_API_KEY` sincroniza o logbook e os dados das vias partilham a mesma chave. As importações de vias e meteorologia em segundo plano iniciam-se após cada sincronização ou upload de CSV bem-sucedido, e também seguem o `IMPORT_CRON` (diariamente por predefinição) em vez do agendamento do logbook, para que um `SYNC_CRON` semanal ou mensal continue a obter dados de vias diariamente. Definições → **Importar dados de vias** mostra o progresso e inicia uma execução manual.
 
-## Uploading a CSV from another container
+## Fazer upload de um CSV a partir de outro contentor
 
-Uploading by hand is fine for occasional refreshes. If you keep your export somewhere your network can read — a shared folder, a Nextcloud or Dropbox share, or a small companion container that uploads each new export — Crag Stats can accept it over HTTP instead. Set `CSV_INGEST_TOKEN` to a long random value, restart, and then `POST` the file:
+Fazer o upload manual é adequado para atualizações ocasionais. Se mantiveres a tua exportação algures onde a tua rede possa ler — uma pasta partilhada, uma partilha Nextcloud ou Dropbox, ou um pequeno contentor auxiliar que faça o upload de cada nova exportação — o Crag Stats pode aceitá-la através de HTTP. Define `CSV_INGEST_TOKEN` com um valor aleatório longo, reinicia e, em seguida, envia o ficheiro via `POST`:
 
 ```bash
 curl -X POST https://cragstats.example.com/api/logbook/csv \
@@ -72,13 +64,13 @@ curl -X POST https://cragstats.example.com/api/logbook/csv \
   --data-binary @thecrag-logbook.csv
 ```
 
-A multipart upload with the file in a `file` field works too. Requests without the token are rejected, and a successful response reports how many ascents were processed and how many were new:
+Um upload multipart com o ficheiro num campo `file` também funciona. Pedidos sem o token são rejeitados, e uma resposta bem-sucedida indica quantas ascensões foram processadas e quantas eram novas:
 
 ```json
 { "ok": true, "imported": 412, "created": { "routes": 318, "ascents": 412 } }
 ```
 
-To check an install without importing anything, send a body that is not an export:
+Para verificar uma instalação sem importar nada, envia um corpo que não seja uma exportação:
 
 ```bash
 curl -s -o /dev/null -w '%{http_code}\n' -X POST https://cragstats.example.com/api/logbook/csv \
@@ -86,10 +78,10 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST https://cragstats.example.com/a
   -H "Content-Type: text/csv" --data-binary 'x'
 ```
 
-`400` means the endpoint is reachable and the token was accepted: it rejected the body, so nothing was written. `401` means the token did not match, while `404` means that image predates this endpoint. On a whole-UI-gated install (`AUTH_SCOPE=all`), an older image answers `401` for any unknown `/api/` path, so read `401` as "token or image".
+`400` significa que o endpoint está acessível e o token foi aceite: este rejeitou o corpo, pelo que nada foi escrito. `401` significa que o token não coincidiu, enquanto `404` significa que a imagem é anterior a este endpoint. Numa instalação com acesso restrito a toda a interface (`AUTH_SCOPE=all`), uma imagem mais antiga responde `401` para qualquer caminho `/api/` desconhecido, por isso interpreta o `401` como "token ou imagem".
 
-An empty file, a login page saved by mistake, or anything over 25 MB is rejected rather than imported. This endpoint does the same upsert-only import as the Settings form, so it never removes ascents that are missing from the file. It makes no request to theCrag: the export still has to come from your own browser or another tool you control.
+Um ficheiro vazio, uma página de login guardada por engano ou qualquer ficheiro com mais de 25 MB é rejeitado em vez de ser importado. Este endpoint faz a mesma importação de apenas upsert que o formulário das Definições, pelo que nunca remove ascensões que não constem no ficheiro. Este não faz pedidos ao theCrag: a exportação tem de vir do teu próprio navegador ou de outra ferramenta que controles.
 
-## Why there are no automatic CSV downloads
+## Por que razão não existem downloads automáticos de CSV
 
-Crag Stats never signs in to the theCrag website or downloads exports for you. theCrag's [terms](https://www.thecrag.com/terms#ownership-and-licenses) require all programmatic access to go through the API, and every export is a full logbook dump that is costly for their servers. Exporting and uploading the CSV yourself is fine.
+O Crag Stats nunca inicia sessão no site do theCrag nem descarrega exportações por ti. theCrag exige nos seus [termos](https://www.thecrag.com/terms#ownership-and-licenses) que todo o acesso automatizado passe pela API. Cada exportação descarrega todo o registo de escalada, o que sobrecarrega os servidores. Exportar e carregar o CSV tu mesmo não tem problema.

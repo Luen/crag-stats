@@ -1,53 +1,53 @@
-# Display settings
+# 표시 설정
 
-**Settings → Display & visibility** sets how dates and measurements appear across the whole site. The choices apply to every visitor, not just the owner's browser, and they take effect on the next page load.
+**설정 → 표시 및 공개 범위**에서는 사이트 전체에서 날짜와 측정 단위가 표시되는 방식을 설정합니다. 이 설정은 소유자의 브라우저뿐만 아니라 모든 방문자에게 적용되며, 다음 페이지를 불러올 때 반영됩니다.
 
-## Date format
+## 날짜 형식
 
-| Option         | Example     |
-| -------------- | ----------- |
-| **Auto**       | 27 Oct 2026 |
-| **DD/MM/YYYY** | 27/10/2026  |
-| **MM/DD/YYYY** | 10/27/2026  |
-| **YYYY-MM-DD** | 2026-10-27  |
+| 옵션             | 예시            |
+| -------------- | ------------- |
+| **자동**         | 2026년 10월 27일 |
+| **DD/MM/YYYY** | 27/10/2026    |
+| **MM/DD/YYYY** | 10/27/2026    |
+| **YYYY-MM-DD** | 2026-10-27    |
 
-**Auto** follows the site's display locale (`DISPLAY_LOCALE`), so it reads naturally for most visitors without extra configuration.
+**자동**은 사이트의 표시 로캘(`DISPLAY_LOCALE`)을 따르므로 별도의 설정 없이 대부분의 방문자에게 자연스럽게 읽힙니다.
 
-The format changes visible calendar days on the dashboard, logbook, weather pages, badges, goals, milestones, and charts. Filter links, `datetime` attributes, chart data, and URL parameters keep their ISO `YYYY-MM-DD` values, so a shared link always points at the same day.
+이 형식은 대시보드, 로그북, 날씨 페이지, 뱃지, 목표, 마일스톤 및 차트에 표시되는 캘린더 날짜를 변경합니다. 필터 링크, `datetime` 속성, 차트 데이터 및 URL 파라미터는 ISO `YYYY-MM-DD` 값을 유지하므로 공유된 링크는 항상 동일한 날짜를 가리킵니다.
 
-## Units of measurement
+## 측정 단위
 
-Each measurement has its own setting, so you can mix and match:
+각 측정 항목마다 별도의 설정이 있으므로 자유롭게 조합할 수 있습니다:
 
-| Measurement       | Options                       |
-| ----------------- | ----------------------------- |
-| **Height**        | Metres (m), feet (ft)         |
-| **Distance**      | Kilometres (km), miles (mi)   |
-| **Temperature**   | Celsius (°C), Fahrenheit (°F) |
-| **Wind**          | km/h, mph                     |
-| **Precipitation** | Millimetres (mm), inches (in) |
+| 측정 항목   | 옵션               |
+| ------- | ---------------- |
+| **높이**  | 미터(m), 피트(ft)    |
+| **거리**  | 킬로미터(km), 마일(mi) |
+| **온도**  | 섭씨(°C), 화씨(°F)   |
+| **풍속**  | km/h, mph        |
+| **강수량** | 밀리미터(mm), 인치(in) |
 
-The presets fill all five at once:
+프리셋은 다섯 가지를 한 번에 모두 채웁니다:
 
-- **Metric**: metres, kilometres, Celsius, km/h, and millimetres.
-- **Imperial (US)**: feet, miles, Fahrenheit, mph, and inches.
-- **UK (Mixed)**: metres, miles, Celsius, mph, and millimetres.
+- **미터법**: 미터, 킬로미터, 섭씨, km/h, 밀리미터.
+- **야드파운드법 (미국)**: 피트, 마일, 화씨, mph, 인치.
+- **영국 (혼합)**: 미터, 마일, 섭씨, mph, 밀리미터.
 
-Presets are only a shortcut: changing an individual unit afterwards gives a custom mix, and the Settings form shows which values are stored.
+프리셋은 단축 기능일 뿐입니다. 이후에 개별 단위를 변경하면 사용자 지정 조합이 구성되며, 설정 양식에 어떤 값이 저장되었는지 표시됩니다.
 
-## What stays metric
+## 미터법으로 유지되는 항목
 
-The database always stores heights in metres, distances in kilometres, temperatures in °C, wind in km/h, and precipitation in millimetres. Conversion happens only when a page is rendered, so switching units never rewrites your logbook, goals or imports.
+데이터베이스에는 항상 높이가 미터, 거리가 킬로미터, 온도가 °C, 풍속이 km/h, 강수량이 밀리미터 단위로 저장됩니다. 단위 변환은 페이지가 렌더링될 때만 이루어지므로, 단위를 변경해도 로그북, 목표 또는 가져온 데이터가 새로 작성되지 않습니다.
 
-- **CSV export** keeps its canonical metric columns.
-- **Badge thresholds** (height marks, heat, frost, rain, wind, and so on) are defined in metric. Only the wording converts, for example **Heat Wave** reads "35°C or hotter" in metric and "95°F or hotter" in Fahrenheit. The same climbs earn the same badges either way.
-- **Weather filters** such as the logbook's heat, frost, rain, snow, and wind filters keep their metric thresholds.
-- **Conversions are rounded** for display, so a value shown in feet, miles or inches is approximate rather than a second stored reading.
+- **CSV 내보내기**는 기본 미터법 열을 유지합니다.
+- **뱃지 기준값**(높이 기록, 더위, 서리, 비, 바람 등)은 미터법으로 정의됩니다. 표기된 문구만 변환됩니다. 예를 들어 **Heat Wave**는 미터법에서 "35°C 이상", 화씨에서 "95°F 이상"으로 표시됩니다. 어느 단위를 사용하든 동일한 등반으로 동일한 뱃지를 획득할 수 있습니다.
+- 로그북의 더위, 서리, 비, 눈, 바람 필터와 같은 **날씨 필터**는 미터법 기준값을 유지합니다.
+- **변환된 값은 표시를 위해 반올림**되므로 피트, 마일 또는 인치로 표시되는 값은 저장된 별도의 데이터가 아니라 근사치입니다.
 
-## One-off overrides
+## 일회성 재정의
 
-The dashboard accepts `?units=metric`, `?units=imperial`, or `?units=uk` to preview a preset without saving it. Individual parameters override one measurement at a time: `unitHeight`, `unitDistance`, `unitTemp`, `unitWind`, and `unitPrecip` (for example `?unitTemp=fahrenheit&unitWind=mph`). These apply only to that page load and do not change Settings.
+대시보드에서 `?units=metric`, `?units=imperial` 또는 `?units=uk`를 사용하여 저장하지 않고 프리셋을 미리 볼 수 있습니다. 개별 파라미터를 통해 측정 항목을 하나씩 재정의할 수 있습니다: `unitHeight`, `unitDistance`, `unitTemp`, `unitWind`, `unitPrecip`(예: `?unitTemp=fahrenheit&unitWind=mph`). 이러한 설정은 해당 페이지 로드 시에만 적용되며 설정 자체를 변경하지는 않습니다.
 
-## Where the settings appear
+## 설정이 적용되는 위치
 
-Date and unit choices reach the dashboard, logbook, activity calendar, training load, weather pages, sectors, the climbing map, goals, badges, milestones, embed cards, and the offline snapshot. Grade systems are separate: see [Grades](/docs/grades).
+날짜 및 단위 설정은 대시보드, 로그북, 활동 캘린더, 트레이닝 부하, 날씨 페이지, 섹터, 등반 지도, 목표, 뱃지, 마일스톤, 임베드 카드 및 오프라인 스냅샷에 적용됩니다. 난이도 시스템은 별도로 관리됩니다. [난이도](/docs/grades)를 참조하세요.

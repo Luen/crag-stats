@@ -1,25 +1,25 @@
-# Partners
+# 파트너
 
-The **Partners** page (and the dashboard card) ranks people tagged in your logbook’s `with` / partners field. Click a name to open the logbook with an exact partner match.
+**파트너** 페이지(및 대시보드 카드)는 기록장의 `with` / 파트너 필드에 태그된 사람들의 순위를 매깁니다. 이름을 클릭하면 해당 파트너와 정확히 일치하는 기록장이 열립니다.
 
-## Metrics (`/partners`)
+## 지표 (`/partners`)
 
-Use the top-right toggle:
+우측 상단의 토글을 사용하세요:
 
-- **Ascents** (default) — every logged ascent that names that partner
-- **Sessions** — unique calendar days with at least one shared ascent (same “session = day” idea as [Sessions per week](/docs/sessions-per-week); invalid placeholders like `2018-00-00` are skipped, as on Weekday)
-- **Areas** — distinct crags climbed with that partner, using cached provider area IDs when available. Renames keep one identity and equally named crags with different IDs stay separate. Without an ID, names are matched case-insensitively; blank and “Unknown” names are skipped. A name-only row joins a known ID only when that name maps to exactly one ID
+- **등반 기록** (기본값) — 해당 파트너의 이름이 포함된 기록된 모든 등반
+- **세션** — 함께한 등반을 한 번 이상 기록한 날짜 수([주당 세션](/docs/sessions-per-week)과 동일한 "세션 = 일" 개념이며, '요일'에서와 마찬가지로 `2018-00-00`과 같은 유효하지 않은 자리 표시자는 건너뜁니다)
+- **구역** — 이용 가능한 경우 캐시된 제공업체 구역 ID를 사용하여 해당 파트너와 함께 등반한 서로 다른 암장. 이름을 변경해도 단일 정체성이 유지되며, 이름은 같지만 ID가 다른 암장은 별개로 유지됩니다. ID가 없으면 이름의 대소문자를 구분하지 않고 일치 항목을 찾으며, 빈 이름과 "Unknown" 이름은 건너뜁니다. 이름만 있는 행은 해당 이름이 정확히 하나의 ID에 매핑될 때만 알려진 ID에 병합됩니다
 
-Your choice is stored in the browser (`cs_partners_metric`).
+선택한 항목은 브라우저(`cs_partners_metric`)에 저장됩니다.
 
-## Notes
+## 참고사항
 
-- Handles are normalised (leading `@` stripped); the same person under different casing shares one bar.
-- Multi-pitch days with many ticks inflate **Ascents** more than **Sessions**.
-- Someone you only climb with at one crag ranks lower under **Areas** than a travelling partner with fewer ticks.
+- 핸들은 정규화되며(맨 앞의 `@` 제거), 대소문자가 다르더라도 동일 인물은 하나의 막대를 공유합니다.
+- 기록이 많은 멀티피치 등반일은 **세션**보다 **등반 기록** 수를 더 크게 증가시킵니다.
+- 한 암장에서만 함께 등반한 사람은 등반 횟수가 더 적더라도 여러 곳을 여행하며 함께 등반한 파트너보다 **구역** 순위가 낮게 책정됩니다.
 
-The dashboard preview and full page use the same logged ascents, including legacy ascents whose route record is unavailable. Missing route details do not erase partner ascents or valid session days; they contribute no area without a known venue. Other route-based dashboard analytics still require a route record.
+대시보드 미리보기와 전체 페이지는 루트 기록을 사용할 수 없는 기존 등반을 포함하여 동일한 등반 기록을 사용합니다. 누락된 루트 세부 정보가 파트너 등반 기록이나 유효한 세션 일수를 삭제하지는 않지만, 알려진 장소가 없으므로 구역에는 기여하지 않습니다. 기타 루트 기반 대시보드 분석에는 여전히 루트 기록이 필요합니다.
 
-The dashboard card shares your selected metric with this page and shows the top seven partners for that metric. Click its Partners title to see the full list.
+대시보드 카드는 선택한 지표를 이 페이지와 공유하며, 해당 지표의 상위 일곱 명의 파트너를 표시합니다. 전체 목록을 보려면 파트너 제목을 클릭하세요.
 
-Badges, hardest sends, notable ascents, recent activities and climb-specific grade/FA milestones also show recorded companions. Attribution follows the selected ascent, not every repeat of the route. Route-level development/community cards and aggregate milestones do not infer companions. Names are deduplicated ignoring case; missing names are omitted, never treated as proof of solo climbing.
+배지, 가장 어려운 완등, 주요 등반, 최근 활동 및 등반별 난이도/FA 마일스톤에도 기록된 동반자가 표시됩니다. 귀속은 루트의 모든 리피트가 아닌 선택한 등반을 따릅니다. 루트 수준의 개척/커뮤니티 카드 및 집계 마일스톤은 동반자를 추정하지 않습니다. 이름은 대소문자를 무시하고 중복 제거되며, 누락된 이름은 생략될 뿐 솔로 등반의 증거로 처리되지 않습니다.

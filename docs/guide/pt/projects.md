@@ -1,64 +1,64 @@
-# Projects
+# Projetos
 
-Crag Stats lists outdoor routes as **open projects** after unsent attempts on **at least two separate climbing days** in the logbook. Multiple tries on one day alone do not create an open project. Open projects disappear after a year without activity.
+O Crag Stats lista vias outdoor como **projetos em aberto** após tentativas não encadeadas em **pelo menos dois dias de escalada distintos** no livro de ascensões. Várias tentativas apenas num único dia não criam um projeto em aberto. Projetos em aberto desaparecem após um ano sem atividade.
 
-A **completed project** is a route sent after work across at least two days, or after **at least two unsuccessful tries on the send day** (three or more tries including the send). Attempts can be separate log entries or recorded in the send’s attempt count. Separate entries and the send count are not added together, to avoid counting the same tries twice. First-go sends and one failed try followed by a same-day send are not projects. Only work up to the first send counts; later repeats do not turn an earlier send into a project. Missing or invalid dates do not establish sessions. Completed projects appear on the **Recently sent** shelf for the past six calendar months.
+Um **projeto concluído** é uma via encadeada após trabalho ao longo de pelo menos dois dias, ou após **pelo menos duas tentativas sem sucesso no dia da encadeamento** (três ou mais tentativas incluindo a encadeamento). As tentativas podem ser registos separados ou gravadas na contagem de tentativas da própria encadeamento. Registos separados e a contagem da encadeamento não são somados, para evitar a contagem dupla das mesmas tentativas. Os encadeamentos à primeira e as vias encadeadas no mesmo dia após uma única tentativa falhada não contam como projetos. Apenas conta o trabalho até à primeira encadeamento; repetições posteriores não transformam uma encadeamento anterior num projeto. Datas em falta ou inválidas não estabelecem sessões. Projetos concluídos aparecem na prateleira **Encadeados recentemente** durante os últimos seis meses civis.
 
-When both an attempt and the first send include timestamps, attempts after that send are excluded from the classification. Date-only entries on the send day are treated as work leading to it because their within-day order is unknown. Multiple sends tied on a date without usable times use their stored ascent order, so a later repeat does not replace the first recorded send. Session totals on cards and the dashboard use the same valid calendar days as the classifier.
+Quando a tentativa e o primeiro encadeamento têm hora registada, as tentativas posteriores a esse encadeamento ficam fora da classificação. Registos que apenas contêm a data no dia da encadeamento são tratados como trabalho prévio, uma vez que a sua ordem dentro do dia é desconhecida. Múltiplos encadeamentos na mesma data sem horas utilizáveis usam a ordem de ascensão armazenada, pelo que uma repetição posterior não substitui a primeira encadeamento registada. Os totais de sessões nos cartões e no painel utilizam os mesmos dias civis válidos que o classificador.
 
-**Recently sent** covers the past six calendar months in UTC, including the boundary day for date-only sends. At month ends the boundary clamps to the last valid day (31 October looks back to 30 April). Future dates are excluded. Timestamp sends preserve the reference clock at the boundary. The dashboard uses the same window when filling spare project slots with recent sends.
+**Encadeados recentemente** abrange os últimos seis meses civis em UTC, incluindo o dia limite para encadeamentos apenas com data. No final do mês, o limite ajusta-se ao último dia válido (31 de outubro retrocede até 30 de abril). Datas futuras são excluídas. Encadeamentos com timestamp preservam o relógio de referência no limite. O painel utiliza a mesma janela ao preencher espaços vazios de projetos com encadeamentos recentes.
 
-## Choosing your own projects
+## Escolher os seus próprios projetos
 
-The owner sees compact project pills beside the FA/FFA controls in the logbook and on project cards/details:
+O proprietário vê botões compactos de projeto ao lado dos controlos FA/FFA no livro de ascensões e nos cartões/detalhes de projeto:
 
-- **Mark project** selects a logged outdoor route even after just one session or a year without activity.
-- **Not a project** / **Unmark project** dismisses it from Projects, the dashboard and the active-project count until the owner marks it again or restores detection.
-- **Use automatic** removes the manual choice and restores the rules above.
+- **Marcar projeto** seleciona uma via outdoor registada, mesmo após apenas uma sessão ou um ano sem atividade.
+- **Não é um projeto** / **Desmarcar projeto** remove-o de Projetos, do painel e da contagem de projetos ativos até que o proprietário o marque novamente ou restaure a deteção.
+- **Usar automático** remove a escolha manual e restaura as regras acima.
 
-Each pill saves directly. Logbook pills keep you on the same filtered page; project-card/detail pills return to the project list. The Project / Not a project tag shows a manual choice without relying on colour.
+Cada botão guarda diretamente. Os botões do livro de ascensões mantêm-no na mesma página filtrada; os botões de cartão/detalhe de projeto regressam à lista de projetos. A etiqueta Projeto / Não é um projeto mostra uma escolha manual sem depender da cor.
 
-Selections are local metadata and survive syncs, cache rebuilds and even a route being removed upstream and later returning. They do not change theCrag's logbook or its public Project flag. Only a real logged send makes a selected project sent. Selected sends outside the six-month window appear under **Earlier selected sends** instead of Recently sent. Settings → Wipe clears selections. Visitors can read the resulting projects but cannot change the choices. Indoor and unlogged routes cannot be manually included.
+As seleções são metadados locais e sobrevivem a sincronizações, reconstruções de cache e até à remoção de uma via na origem e ao seu posterior retorno. Estas não alteram o livro de ascensões do theCrag nem a sua etiqueta pública de Projeto. Apenas uma encadeamento real registada faz com que um projeto selecionado passe a encadeado. Encadeamentos selecionados fora da janela de seis meses aparecem em **Encadeamentos selecionados anteriores** em vez de Encadeados recentemente. Definições → Limpar limpa as seleções. Os visitantes podem ver os projetos resultantes, mas não podem alterar as escolhas. Vias indoor e não registadas não podem ser incluídas manualmente.
 
-## Project details, progression and estimates
+## Detalhes do projeto, progressão e estimativas
 
-Click a project name on the Projects page or dashboard to open its detail page. It shows the route, public guidebook excerpts when cached, dated session progression, and previous tries/sends (including climbed pitch labels). The bottom link opens every logbook entry for that exact route, including older repeats. Private ascent notes stay in the logbook under the existing owner-only visibility setting.
+Clique no nome de um projeto na página Projetos ou no painel para abrir a sua página de detalhes. Mostra a via, excertos do guia público quando em cache, progressão da sessão datada e tentativas/encadeamentos anteriores (incluindo etiquetas de lances escalados). O link inferior abre todos os registos do livro de ascensões para essa via exata, incluindo repetições mais antigas. As notas de ascensão privadas permanecem no livro de ascensões sob a definição de visibilidade existente apenas para o proprietário.
 
-The **approximate readiness** bar follows the goals readiness approach: it measures supporting evidence, not a percentage of a grade or the probability of sending. Only a logged send on this route completes the bar. Another route at the same grade cannot do that. Earlier sessions use only evidence available by that climbing day, so a later send does not rewrite their readiness.
+A barra de **prontidão aproximada** segue a abordagem de prontidão de objetivos: mede as evidências de apoio, não uma percentagem de um grau ou a probabilidade de encadear. Apenas um encadeamento registado nesta via completa a barra. Outra via no mesmo grau não pode fazer isso. Sessões anteriores usam apenas evidências disponíveis até esse dia de escalada, pelo que uma encadeamento posterior não reescreve a sua prontidão.
 
-For each reference day, the model uses the preceding 365 days (including that day) of outdoor sends in the same discipline and grade scale, using effective climbed grades. Supporting pyramid counts use distinct routes; repeats do not fill the pyramid again. The target route is excluded from supporting evidence.
+Para cada dia de referência, o modelo utiliza os 365 dias precedentes (incluindo esse dia) de encadeamentos outdoor na mesma disciplina e escala de graus, utilizando graus escalados efetivos. As contagens da pirâmide de apoio utilizam vias distintas; repetições não preenchem a pirâmide novamente. A via alvo é excluída das evidências de apoio.
 
-- Best recent send at/above target: 60 points; one step below: 35; two steps below: 10; otherwise zero.
-- Two distinct routes one step below add up to 20 points, and four two steps below add up to 25 points.
-- Unsuccessful tries on the target add up to 15 points, against a soft target of 15, 35 or 75 tries. The horizon is **Short-term** when the gap to your recent best is at most one step, **Medium** for two, otherwise **Long-haul** (also when no recent send is known).
-- The base model caps at 94%, then gains one point per additional valid climbing day on this route (the first day establishes the baseline), up to 99% until this project has a logged send. Unknown grades have no estimate. V-scale zero/negative grades are supported and never mixed with route grades.
+- Melhor encadeamento recente no alvo ou acima: 60 pontos; um grau abaixo: 35; dois graus abaixo: 10; caso contrário, zero.
+- Duas vias distintas um grau abaixo somam 20 pontos, e quatro vias dois graus abaixo somam 25 pontos.
+- Tentativas sem sucesso no alvo somam até 15 pontos, face a um objetivo flexível de 15, 35 ou 75 tentativas. O horizonte é de **Curto prazo** quando a diferença para o seu melhor recente é de no máximo um grau, **Médio** para dois, caso contrário é de **Longo curso** (também quando não se conhece nenhum encadeamento recente).
+- O modelo base atinge o limite de 94%, ganhando depois um ponto por cada dia de escalada válido adicional nesta via (o primeiro dia estabelece a linha de base), até 99% até que este projeto tenha um encadeamento registado. Graus desconhecidos não têm estimativa. Graus zero/negativos da escala V são suportados e nunca misturados com graus de vias.
 
-Practice can raise this bar without proving that a particular move is solved. Grades and logged effort cannot reveal beta, conditions, injuries or confidence, so this is an explainable heuristic, not a scientifically validated model.
+A prática pode subir esta barra sem provar que um movimento específico foi resolvido. Os graus e o esforço registado não podem revelar o beta, as condições, as lesões ou a confiança, pelo que esta é uma heurística explicável e não um modelo validado cientificamente.
 
-**Estimated work remaining** compares your history of completed outdoor projects in the same discipline and scale, within one numeric grade step. First-go sends do not enter this cohort; partial-pitch sends below the route grade do not stand in for whole-route sends. For each metric separately, at least three completed projects must have taken more sessions/tries than you have logged so far. The displayed range is the middle half (25th–75th percentile, using enclosing observed ranks) of those totals minus your logged work; remaining tries include the eventual send. When you exceed that history or there are too few comparisons, the estimate is withheld rather than inventing a deadline. Cohorts include all recorded years, while readiness uses recent sends.
+**Trabalho restante estimado** compara o seu histórico de projetos outdoor concluídos na mesma disciplina e escala, dentro de um intervalo de um grau numérico. Encadeamentos à primeira não entram nesta coorte; encadeamentos de lances parciais abaixo do grau da via não substituem encadeamentos da via completa. Para cada métrica separadamente, pelo menos três projetos concluídos devem ter levado mais sessões/tentativas do que as que registou até agora. O intervalo apresentado é a metade central (percentil 25–75, utilizando classificações observadas envolventes) desses totais menos o seu trabalho registado; as tentativas restantes incluem a eventual encadeamento. Quando excede esse histórico ou existem poucas comparações, a estimativa é omitida em vez de se inventar um prazo. As coortes incluem todos os anos registados, enquanto a prontidão utiliza encadeamentos recentes.
 
-These estimates describe completed projects only: unsent projects and unlogged attempts are absent, and ability changes over time. They are rough personal comparisons, not guaranteed remaining effort. Session totals count valid written calendar days. Missing, invalid and future dates are listed in history but excluded from progression/estimates. Send-entry attempt counts include the successful try and may overlap separate failure entries; summaries use the larger failure total instead of adding both. A later repeat remains visible without changing which send first completed the project.
+Estas estimativas descrevem apenas projetos concluídos: projetos não encadeados e tentativas não registadas estão ausentes, e a capacidade muda com o tempo. São comparações pessoais aproximadas, não um esforço restante garantido. Os totais de sessões contam dias civis escritos válidos. Datas em falta, inválidas e futuras são listadas no histórico, mas excluídas da progressão/estimativas. As contagens de tentativas no registo da encadeamento incluem a tentativa bem-sucedida e podem sobrepor-se a registos de falha separados; os resumos utilizam o total de falhas maior em vez de somar ambos. Uma repetição posterior permanece visível sem alterar qual a encadeamento que completou primeiro o projeto.
 
-## New route?
+## Nova via?
 
-When a project has **no grade** on theCrag (or is literally graded “Project” / “Proj”), cards show a **New route?** badge — usually a new line you are bolting or still working. The same badge also appears for **wide provisional spans** such as `21-23` or `V1-3`, which often mean the grade is still being dialled in. Adjacent half-grades like `V1/2` stay ordinary published grades and do not get the badge. The grade chip still shows the parsed midpoint when one exists; only the badge changes. A definite theCrag **Project** flag (from route-info import) shows the separate Project badge instead.
+Quando um projeto **não tem grau** no theCrag (ou está literalmente graduado como “Project” / “Proj”), os cartões mostram um selo **Nova via?** — geralmente uma nova linha que está a equipar ou ainda a trabalhar. O mesmo selo também aparece para **intervalos provisórios amplos**, tais como `21-23` ou `V1-3`, o que geralmente significa que o grau ainda está a ser definido. Meios-graus adjacentes como `V1/2` permanecem como graus publicados normais e não recebem o selo. O chip de grau continua a mostrar o ponto médio analisado quando este existe; apenas o selo muda. Uma etiqueta definitiva de **Projeto** do theCrag (da importação de informações da via) mostra, em vez disso, o selo de Projeto separado.
 
-## Guidebook text on project cards
+## Texto do guia nos cartões de projeto
 
-When **route data import** has cached public guidebook data for a route, project cards can show:
+Quando a **importação de dados da via** tem dados de guias públicos em cache para uma via, os cartões de projeto podem mostrar:
 
-- A short **description** excerpt
-- An **access** warning when the guidebook lists access issues (for example closed or tolerated crags)
+- Um pequeno excerto da **descrição**
+- Um aviso de **acesso** quando o guia lista problemas de acesso (por exemplo, falésias fechadas ou toleradas)
 
-That text comes from theCrag’s public route pages (`beta` fields such as Description and Access issues). It is **not** your private logbook notes.
+Esse texto provém das páginas de vias públicas do theCrag (campos `beta` como Descrição e Problemas de acesso). **Não** são as suas notas privadas do livro de ascensões.
 
-### Privacy
+### Privacidade
 
-- **Private ascent notes** (`ascents.comment`) stay separate. They only appear in the logbook when you opt in under Settings, and never on project cards or dashboard stats.
-- **Guidebook beta** is public community content. Crag Stats stores short excerpts in `routes.beta_json` during the same opt-in route import as FA history — never mixed with notes.
+- **Notas de ascensão privadas** (`ascents.comment`) permanecem separadas. Estas apenas aparecem no livro de ascensões quando ativa a opção em Definições, e nunca nos cartões de projeto ou nas estatísticas do painel.
+- O **beta do guia** é conteúdo público da comunidade. O Crag Stats armazena pequenos excertos em `routes.beta_json` durante a mesma importação de vias opcional que o histórico de FA — nunca misturados com as notas.
 
-### Licensing & attribution
+### Licenciamento e atribuição
 
-theCrag guidebook content may be licensed under terms such as [Creative Commons BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Route pages often credit contributors (for example local clubs). Crag Stats shows **short excerpts** only, links back to the **route page on theCrag**, and labels the source (CC BY-SA). For the full description, ethics, approach and current access status, use the link on the card.
+theCrag pode disponibilizar conteúdos do guia sob licenças como a [Creative Commons BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). As páginas das vias creditam frequentemente os contribuidores (por exemplo, clubes locais). O Crag Stats mostra apenas **pequenos excertos**, inclui links para a **página da via no theCrag** e identifica a fonte (CC BY-SA). Para obter a descrição completa, ética, aproximação e estado de acesso atual, utilize o link no cartão.
 
-Route import is **off by default** (`ROUTE_DATA_IMPORT`). Set `ROUTE_DATA_IMPORT=true` on the server and restart if you want guidebook excerpts and automatic FA hints; see [First ascents](/docs/first-ascents) for the privacy and pacing limits.
+A importação de vias está **desativada por defeito** (`ROUTE_DATA_IMPORT`). Defina `ROUTE_DATA_IMPORT=true` no servidor e reinicie se pretender excertos do guia e dicas automáticas de FA; consulte [Primeiras ascensões](/docs/first-ascents) para saber os limites de privacidade e de ritmo.

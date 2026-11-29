@@ -1,5 +1,5 @@
-# Docs
+# Documentação
 
-How Crag Stats works out the numbers on your dashboard. Crag Stats reads your [theCrag](https://www.thecrag.com/) logbook; theCrag stays the source of truth, and everything here is computed from what you've logged.
+Como o Crag Stats calcula os números no teu painel. O Crag Stats lê o teu livro de registos do [theCrag](https://www.thecrag.com/); o theCrag continua a ser a fonte principal e tudo aqui é calculado a partir do que registaste.
 
-Pick a topic below. Every dashboard card that uses one of these ideas links back here.
+Escolhe um tópico abaixo. Cada cartão do painel que utiliza uma destas ideias tem um link para aqui.

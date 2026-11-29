@@ -1,110 +1,103 @@
-# Badges
+# 배지
 
-Most badges celebrate climbing milestones: your first session or send, ascent totals, grades and more. These use the dates of the relevant climbs in your logbook. Importing an older climb can therefore move a climbing milestone earlier.
+대부분의 배지는 첫 세션이나 첫 완등, 총 등반 횟수, 난이도 등 클라이밍 이정표를 기념합니다. 이러한 배지는 로그북에 기록된 해당 등반의 날짜를 기준으로 합니다. 따라서 과거 등반 기록을 가져오면 클라이밍 이정표 달성 날짜가 앞당겨질 수 있습니다.
 
-**First Moves** celebrates bringing your logbook into Crag Stats. Its date is the first successful import or sync containing at least one ascent, and its count is saved with that import. Later syncs and imported older climbs do not move it. It has no link to an individual climb. Import timestamps use the site's display time zone.
+**첫 발걸음**은 로그북을 Crag Stats로 가져온 것을 기념합니다. 이 배지의 날짜는 등반 기록이 하나 이상 포함된 첫 가져오기 또는 동기화 성공 시점으로 정해지며, 당시 횟수가 함께 저장됩니다. 이후의 동기화나 과거 등반 기록 가져오기로는 날짜가 변경되지 않습니다. 개별 등반 기록과는 연결되지 않습니다. 가져오기 타임스탬프는 사이트의 표시 시간대를 따릅니다.
 
-If an older database has no saved import date, the next successful non-empty import supplies it. Existing saved dates are preserved.
+이전 데이터베이스에 저장된 가져오기 날짜가 없는 경우, 비어 있지 않은 다음 가져오기 성공 시 해당 날짜가 기록됩니다. 기존에 저장된 날짜는 그대로 유지됩니다.
 
-Wiping local data resets this milestone along with the logbook; the next successful non-empty import starts a new one.
+로컬 데이터를 초기화하면 로그북과 함께 이 이정표도 재설정되며, 비어 있지 않은 다음 가져오기 성공 시 새 이정표가 시작됩니다.
 
-## Order
+## 정렬 순서
 
-Earned badges are listed by the climb that earned them, most recent first. The dashboard card shows the latest eight. Badges earned on the same day keep their gallery order. First Moves and the community-ascent estimates are not tied to a climb, so they come after every climb-dated badge.
+획득한 배지는 해당 배지를 달성한 등반을 기준으로 최신순으로 나열됩니다. 대시보드 카드에는 최근 여덟 개가 표시됩니다. 같은 날에 획득한 배지는 갤러리 순서를 유지합니다. 첫 발걸음과 커뮤니티 등반 추정치 배지는 특정 등반과 연결되지 않으므로, 등반 날짜가 있는 모든 배지 뒤에 표시됩니다.
 
-## Counted tick types
+## 집계할 틱 유형
 
-The **Counted tick types** setting in Settings → Display & visibility decides which of your logged ascents each badge follows. See [Tick types](/docs/tick-types) for the setting itself.
+설정 → 표시 및 공개 범위의 **집계할 틱 유형** 설정에 따라 각 배지가 어떤 등반 기록을 반영할지 결정됩니다. 설정 자체에 대한 자세한 내용은 [틱 유형](/docs/tick-types)을 참고하세요.
 
-- Tick types set to **Projects & goals only** are out of headline ascents and dashboard totals, but they still earn badges: **Persistence Pays**, the consecutive-day streaks, **Multipitch Day**, **Travel Week**, the height milestones, and other activity badges all keep counting them. Height milestones therefore keep growing from working burns even though your ascent totals stay lean.
-- Tick types set to **Hide** earn nothing: those ascents are excluded from badges as well as every other analytic.
+- **프로젝트 및 목표 전용**으로 설정된 틱 유형은 주요 완등 수와 대시보드 총합에서는 제외되지만, 배지는 계속 획득할 수 있습니다. **꾸준함의 결실**, 연속 등반 기록, **멀티피치 데이**, **투어 위크**, 등반 높이 이정표 및 기타 활동 배지는 모두 해당 기록을 계속 집계합니다. 따라서 총 완등 수는 간결하게 유지되면서도 루트 작업 시도를 통해 등반 높이 이정표는 계속 쌓입니다.
+- **숨김**으로 설정된 틱 유형은 아무것도 획득하지 못하며, 해당 등반 기록은 배지뿐만 아니라 다른 모든 분석에서도 제외됩니다.
 
-The distinction is deliberate. Headline totals filter what you send, while badges describe what you did — a working burn is still a day on the rock, and it still counts towards the badges that celebrate that. If a badge you expect has not appeared, check whether its tick type is hidden rather than merely out of the totals.
+이 구분은 의도된 것입니다. 주요 총합은 완등한 기록을 선별하고, 배지는 실제 활동을 반영합니다. 루트 작업 트라이 역시 바위 위에서 보낸 하루이므로, 이를 기념하는 배지에는 계속 반영됩니다. 기대했던 배지가 표시되지 않는다면 해당 틱 유형이 총합에서 제외된 것뿐 아니라 숨김으로 설정되어 있는지 확인해 보세요.
 
-## Distance climbed
+## 등반 거리
 
-Height badges count the total height of your logged climbs: 1, 5, 10, 20, 50, 100, and 150 km. Each one is dated by the climb that takes your running total past the mark. **250m Day** instead sums the height climbed on a single calendar day.
+높이 배지는 기록한 등반의 총 높이를 집계합니다: 1, 5, 10, 20, 50, 100, 150km. 각 배지는 누적 합계가 기준치를 넘어선 등반의 날짜로 기록됩니다. 반면 **하루 250m**는 하루 동안 등반한 높이의 합계를 계산합니다.
 
-Badge thresholds are defined in metric and never change with the display-unit setting. Only the wording converts: with imperial units selected, **1 km climbed** reads in miles and **250m Day** reads in feet. The same climbs earn exactly the same badges in either unit system. See [Display settings](/docs/display-settings).
+배지 기준치는 미터법으로 정의되며 표시 단위 설정에 따라 바뀌지 않습니다. 문구만 변환됩니다. 야드파운드법 단위를 선택하면 **1km 등반**은 마일로, **하루 250m**는 피트로 표시됩니다. 어느 단위 체계를 사용하든 동일한 등반으로 완전히 동일한 배지를 획득합니다. [표시 설정](/docs/display-settings)을 참고하세요.
 
-## Weather
+## 날씨
 
-**Heat Wave**, **Freeze Frame**, **Rain Check**, **Climbing in the Snow**, **Blown Away**, **Bluebird**, **Sticky**, **Storm Send**, and **Four Seasons** need the optional outdoor weather cache (`WEATHER_IMPORT`). See [Weather](/docs/weather). Until those days are fetched, the badges stay locked. **Storm Send** requires a successful send on a heavy-rain day; attempts alone do not count.
+**폭염**, **한파**, **우천**, **설중 등반**, **강풍**, **쾌청**, **습한 날**, **폭풍 완등**, **사계절** 배지에는 선택 사항인 야외 날씨 캐시(`WEATHER_IMPORT`)가 필요합니다. [날씨](/docs/weather)를 참고하세요. 해당 날짜의 날씨를 가져오기 전까지 이 배지들은 잠금 상태로 유지됩니다. **폭풍 완등**은 폭우가 내린 날에 성공적으로 완등해야 하며, 시도만으로는 인정되지 않습니다.
 
-## Almost there
+## 달성 임박
 
-On the full **[Badges](/badges)** page, **Almost there** lists up to three locked badges that are closest to completion. Only **countable** thresholds qualify (ascent totals, height, grade-band sends, FA/FFA counts, routes set, and similar). One-shot badges such as holiday days, weather days or First Moves are excluded. Progress is ranked by percent of the target (capped below 100% until earned), then by smaller targets when percentages tie. The dashboard badges card still shows recent earned badges only.
+전체 **[배지](/badges)** 페이지의 **달성 임박**에는 완료에 가장 가까운 잠금 상태 배지가 최대 세 개까지 표시됩니다. 횟수를 셀 수 있는 기준만 해당됩니다(총 등반 횟수, 등반 높이, 난이도 구간별 완등, 초등/여성 초등 횟수, 루트 개척 수 등). 공휴일 등반, 날씨 배지, 첫 발걸음 같은 일회성 배지는 제외됩니다. 진행도는 목표 대비 백분율(획득 전까지는 100% 미만으로 제한) 순으로 정렬되며, 백분율이 같으면 목표치가 더 작은 배지가 우선합니다. 대시보드 배지 카드에는 여전히 최근 획득한 배지만 표시됩니다.
 
-## Partners, multipitch and travel
+## 파트너, 멀티피치 및 투어
 
-These four badges use fields already in your logbook and are dated by the climb that completes them:
+다음 네 가지 배지는 로그북에 이미 있는 필드를 사용하며, 조건을 완료한 등반의 날짜로 기록됩니다:
 
-| Badge                | Rule                                                                                                                                                                                                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Crowded Belay**    | One ascent lists 3 or more different partners (names are matched ignoring case).                                                                                                                                                           |
-| **Multipitch Day**   | You send 3 or more pitches in one calendar day: pitch ranges and lists are expanded and deduplicated per route/day. Whole-route and individual-pitch logs do not double-count. When cached API pitch ticks exist, only sent pitches count. |
-| **Travel Week**      | You log climbs at 4 different outdoor crags within any 7 consecutive days. Gyms and unknown crags do not count.                                                                                                                            |
-| **Persistence Pays** | You send a route for the first time after logging it on 4 or more different days (attempts included). Repeating a route you already sent does not count.                                                                                   |
+| 배지           | 규칙                                                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| **북적이는 빌레이** | 한 번의 등반 기록에 서로 다른 파트너가 3명 이상 등록된 경우입니다(이름은 대소문자를 구분하지 않고 일치시킵니다).                                                               |
+| **멀티피치 데이**  | 하루에 3피치 이상 완등한 경우입니다. 피치 범위와 목록은 루트 및 날짜별로 펼쳐진 뒤 중복 제거됩니다. 전체 루트 기록과 개별 피치 기록은 중복 집계되지 않습니다. 캐시된 API 피치 틱이 있는 경우 완등한 피치만 집계됩니다. |
+| **투어 위크**    | 연속된 7일 이내에 서로 다른 4곳의 야외 암장에서 등반을 기록한 경우입니다. 실내 암장과 알 수 없는 암장은 집계되지 않습니다.                                                        |
+| **꾸준함의 결실**  | 서로 다른 날에 4일 이상 기록한 루트(시도 포함)를 처음으로 완등한 경우입니다. 이미 완등한 루트를 재등하는 것은 인정되지 않습니다.                                                     |
 
-They are one-shot badges, so they do not appear in **Almost there**.
+이들은 일회성 배지이므로 **달성 임박**에는 표시되지 않습니다.
 
-## Repeats and new routes
+## 재등 및 신규 루트
 
-These badges share the rules of the [Repeats vs new routes](/docs/repeats) card. Routes are matched by their theCrag route ID, attempts count, and each badge is dated by the climb that completes it.
+이 배지들은 [재등 vs 신규 루트](/docs/repeats) 카드의 규칙을 공유합니다. 루트는 theCrag 루트 ID로 매칭되며 시도도 포함되고, 각 배지는 조건을 완료한 등반의 날짜로 기록됩니다.
 
-| Badge                  | Rule                                                                                                          |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
-| **Explorer**           | Ascents logged on 50 different routes.                                                                        |
-| **Wanderer**           | Ascents logged on 100 different routes.                                                                       |
-| **Route Collector**    | Ascents logged on 250 different routes.                                                                       |
-| **Guidebook Explorer** | Ascents logged on 500 different routes.                                                                       |
-| **Old Faithful**       | One route climbed on 10 different days. Several ascents on one day count once.                                |
-| **Home Turf**          | 25 repeat ascents (any day after a route's first logged day) on routes at one crag. First visits don't count. |
+| 배지           | 규칙                                                                   |
+| ------------ | -------------------------------------------------------------------- |
+| **탐험가**      | 서로 다른 50개 루트에서 등반을 기록했습니다.                                           |
+| **방랑자**      | 서로 다른 100개 루트에서 등반을 기록했습니다.                                          |
+| **루트 수집가**   | 서로 다른 250개 루트에서 등반을 기록했습니다.                                          |
+| **가이드북 탐험가** | 서로 다른 500개 루트에서 등반을 기록했습니다.                                          |
+| **단골 루트**    | 하나의 루트를 서로 다른 10일 동안 등반했습니다. 하루에 여러 번 등반해도 하루로 계산됩니다.                |
+| **홈그라운드**    | 한 암장의 루트들에서 재등(해당 루트를 처음 기록한 날 이후의 등반)을 25회 기록했습니다. 첫 방문은 포함되지 않습니다. |
 
-All six are countable, so they can appear in **Almost there**.
+여섯 개 모두 횟수를 셀 수 있는 배지이므로 **달성 임박**에 표시될 수 있습니다.
 
-## Summer Sun Face
+## 여름 햇볕 암벽
 
-Log an outdoor climb on an equator-facing route in local meteorological summer: N/NE/NW during December–February in the southern hemisphere, or S/SE/SW during June–August in the northern hemisphere. This conservative version covers absolute latitudes from 25° up to (but not including) 60°. Attempts count as logged climbs, as with weather-day badges. The badge unlocks once on the earliest qualifying day and has no Almost there counter.
+현지 기상학적 여름에 적도를 향한 야외 루트에서 등반을 기록합니다. 남반구에서는 12월~2월의 N/NE/NW 방향, 북반구에서는 6월~8월의 S/SE/SW 방향이 해당됩니다. 이 보수적인 기준은 절대 위도 25°부터 60°까지(상한 제외) 적용됩니다. 날씨 배지와 마찬가지로 시도도 기록된 등반으로 인정됩니다. 이 배지는 조건을 충족한 가장 이른 날짜에 한 번 잠금 해제되며 달성 임박 카운터가 없습니다.
 
-Use the route's own sun/aspect tags first. When it has no exposure tags of its own, tags inherited from its **immediate parent** (for example its sector, cliff or boulder) can fill in. The cached tag's source ID must match that exact parent. Tags from higher ancestors, unknown sources and broad geographic areas never fill in. A route's own exposure tags take priority even when the parent says something different; unknown or conflicting route directions do not trigger a parent fallback.
+루트 자체의 일조/향 태그를 우선 사용합니다. 루트 자체에 일조/향 태그가 없는 경우 **직계 상위 항목**(예: 섹터, 절벽 또는 볼더)에서 상속된 태그로 대체할 수 있습니다. 캐시된 태그의 소스 ID는 해당 직계 상위 항목과 정확히 일치해야 합니다. 더 높은 상위 항목, 출처 불명 항목 및 광역 지리적 지역의 태그는 절대 대체로 사용되지 않습니다. 상위 항목의 정보가 다르더라도 루트 자체의 일조/향 태그가 우선하며, 루트 방향이 불명이거나 상충하는 경우에는 상위 항목으로 대체되지 않습니다.
 
-At the chosen level, **All day sun** can qualify without a facing direction. **Always shady** prevents the award. Otherwise, the aspect must face the equator as described above; morning/noon/afternoon-only sun tags do not qualify on their own. Both sun and aspect tags are not required together.
+선택된 수준에서 **종일 양지** 태그가 있으면 향이 없어도 조건을 충족할 수 있습니다. **상시 음지** 태그는 배지 획득을 차단합니다. 그 외의 경우 위에서 설명한 대로 암벽이 적도를 향해야 하며, 오전/정오/오후 한정 일조 태그만으로는 조건을 충족할 수 없습니다. 일조 태그와 향 태그를 둘 다 함께 갖출 필요는 없습니다.
 
-Indoor climbs, invalid dates, tropical/high-latitude locations, legacy points of unknown precision and nearby-town approximations do not qualify. Cached-data upgrades recover route/parent/higher-ancestor provenance without another sync or external request.
+실내 등반, 유효하지 않은 날짜, 열대/고위도 지역, 정밀도를 알 수 없는 기존 좌표, 인근 마을 근사 좌표는 해당되지 않습니다. 캐시 데이터 업그레이드 시 추가 동기화나 외부 요청 없이 루트/상위 항목/더 높은 상위 지역의 출처 정보를 복구합니다.
 
-This records provider-described exposure plus a seasonal heuristic. It does not establish the time you climbed, actual sunshine, shade from overhangs or rock temperature, and requires no Open-Meteo cache. The separate heat badge describes cached high air temperature. Minimized real API tag fixtures and their provenance are documented in the repository.
+이는 제공자가 설명한 일조/향 정보와 계절별 휴리스틱을 함께 기록하는 방식입니다. 등반 시각, 실제 일조량, 오버행으로 인한 그늘, 암벽 온도는 반영하지 않으며 Open-Meteo 캐시도 필요하지 않습니다. 별도의 폭염 배지는 캐시된 높은 기온을 기준으로 합니다. 최소화된 실제 API 태그 픽스처와 그 출처는 저장소에 문서화되어 있습니다.
 
-## Greenpoint
+## 그린포인트
 
-**Greenpoint** is a one-shot badge for leading a bolted sport route on your own trad gear. It unlocks the first time you either:
+**그린포인트**는 볼트가 설치된 스포츠 루트를 개인 트래드 장비로 리드한 경우 획득하는 일회성 배지입니다. 다음 중 하나를 처음 달성할 때 잠금 해제됩니다:
 
-- log a theCrag **Green point**, **Green point onsight** or **Green point flash** tick that counts as a send, or
-- send a route listed as **Sport** with your ascent recorded as **Trad**, using a clean lead tick (onsight, flash, red point, pink point, ground-up red point or Lead).
+- 완등으로 인정되는 theCrag의 **그린포인트**, **그린포인트 온사이트** 또는 **그린포인트 플래시** 틱을 기록하거나,
+- **스포츠**로 등록된 루트를 **트래드** 방식으로 기록하고 클린 리드 틱(온사이트, 플래시, 레드포인트, 핑크포인트, 그라운드업 레드포인트 또는 리드)으로 완등한 경우입니다.
 
-Generic Tick/Send/Clean entries, attempts, top-rope and seconding don't count for the second path, because they don't show that you led on gear. Like the badges above, it does not appear in **Almost there**. See theCrag's [tick types](https://www.thecrag.com/en/article/ticktypes) for how Green point ticks are defined.
+일반 틱/완등/클린 항목, 시도, 톱로프, 세컨드 등반은 장비로 리드했음을 보여주지 않으므로 두 번째 조건에 해당하지 않습니다. 위의 배지들과 마찬가지로 **달성 임박**에는 표시되지 않습니다. 그린포인트 틱의 정의는 theCrag의 [틱 유형](https://www.thecrag.com/en/article/ticktypes) 문서를 참고하세요.
 
-## First rope-solo ascents
+## 첫 로프 솔로 등반
 
-**First Lead Rope Solo** unlocks on your first successful ascent explicitly logged as Lead solo. **First Top-Rope Solo** unlocks separately on your first successful Roped Solo / Top rope solo ascent. Each links to the earliest qualifying climb, using ascent ID to break same-day ties, and neither appears in Almost there.
+**첫 리드 로프 솔로**는 리드 솔로로 명시적으로 기록된 첫 완등 시 잠금 해제됩니다. **첫 톱로프 솔로**는 로프드 솔로 / 톱로프 솔로로 기록된 첫 완등 시 별도로 잠금 해제됩니다. 각 배지는 조건을 충족한 가장 이른 등반과 연결됩니다. 같은 날 조건을 충족한 등반이 여럿이면 등반 ID로 구분하며, 두 배지 모두 달성 임박에는 표시되지 않습니다.
 
-Classification matches the Solo climbing card. The [provider API](https://www.thecrag.com/en/article/api) documents `leadsolo` and `ropedsolo`; display labels and their case/spacing/separator variants are recognized without changing the original tick text. A cached-data upgrade repairs old completion flags only when the stored provider payload confirms the same explicit solo method. Route discipline and ascent style remain separate.
+분류 방식은 솔로 클라이밍 카드와 일치합니다. [제공자 API](https://www.thecrag.com/en/article/api)에는 `leadsolo`와 `ropedsolo`가 문서화되어 있으며, 원래 틱 텍스트를 변경하지 않고도 표시 레이블 및 대소문자/공백/구분자 변형이 인식됩니다. 캐시 데이터 업그레이드 시 저장된 제공자 페이로드에서 동일한 명시적 솔로 방식이 확인되는 경우에만 이전 완료 플래그를 복구합니다. 루트 종목과 등반 스타일은 별개로 유지됩니다.
 
-Attempts, hangdogs, retreats, free solos, deep-water solos, aid solos, ordinary top-rope ascents and entries with unknown completion do not qualify. An ascent explicitly recorded as Boulder or Second also contradicts either rope-solo method and cannot unlock these badges. Missing partners alone do not establish solo climbing. These milestones apply to indoor and outdoor climbs and need neither coordinates nor weather imports.
+시도, 행독, 후퇴, 프리 솔로, 딥워터 솔로, 에이드 솔로, 일반 톱로프 등반 및 완료 여부가 불분명한 항목은 해당되지 않습니다. 볼더 또는 세컨드로 명시적으로 기록된 등반 역시 두 로프 솔로 방식과 모순되므로 이 배지들을 잠금 해제할 수 없습니다. 파트너가 비어 있다는 것만으로는 솔로 등반으로 간주되지 않습니다. 이 이정표들은 실내 및 야외 등반 모두에 적용되며 좌표나 날씨 가져오기가 필요하지 않습니다.
 
-## Consecutive-day streaks
+## 연속 등반 기록
 
-**7-Day Streak**, **10-Day Streak** and **30-Day Streak** celebrate logging at
-least one climb on every consecutive calendar day. Attempts count, and indoor
-and outdoor climbs both count, matching the Streaks card. Multiple ascents on one
-day count once; missing or invalid dates do not establish a day. Climbing dates,
-not logging times, determine the streak without shifting their written dates
-between time zones.
+**7일 연속**, **10일 연속**, **30일 연속** 배지는 연속된 달력 날짜마다 최소 한 번 이상의 등반을 기록한 것을 기념합니다. 연속 기록 카드와 마찬가지로 시도도 포함되며 실내와 야외 등반 모두 집계됩니다. 하루에 여러 번 등반해도 하루로 계산되며, 날짜가 없거나 유효하지 않은 경우에는 일수로 인정되지 않습니다. 기록한 시간이 아닌 등반 날짜를 기준으로 하며, 시간대 간에 기록된 날짜를 이동하지 않고 연속 기록을 판정합니다.
 
-Each badge is dated to the earliest day its threshold was reached. Taking a break
-does not erase a milestone in your recorded history. These are one-shot awards
-and do not appear in Almost there.
+각 배지는 기준치에 도달한 가장 이른 날짜로 기록됩니다. 휴식기를 갖더라도 기록된 이력의 이정표는 지워지지 않습니다. 이들은 일회성 배지이며 달성 임박에는 표시되지 않습니다.
 
-## Who you climbed with
+## 함께 등반한 사람
 
-Earned badges with a qualifying climb show its recorded companions. “Partners on this ascent” refers only to the linked climb, including badges earned across several pitches, days or routes. It is not a list of everyone who contributed to the whole achievement. Missing names do not imply a solo ascent.
+조건을 충족한 등반이 연결된 획득 배지에는 해당 등반에 기록된 동행자가 표시됩니다. “이 등반의 파트너”는 여러 피치, 여러 날 또는 여러 루트에 걸쳐 획득한 배지를 포함하여 연결된 단일 등반만을 의미합니다. 전체 업적에 기여한 모든 사람의 목록이 아닙니다. 이름이 비어 있다고 해서 솔로 등반을 의미하지는 않습니다.

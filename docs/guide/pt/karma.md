@@ -1,29 +1,29 @@
 # Karma
 
-theCrag awards **Karma** for contributions to the climbing index — logging ascents and editing guidebook data. See [Karma on theCrag](https://www.thecrag.com/article/cragkarma).
+theCrag atribui **Karma** a quem contribui para o índice de escalada ao registar ascensões ou editar dados do guia. Vê o [Karma no theCrag](https://www.thecrag.com/article/cragkarma).
 
-## What Crag Stats can show
+## O que o Crag Stats pode mostrar
 
-The supporter **logbook** API account object does **not** include your personal karma total or an ascents/edits split. Area `/karma` endpoints are contributor leaderboards for a crag, not a substitute for your account score.
+O objeto de conta da API do **logbook** de apoiante **não** inclui o teu total de karma pessoal ou uma divisão entre ascensões/edições. Os endpoints de `/karma` de área são tabelas de classificação de contribuidores para uma falésia, não um substituto para a pontuação da tua conta.
 
-Until theCrag exposes personal karma (or negotiated access), the dashboard card is an **approximation of the ascent portion only**:
+Até que o theCrag exponha o karma pessoal (ou acesso negociado), o cartão do painel é apenas uma **aproximação apenas da parte da ascensão**:
 
-| Source                                        | Points                                                                          |
-| --------------------------------------------- | ------------------------------------------------------------------------------- |
-| Log Ascent                                    | **1** once per route (node), matching theCrag’s once-per-contribution-type rule |
-| Guide edits (descriptions, topos, history, …) | **Unavailable** — not reconstructible from the logbook cache                    |
+| Fonte                                              | Pontos                                                                                            |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Registar Ascensão                                  | **1** uma vez por via (nó), correspondendo à regra do theCrag de uma vez por tipo de contribuição |
+| Edições do guia (descrições, croquis, história, …) | **Indisponível** — não é possível reconstruir a partir da cache do logbook                        |
 
-When your synced account includes `routesTicked` and that figure is at least as large as the local route cache, the card uses it for the ascent total (it matches “routes you’ve logged” on theCrag). Otherwise it counts distinct routes in your local SQLite cache.
+Quando a tua conta sincronizada inclui `routesTicked` e esse valor é pelo menos tão grande quanto a cache de vias local, o cartão utiliza-o para o total de ascensões (corresponde a “vias que registaste” no theCrag). Caso contrário, conta as vias distintas na tua cache SQLite local.
 
-The **local routes logged** tile always shows the number of distinct routes linked to your cached ascents, even when the ascent estimate uses the larger account counter. Repeat ticks count once; route metadata without an ascent does not count.
+O mosaico de **vias registadas localmente** mostra sempre o número de vias distintas ligadas às tuas ascensões em cache, mesmo quando a estimativa de ascensão utiliza o contador de conta maior. As repetições contam uma única vez; os metadados da via sem uma ascensão não contam.
 
-## What it is not
+## O que não é
 
-- Not a byte-for-byte clone of the score on your theCrag profile.
-- Real karma sits in a **review queue** for about a week before it lands on your account.
-- Deleting or editing ascents, private accounts, and historical imports can leave local counts and theCrag out of sync.
-- We do **not** invent edit points from FA marks or route-setter credits — those activities may earn karma on theCrag, but the scoring rules are one-per-node per contribution type and we do not have your edit history.
+- Não é uma cópia exata da pontuação no teu perfil do theCrag.
+- O karma real fica numa **fila de revisão** durante cerca de uma semana antes de chegar à tua conta.
+- Apagar ou editar ascensões, contas privadas e importações de histórico podem deixar as contagens locais e o theCrag dessincronizados.
+- Nós **não** inventamos pontos de edição a partir de marcas de FA ou créditos de equipador — essas atividades podem ganhar karma no theCrag, mas as regras de pontuação são uma-por-nó por tipo de contribuição e não temos o teu histórico de edições.
 
-## When this can improve
+## Quando isto pode melhorar
 
-If theCrag adds karma (or ascent/edit totals) to the logbook account payload or a documented climber endpoint we can sync safely, Crag Stats can replace the estimate with the real numbers and fill in the edits tile.
+Se o theCrag adicionar o karma (ou totais de ascensão/edição) ao payload da conta do logbook ou a um endpoint de escalador documentado que possamos sincronizar em segurança, o Crag Stats poderá substituir a estimativa pelos números reais e preencher o mosaico de edições.

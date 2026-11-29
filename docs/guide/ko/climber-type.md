@@ -1,22 +1,22 @@
-# Climber type
+# 클라이머 유형
 
-The dashboard labels you with a **climber type**, such as _Sport climber_ or _Rock climber_. It sits at the top of the dashboard and in the "Climber type" card.
+대시보드에는 _스포츠 클라이머_ 또는 _암벽 클라이머_ 같은 **클라이머 유형** 레이블이 표시됩니다. 이 레이블은 대시보드 상단과 "클라이머 유형" 카드에 표시됩니다.
 
-## How it's decided
+## 유형 결정 방식
 
-1. **theCrag first, while every tick type is counted.** If your theCrag account has a climber type set (synced through the API), Crag Stats uses it as-is. Once you set any tick type to _Projects & goals only_ or _Hide_ in Settings, the label is recalculated from your counted ascents instead, so projecting burns can't keep you in the wrong discipline.
-2. **Otherwise, from your logbook.** Every counted ascent counts towards its discipline (gear style): Sport, Trad, Boulder, Top rope, Alpine, Aid, Deep-water solo, and so on. By default, attempts count too, but you can configure [counted tick types](/docs/tick-types) in Settings to keep projecting burns (like working boulder problems) from distorting your climber type.
-3. **The 40% rule.** If a single discipline makes up **at least 40%** of all your counted ascents, _and_ that discipline is **Sport, Trad, or Boulder**, you're a "Sport climber", "Trad climber", or "Boulder climber".
-4. **Everything else** is a **Rock climber**. That covers no discipline reaching 40%, or the biggest share being something like Top rope.
+1. **모든 틱 유형이 집계되는 동안에는 theCrag 설정이 우선합니다.** theCrag 계정에 클라이머 유형이 설정되어 있으면(API를 통해 동기화됨), Crag Stats는 이를 그대로 사용합니다. 설정에서 틱 유형 중 하나라도 _프로젝트 및 목표 전용_ 또는 _숨기기_로 설정하면, 대신 집계된 등반 기록을 바탕으로 레이블이 다시 계산됩니다. 따라서 프로젝트 시도로 인해 잘못된 종목으로 분류되는 것을 방지할 수 있습니다.
+2. **그렇지 않은 경우 로그북을 기준으로 결정됩니다.** 집계된 모든 등반은 각 종목(장비 스타일)인 스포츠, 트래드, 볼더, 톱로프, 알파인, 인공등반, 딥 워터 솔로 등에 반영됩니다. 기본적으로 시도도 집계됩니다. 프로젝트 시도(예를 들어 볼더 문제를 연습하는 경우)가 클라이머 유형에 영향을 주지 않도록 설정에서 [집계할 틱 유형](/docs/tick-types)을 조정할 수 있습니다.
+3. **40% 규칙.** 하나의 종목이 전체 집계된 등반의 \*\*최소 40%\*\*를 차지하고, _동시에_ 그 종목이 **스포츠, 트래드, 또는 볼더**인 경우, "스포츠 클라이머", "트래드 클라이머", 또는 "볼더 클라이머"가 됩니다.
+4. **그 외의 모든 경우**는 **암벽 클라이머**가 됩니다. 어느 종목도 40%에 도달하지 못했거나, 가장 큰 비중을 차지하는 종목이 톱로프 등인 경우가 여기에 해당합니다.
 
-The coloured bar in the card shows each discipline's share, using the same colours as everywhere else: Sport blue, Trad orange, and Boulder red.
+카드의 색상 막대는 종목별 비중을 보여 줍니다. 다른 화면과 마찬가지로 스포츠는 파란색, 트래드는 주황색, 볼더는 빨간색입니다.
 
-## Why 40%?
+## 왜 40%인가요?
 
-Most climbers mix disciplines. A threshold well below 50% still captures a clear preference (for example 47% sport, 24% boulder, and 24% trad) without forcing an all-rounder into a single box. Climbers whose time is spread fairly evenly stay "Rock climber".
+대부분의 클라이머는 여러 종목을 병행합니다. 50%보다 훨씬 낮은 기준을 적용하면 올라운더를 억지로 하나의 틀에 가두지 않으면서도 뚜렷한 선호도(예: 스포츠 47%, 볼더 24%, 트래드 24%)를 포착할 수 있습니다. 각 종목에 시간을 비교적 고르게 투자하는 클라이머는 "암벽 클라이머"로 유지됩니다.
 
-## Changing it
+## 유형 변경하기
 
-- Set a climber type on your theCrag profile and sync,
-- adjust your counted tick types in Settings if projecting attempts are skewing your discipline share, or
-- log more of the style you identify with. The label updates on the next page load.
+- theCrag 프로필에서 클라이머 유형을 설정하고 동기화하거나,
+- 프로젝트 시도가 종목 비중을 왜곡하고 있다면 설정에서 집계할 틱 유형을 조정하거나,
+- 본인이 추구하는 스타일의 등반을 더 많이 기록하세요. 레이블은 다음 페이지 로드 시 업데이트됩니다.

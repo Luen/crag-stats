@@ -1,61 +1,61 @@
-# Goals
+# Objetivos
 
-Goals turn a target in your theCrag logbook into a progress bar on the dashboard and the **Goals** page. Height and climbing-day goals fill linearly. **Grade** goals use an approximate **pyramid readiness** model so sitting one grade under the target no longer looks almost done.
+Os Objetivos transformam uma meta no teu logbook do theCrag numa barra de progresso no painel e na página de **Objetivos**. Objetivos de altura e de dias de escalada preenchem-se linearmente. Os objetivos de **Grau** utilizam um modelo aproximado de **preparação por pirâmide**, para que estar um grau abaixo da meta já não pareça quase concluído.
 
-## Goal kinds
+## Tipos de objetivos
 
-| Kind                 | What “done” means                                    | Progress bar               |
-| -------------------- | ---------------------------------------------------- | -------------------------- |
-| **Grade this year**  | A send at or above the target score in the goal year | Pyramid readiness (below)  |
-| **Height this year** | Metres climbed in that year                          | Linear: metres ÷ target    |
-| **Days this month**  | Distinct climbing days in the current calendar month | Linear: days ÷ target      |
-| **Custom**           | You mark it complete                                 | Manual (no automatic fill) |
+| Tipo                | O que significa "concluído"                                  | Barra de progresso                    |
+| ------------------- | ------------------------------------------------------------ | ------------------------------------- |
+| **Grau este ano**   | Um encadeamento no grau da meta ou acima, no ano do objetivo | Preparação por pirâmide (abaixo)      |
+| **Altura este ano** | Metros escalados nesse ano                                   | Linear: metros ÷ meta                 |
+| **Dias este mês**   | Dias de escalada distintos no mês civil atual                | Linear: dias ÷ meta                   |
+| **Personalizado**   | Tu marcas como concluído                                     | Manual (sem preenchimento automático) |
 
-Venue scope (outdoor / indoor / any) filters which ascents count. Grade goals default to **outdoor**.
+O âmbito do local (exterior / interior / qualquer) filtra quais as ascensões contabilizadas. Os objetivos de grau têm como predefinição **exterior**.
 
-Height goals always **store metres**. The create form asks for the target in your selected height unit (metres or feet) and converts feet before saving, and the progress and target labels follow that unit too. Switching units later relabels the goal without changing the stored target. See [Display settings](/docs/display-settings).
+Os objetivos de altura **armazenam sempre metros**. O formulário de criação solicita a meta na tua unidade de altura selecionada (metros ou pés) e converte pés antes de guardar; os rótulos de progresso e da meta também seguem essa unidade. Alterar as unidades mais tarde volta a rotular o objetivo sem alterar a meta guardada. Vê as [Definições de visualização](/docs/display-settings).
 
-Grade goals keep their **Routes** or **Boulders** scale. Targets and progress labels follow the corresponding grade system in Settings; changing the display system does not change the target or percentage. Suggested-goal titles follow Settings too, while custom titles stay as entered. In a goal's **Grade preferences**, you can choose its scale and whether to use an automatic title.
+Os objetivos de grau mantêm a sua escala de **Vias** ou **Boulders**. As metas e os rótulos de progresso seguem o sistema de graus correspondente nas Definições; alterar o sistema de visualização não altera a meta ou a percentagem. Os títulos de objetivos sugeridos também seguem as Definições, enquanto os títulos personalizados permanecem como foram inseridos. Nas **Preferências de grau** de um objetivo, podes escolher a sua escala e se queres utilizar um título automático.
 
-If a goal says **Grade scale needed**, its progress is unavailable until the owner chooses **Routes** or **Boulders**. Its title and saved target are preserved; a title mentioning a grade does not decide its scale.
+Se um objetivo indicar **Escala de grau necessária**, o seu progresso estará indisponível até que o proprietário escolha **Vias** ou **Boulders**. O seu título e a meta guardada são preservados; um título que mencione um grau não decide a sua escala.
 
-## Grade readiness
+## Preparação de grau
 
-A grade goal asks for a **send ≥ target** (canonical score, usually Ewbank for routes or V-scale for boulders) in the goal year. The bar is **not** `best send ÷ target` — that made 22→23 look like ~96% when you still needed the send at 23.
+Um objetivo de grau exige um **encadeamento ≥ meta** (pontuação canónica, geralmente Ewbank para vias ou escala-V para boulders) no ano do objetivo. A barra **não** é `melhor encadeamento ÷ meta` — isso fazia com que 22→23 parecesse ~96% quando ainda precisavas do encadeamento a 23.
 
-Instead the model asks how built your pyramid is under the target **N**, then how much you’ve worked near it:
+Em vez disso, o modelo avalia quão construída está a tua pirâmide abaixo da meta **N**, e depois quanto trabalhaste perto dela:
 
-1. **Done (100%)** when your best qualifying send is already ≥ N.
-2. **Base** when you have a send at N−1 (~35%) or only at N−2 (~10%).
-3. **Pyramid fill** from distinct routes with a send in those buckets — soft need of about **2 routes at N−1** and **4 at N−2** (up to about +20% and +25%).
-4. **Attempt fill** from non-send (working) ticks with effective score **≥ N−1** — up to about +20%, with a **horizon-scaled** soft need so short-term projects move faster per attempt than long-haul ones.
-5. **Cap the base model at 94%.** The first qualifying session establishes the baseline; each additional distinct climbing day with working ticks at ≥ N−1 adds one readiness point, up to 99%. Only a qualifying send reaches 100%. Multiple routes or attempts on the same day earn one session; missing, invalid and future dates earn none. Session credit follows the goal year and venue, and does not change height or climbing-day goal ratios.
+1. **Concluído (100%)** quando o teu melhor encadeamento qualificado já é ≥ N.
+2. **Base** quando tens um encadeamento a N−1 (~35%) ou apenas a N−2 (~10%).
+3. **Preenchimento da pirâmide** a partir de vias distintas com um encadeamento nesses patamares — necessidade aproximada de cerca de **2 vias a N−1** e **4 a N−2** (até cerca de +20% e +25%).
+4. **Preenchimento por tentativas** de registos sem encadeamento (projetos) com pontuação efetiva **≥ N−1** — até cerca de +20%, com uma necessidade aproximada **ajustada ao horizonte** para que os projetos a curto prazo avancem mais depressa por tentativa do que os de longo curso.
+5. **Limite do modelo base em 94%.** A primeira sessão qualificada estabelece a linha de base; cada dia de escalada distinto adicional com registos de trabalho a ≥ N−1 adiciona um ponto de preparação, até 99%. Apenas um encadeamento qualificado atinge os 100%. Múltiplas vias ou tentativas no mesmo dia contam como uma sessão; datas em falta, inválidas ou futuras não contam. O crédito da sessão segue o ano e o local do objetivo, e não altera os rácios dos objetivos de altura ou de dias de escalada.
 
-Send evidence uses the same year and venue filter as completion: **effective grade** (hardest climbed pitch on multipitch), and **distinct routes** per pyramid bucket (repeat sends on one route count once). Attempts count every qualifying working tick (repeats on the same route still nudge the bar).
+A evidência de encadeamento utiliza o mesmo filtro de ano e local que a conclusão: **grau efetivo** (enfiada mais difícil escalada numa via de várias enfiadas) e **vias distintas** por patamar da pirâmide (encadeamentos repetidos numa via contam apenas uma vez). As tentativas contam cada registo de trabalho qualificado (repetições na mesma via continuam a fazer avançar a barra).
 
-The progress line shows your best send, the N−1 / N−2 route counts, attempt evidence when present, and a short horizon hint:
+A linha de progresso mostra o teu melhor encadeamento, as contagens de vias N−1 / N−2, evidência de tentativas quando presente e uma breve dica de horizonte:
 
-| Gap to target       | Hint       | Soft attempt need (≈ fill the attempt band) |
-| ------------------- | ---------- | ------------------------------------------- |
-| 1 grade             | Short-term | ~15 attempts                                |
-| 2 grades            | Medium     | ~35 attempts                                |
-| Wider / no send yet | Long-haul  | ~75 attempts                                |
+| Distância para a meta               | Dica        | Necessidade aproximada de tentativas (≈ preencher a faixa de tentativas) |
+| ----------------------------------- | ----------- | ------------------------------------------------------------------------ |
+| 1 grau                              | Curto prazo | ~15 tentativas                                                           |
+| 2 graus                             | Médio       | ~35 tentativas                                                           |
+| Mais amplo / ainda sem encadeamento | Longo curso | ~75 tentativas                                                           |
 
-## Suggested next grade
+## Próximo grau sugerido
 
-On the **Goals** page, when you have outdoor sends in the last **two years**, Crag Stats may offer a soft suggestion: take your hardest outdoor send (route and/or boulder, kept separate) and aim for the **next grade step** this year (V5 → V6, 25 → 26). Suggestions never write a goal until you click **Add goal**. If you already track that outdoor target for the year, the chip says **Already tracking**.
+Na página de **Objetivos**, quando tens encadeamentos outdoor nos últimos **dois anos**, o Crag Stats pode oferecer uma sugestão aproximada: pega no teu encadeamento outdoor mais difícil (via e/ou boulder, mantidos separados) e foca-te no **próximo passo de grau** este ano (V5 → V6, 25 → 26). As sugestões nunca criam um objetivo até clicares em **Adicionar objetivo**. Se já estiveres a acompanhar essa meta outdoor para o ano, o marcador indica **Já a acompanhar**.
 
-## What you see
+## O que vês
 
-- **Dashboard** “Active goals” card: up to a few open goals with the same percentages and labels.
-- **Goals** page: optional suggested next-grade chips, full Active / Achieved lists, create/edit, and the same readiness copy for grade goals.
+- Cartão "Objetivos ativos" do **Painel**: até alguns objetivos em aberto com as mesmas percentagens e rótulos.
+- Página de **Objetivos**: marcadores opcionais de próximo grau sugerido, listas completas de Ativos / Alcançados, criar/editar e o mesmo texto de preparação para objetivos de grau.
 
-## Caveats
+## Ressalvas
 
-- **Approximate.** Soft pyramid numbers are a coaching rule of thumb, not a prediction that you will send N.
-- **Same-system scores.** Supporting buckets are the score ranges [N−1, N) and [N−2, N−1), so fractional sends below a target still support it. Scores use the goal’s canonical score; mixed grading systems are not converted inside the bar.
-- **Scale, year, and venue.** Route and V-scale evidence never mix. Older ticks outside the goal year, or the wrong venue, do not help readiness. V-graded DWS and highballs count with boulder goals, using the grade system rather than the gear style.
-- **Attempts are approximate.** We only see logged non-sends with a grade at ≥ N−1 — not every burn on an ungraded project.
-- **Custom goals** never auto-fill from the logbook.
+- **Aproximado.** Os números da pirâmide são uma regra geral de treino, não uma previsão de que irás encadear N.
+- **Pontuações do mesmo sistema.** Os patamares de suporte são os intervalos de pontuação [N−1, N) e [N−2, N−1), pelo que encadeamentos fracionários abaixo de uma meta ainda a suportam. As pontuações utilizam a pontuação canónica do objetivo; sistemas de graduação mistos não são convertidos dentro da barra.
+- **Escala, ano e local.** Evidências de via e de escala-V nunca se misturam. Registos mais antigos fora do ano do objetivo, ou no local errado, não contribuem para a preparação. DWS e highballs com graduação-V contam para objetivos de boulder, utilizando o sistema de graduação em vez do estilo de equipamento.
+- **As tentativas são aproximadas.** Apenas vemos registos sem encadeamento com um grau ≥ N−1 — não cada entrada num projeto sem graduação.
+- **Objetivos personalizados** nunca são preenchidos automaticamente a partir do logbook.
 
-Height and days goals stay simple linear ratios so a half-finished kilometre or month still reads as halfway.
+Os objetivos de altura e de dias permanecem como rácios lineares simples, para que um quilómetro ou um mês a meio pareça estar a metade.

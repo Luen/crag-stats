@@ -1,23 +1,23 @@
-# Offline mode
+# 오프라인 모드
 
-Installing the PWA while connected, or opening an installed app, automatically downloads an offline copy. In a normal browser tab, open **Offline copy** in the footer and choose **Download or refresh copy**. This browser saves a read-only dashboard summary (ascents, successful ascents and metres climbed) and up to the latest 5,000 logbook rows. Search works within those downloaded rows. The page states how many rows were downloaded; it does not download every dashboard chart or other app page.
+인터넷에 연결된 상태에서 PWA를 설치하거나 설치된 앱을 열면 오프라인 사본이 자동으로 다운로드됩니다. 일반 브라우저 탭에서는 푸터의 **오프라인 사본**을 열고 **사본 다운로드 또는 새로고침**을 선택하세요. 이 브라우저는 읽기 전용 대시보드 요약(등반 기록, 성공한 등반 및 등반한 미터 수)과 최신 로그북 행을 최대 5,000개까지 저장합니다. 검색 기능은 다운로드된 행 내에서 작동합니다. 이 페이지에는 다운로드된 행 수가 표시되며, 모든 대시보드 차트나 기타 앱 페이지가 다운로드되지는 않습니다.
 
-After downloading, the installed PWA can reopen without internet or access to your homeserver. Opening a page when the server is unavailable takes you to the offline viewer. You can also bookmark `/offline`. A currently open app's navigation may show a connection error; use its **Offline copy** footer link. Sync, Settings, editing, theCrag links and other pages require a connection. There is no offline logbook editor.
+다운로드가 완료된 후에는 인터넷 연결이나 홈 서버에 대한 접근 없이도 설치된 PWA를 다시 열 수 있습니다. 서버를 이용할 수 없을 때 페이지를 열면 오프라인 뷰어로 이동합니다. `/offline`을 북마크할 수도 있습니다. 현재 열려 있는 앱의 탐색 창에 연결 오류가 표시될 수 있습니다. 푸터의 **오프라인 사본** 링크를 사용하세요. 동기화, 설정, 편집, theCrag 링크 및 기타 페이지를 이용하려면 인터넷 연결이 필요합니다. 오프라인 로그북 편집기는 제공되지 않습니다.
 
-The viewer labels the saved time in UTC and always says it is a snapshot. The installed app checks on launch, reconnect and return to the foreground, and once a minute while visible. Downloads refresh when at least an hour old; failed automatic attempts wait at least five minutes before retrying. A new installation downloads immediately when connected. If the network is available but your homeserver is unreachable, the last usable copy is retained. The offline viewer also refreshes an existing copy when opened or reconnected.
+뷰어는 저장된 시간을 UTC로 표시하며 항상 스냅샷임을 나타냅니다. 설치된 앱은 실행 시, 재연결 시, 포그라운드로 복귀 시, 그리고 화면에 표시되는 동안 매 분마다 상태를 확인합니다. 다운로드 항목은 생성된 지 최소 한 시간이 지나면 새로고침되며, 자동 시도가 실패한 경우 다시 시도하기 전 최소 오 분 동안 대기합니다. 새로 설치한 경우 인터넷에 연결되면 즉시 다운로드가 진행됩니다. 네트워크는 연결되어 있으나 홈 서버에 도달할 수 없는 경우, 마지막으로 사용 가능한 사본이 유지됩니다. 오프라인 뷰어를 열거나 다시 연결할 때 기존 사본도 새로고침됩니다.
 
-Where supported and allowed by your browser, the installed app requests daily background updates, even when closed. The browser decides when these run based on connectivity, battery and app usage; they are not guaranteed. Browsers without periodic background sync refresh while the installed app is open. Leave the app connected long enough for its first download before heading offline.
+브라우저에서 지원하고 허용하는 경우, 설치된 앱은 앱이 닫혀 있어도 매일 백그라운드 업데이트를 요청합니다. 브라우저는 연결 상태, 배터리 및 앱 사용량을 바탕으로 실행 시점을 결정하므로 업데이트가 보장되지는 않습니다. 주기적 백그라운드 동기화를 지원하지 않는 브라우저는 설치된 앱이 열려 있는 동안 새로고침을 진행합니다. 오프라인 상태로 이동하기 전에 첫 다운로드가 완료될 때까지 앱 연결을 유지해 주세요.
 
-## Privacy and retention
+## 개인정보 보호 및 데이터 보존
 
-Installing the app enables local downloads, so only install or download on a device where you are comfortable keeping a local copy of publicly viewable climb names, dates, grades and partners. Private notes, raw provider data, credentials and Settings responses are never included. Normal app pages and their server data responses are never saved by the offline worker.
+앱을 설치하면 로컬 다운로드가 활성화되므로, 공개적으로 볼 수 있는 등반 이름, 날짜, 난이도 및 동반자 정보의 로컬 사본을 보관해도 괜찮은 기기에만 설치하거나 다운로드하세요. 비공개 메모, 원본 제공업체 데이터, 인증 정보 및 설정 응답은 절대 포함되지 않습니다. 일반 앱 페이지와 해당 서버 데이터 응답은 오프라인 워커에 의해 저장되지 않습니다.
 
-Whole-app password protection (`APP_PASSWORD` plus `AUTH_SCOPE=all`) disables data downloads, including for signed-in owners. The empty offline viewer remains accessible. This avoids retaining authenticated logbook pages that could bypass login. With an external access proxy, a browser download remains a local copy: clearing it is your responsibility before sharing the device.
+전체 앱 비밀번호 보호(`APP_PASSWORD` 및 `AUTH_SCOPE=all`)는 로그인한 소유자를 포함하여 데이터 다운로드를 비활성화합니다. 비어 있는 오프라인 뷰어는 계속 접근할 수 있습니다. 이를 통해 로그인 절차를 우회할 수 있는 인증된 로그북 페이지가 남아있는 것을 방지합니다. 외부 액세스 프록시를 사용하는 경우 브라우저 다운로드는 로컬 사본으로 남으므로, 기기를 공유하기 전에 이를 삭제하는 것은 사용자의 책임입니다.
 
-Choose **Clear offline copy** to remove downloaded data and pause automatic downloads, including after restarting or updating the app. **Download or refresh copy** resumes them. Logout and app mutations such as Settings wipe also clear this browser's download and pause automatic downloads, including in-flight downloads and other open viewer tabs. Other browsers learn about a wipe, changed note visibility/grade preferences or whole-app protection when they next reach the server. A server cannot revoke a copy on a disconnected device immediately.
+앱을 다시 시작하거나 업데이트한 후를 포함하여 다운로드된 데이터를 삭제하고 자동 다운로드를 일시 중지하려면 **오프라인 사본 삭제**를 선택하세요. **사본 다운로드 또는 새로고침**을 선택하면 다시 재개됩니다. 로그아웃 및 설정 초기화와 같은 앱 변경 작업은 진행 중인 다운로드 및 열려 있는 다른 뷰어 탭을 포함하여 이 브라우저의 다운로드를 삭제하고 자동 다운로드를 일시 중지합니다. 다른 브라우저는 다음에 서버에 연결될 때 데이터 삭제, 메모 공개 여부/난이도 설정 변경 또는 전체 앱 보호 상태를 반영하게 됩니다. 서버는 연결이 끊긴 기기에 있는 사본을 즉시 취소할 수 없습니다.
 
-Downloads expire after seven days (and are removed when opened/checked). The download is limited to 10 MB. App updates remove copies saved by older worker builds; the installed app downloads a replacement while connected unless automatic downloads are paused. Your browser may evict storage earlier, especially in private browsing or under storage pressure. Clearing the browser's site data removes all offline assets and the pause preference too.
+다운로드 항목은 칠 일 후에 만료됩니다(열거나 확인할 때 삭제됩니다). 다운로드 용량은 10MB로 제한됩니다. 앱 업데이트 시 이전 워커 빌드로 저장된 사본은 삭제되며, 자동 다운로드가 일시 중지되어 있지 않다면 설치된 앱이 연결된 동안 대체 사본을 다운로드합니다. 특히 개인 정보 보호 브라우징 모드이거나 저장 공간이 부족한 경우 브라우저가 저장 공간을 더 일찍 정리할 수 있습니다. 브라우저의 사이트 데이터를 삭제하면 모든 오프라인 자산과 일시 중지 설정도 함께 삭제됩니다.
 
-## Installation and support
+## 설치 및 지원
 
-Service workers need HTTPS or localhost. A plain HTTP LAN address cannot use offline mode; configure HTTPS for phone/home-network installs. Storage must be permitted by your browser. Some browsers, including iOS home-screen apps, only expose installation when the installed app is first opened; open it while connected to prepare its copy. Offline mode works in a supporting browser tab as well as an installed PWA.
+서비스 워커에는 HTTPS 또는 localhost가 필요합니다. 일반 HTTP LAN 주소에서는 오프라인 모드를 사용할 수 없습니다. 스마트폰이나 홈 네트워크 설치를 위해 HTTPS를 구성하세요. 브라우저에서 저장 공간 사용이 허용되어야 합니다. iOS 홈 화면 앱을 포함한 일부 브라우저는 설치된 앱을 처음 열 때만 설치 기능을 제공하므로, 사본을 준비하려면 연결된 상태에서 앱을 여세요. 오프라인 모드는 설치된 PWA뿐만 아니라 이를 지원하는 브라우저 탭에서도 작동합니다.

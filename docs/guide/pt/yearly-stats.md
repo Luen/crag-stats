@@ -1,25 +1,25 @@
-# Yearly stats
+# Estatísticas anuais
 
-The year-over-year table always shows ascent and onsight differences as counts, and height differences in your selected height unit, independently of the chart metric.
+A tabela comparativa anual sempre mostra as diferenças de ascensões e de onsights como contagens, e as diferenças de altura na sua unidade de medida de altura selecionada, independentemente da métrica do gráfico.
 
-The **Yearly stats** dashboard card (and the charts on **[Activity](/activity)** when that page is enabled) show how your volume changes year by year.
+O cartão do painel **Estatísticas anuais** (e os gráficos em **[Atividade](/activity)** quando essa página está ativa) mostram como o seu volume muda ano a ano.
 
-## Per year
+## Por ano
 
-Bars (oldest → newest) for the selected metric:
+Barras (mais antiga → mais recente) para a métrica selecionada:
 
-- **Ascents** — every logged tick that year
-- **Sends** — successful ticks only (see [Tick types](/docs/tick-types))
-- **Height** — summed ascent height (in meters or feet, matching your preferred height unit in Settings), falling back to route height when the tick has none
+- **Ascensões** — cada registo inserido naquele ano
+- **Encadeamentos** — apenas registos de sucesso (veja [Tipos de registo](/docs/tick-types))
+- **Altura** — soma da altura das ascensões (em metros ou pés, de acordo com a sua unidade de medida de altura preferida em Definições), recorrendo à altura da via quando o registo não possuir essa informação
 
-The small figure under each bar is the **year-over-year delta** versus the previous calendar year (or “—” for your first year). Year bars link to `/logbook?year=`.
+O número pequeno abaixo de cada barra é a **variação anual** em relação ao ano civil anterior (ou “—” para o seu primeiro ano). As barras de ano levam para `/logbook?year=`.
 
-## Cumulative
+## Acumulado
 
-A thick accent line is your **running career total** for the selected metric. Thin coloured overlays (when daily heatmap data is available) each restart at zero on 1 January and rise day by day across the shared Jan–Dec axis, so you can compare seasons side by side. After the last climb of a year the thin line continues **flat to December** (no invented volume). Click a day on a thin line to open `/logbook?day=` for that date (hover still shows the within-year total). Under the career dots, the parenthetical figure is **that year’s contribution**, not another YoY delta.
+Uma linha de destaque espessa é o seu **total acumulado na carreira** para a métrica selecionada. As linhas finas coloridas (quando há dados do mapa de calor diário) recomeçam do zero a 1 de janeiro. Cada linha sobe dia a dia no mesmo eixo de janeiro a dezembro para poder comparar as épocas lado a lado. Após a última escalada de um ano, a linha fina continua **plana até dezembro** (sem volume inventado). Clique em um dia em uma linha fina para abrir `/logbook?day=` para essa data (ao passar o rato, o total dentro do ano ainda é exibido). Sob os pontos da carreira, o valor entre parênteses é a **contribuição daquele ano**, não outra variação anual.
 
-Your chart-mode preference is stored in the browser (`cs_yearly_chart`).
+Sua preferência de modo de gráfico é armazenada no navegador (`cs_yearly_chart`).
 
-## Year-over-year table
+## Tabela comparativa anual
 
-Expand **Year-over-year table** on the card for numeric deltas across ascents, height, and onsights for every year in the logbook.
+Expanda a **Tabela comparativa anual** no cartão para ver as variações numéricas de ascensões, altura e onsights para cada ano no logbook.

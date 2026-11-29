@@ -1,23 +1,23 @@
-# Climber profile
+# 클라이머 프로필
 
-The **Climber profile** radar compares how you have been climbing over the **last 30 days** (inner series) with the **last 90 days** (outer series). Each axis is scored 0–100 from your local logbook — not a theCrag leaderboard score.
+**클라이머 프로필** 레이더 차트는 **최근 30일**(안쪽 그래프)과 **최근 90일**(바깥쪽 그래프) 동안의 등반 기록을 비교해 보여줍니다. 각 축은 theCrag 리더보드 점수가 아닌 로컬 등반 기록부를 기준으로 0–100점으로 산출됩니다.
 
-## Axes
+## 평가 축
 
-| Axis              | What it rewards                                                                 |
-| ----------------- | ------------------------------------------------------------------------------- |
-| **Volume**        | How many ascents you logged relative to the window length.                      |
-| **Style variety** | How many distinct climb styles appear (sport, trad, boulder, …).                |
-| **Density**       | How many distinct active days you climbed, relative to the window.              |
-| **Height**        | Metres climbed (ascent or route height) relative to the window.                 |
-| **Intensity**     | Average and peak effective grades in the window (harder ticks push this up).    |
-| **Consistency**   | Mix of send rate and onsight/flash share — finishing climbs and first-go ticks. |
+| 축           | 반영 요소                                                 |
+| ----------- | ----------------------------------------------------- |
+| **등반량**     | 기간 대비 기록한 등반 횟수입니다.                                   |
+| **스타일 다양성** | 얼마나 다양한 등반 스타일(스포츠, 트래드, 볼더 등)이 포함되었는지 나타냅니다.         |
+| **밀도**      | 기간 대비 실제로 등반한 날이 며칠인지 나타냅니다.                          |
+| **등반 높이**   | 기간 대비 등반한 거리(등반 기록 또는 루트 높이, 미터 단위)입니다.               |
+| **강도**      | 기간 내 평균 및 최고 유효 난이도입니다(더 어려운 완등 기록이 있을수록 점수가 올라갑니다).  |
+| **일관성**     | 완등률과 온사이트/플래시 비율의 조합으로, 루트를 완등하고 첫 시도에 성공한 정도를 반영합니다. |
 
-Scores are capped at 100. Quiet periods pull axes in; a busy trip or projecting block pushes them out. Treat the shape as a nudge, not a diagnosis.
+점수는 최대 100점까지입니다. 등반이 뜸한 시기에는 축이 안쪽으로 줄어들고, 활발한 등반 트립이나 프로젝트 집중 기간에는 바깥쪽으로 확장됩니다. 차트의 형태는 진단이 아니라 가벼운 참고 지표로 활용하세요.
 
-## Reading 30 vs 90
+## 30일과 90일 비교 해석하기
 
-- **Last 90 days** (teal fill) is your recent baseline.
-- **Last 30 days** (blue outline) shows whether the latest month is above or below that baseline on each axis.
+- **최근 90일**(청록색 채우기)은 최근의 기준선 역할을 합니다.
+- **최근 30일**(파란색 윤곽선)은 지난 한 달이 각 축에서 해당 기준선보다 높은지 낮은지를 보여줍니다.
 
-If either polygon is empty, you do not have enough dated ascents in that window yet.
+두 다각형 중 하나가 비어 있다면, 해당 기간에 날짜가 기록된 등반이 아직 충분하지 않은 것입니다.

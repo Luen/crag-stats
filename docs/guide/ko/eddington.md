@@ -1,35 +1,35 @@
-# Eddington numbers
+# 에딩턴 수
 
-Cyclists use the **Eddington number** _E_: the largest number where you have ridden at least _E_ miles on at least _E_ different days. It grows slowly and is hard to game. Going from 70 to 71 needs 71 rides of 71+ miles, so it rewards consistency more than any one big day.
+사이클리스트들은 **에딩턴 수** _E_를 사용합니다. 이는 최소 _E_일 동안 하루에 최소 _E_마일 이상을 주행한 가장 큰 숫자를 의미합니다. 이 수치는 천천히 증가하며 편법으로 올리기가 어렵습니다. 70에서 71로 올리려면 71마일 이상 주행한 날이 71일 필요하므로, 하루의 큰 성과보다 꾸준함에 더 큰 보상을 줍니다.
 
-The **Eddington numbers** card uses the same idea four ways for a climbing logbook. Open **[Eddington](/eddington)** from the dashboard card title or sidebar for year-by-year growth and upcoming milestone tables.
+**에딩턴 수** 카드는 이와 동일한 개념을 클라이밍 로그북에 네 가지 방식으로 적용합니다. 연도별 성장 추이와 다가오는 마일스톤 표를 보려면 대시보드 카드 제목이나 사이드바에서 \*\*[에딩턴](/eddington)\*\*을 여세요.
 
-## Send days
+## 완등 일수
 
-> **E days with at least E sends**
+> **최소 E회 이상 완등한 날이 E일**
 
-Every day in your logbook counts, indoor and outdoor. Only sends count (onsight, flash, red point, pink point, clean, tick and so on); attempts and hang-dogs don't. If your E is 8, you've had 8 days with 8 or more sends.
+실내와 실외를 막론하고 로그북에 기록된 모든 날이 포함됩니다. 완등(온사이트, 플래시, 레드포인트, 핑크포인트, 클린, 틱 등)만 집계되며, 시도나 행독은 포함되지 않습니다. E가 8이라면 8회 이상 완등한 날이 8일 있었다는 뜻입니다.
 
-## Vertical days
+## 등반 고도 일수
 
-> **E days with at least 10 × E metres climbed**
+> **최소 10 × E미터 이상 등반한 날이 E일**
 
-This one is closest to cycling's distance, measured in **10 m units** because a single day rarely reaches hundreds of metres. E = 12 means 12 days of 120 m or more. It uses each ascent's height, falling back to the route height, and counts attempts too, since you still climbed the metres. Ascents with no height recorded add nothing, so the number is low if theCrag has no route heights for your area.
+이 지표는 사이클링의 주행 거리와 가장 비슷하며, 하루에 수백 미터에 도달하는 경우가 드물기 때문에 **10 m 단위**로 측정합니다. E = 12는 120 m 이상 등반한 날이 12일이라는 뜻입니다. 각 등반 기록의 높이를 사용하고, 높이 기록이 없으면 루트 높이를 사용합니다. 시도 중에도 실제로 그 높이만큼 올랐으므로 시도도 집계합니다. 높이가 기록되지 않은 등반은 합산되지 않으므로, 이용하는 등반 지역의 루트 높이가 theCrag에 등록되어 있지 않으면 수치가 낮게 나옵니다.
 
-## Route grade index
+## 루트 그레이드 지수
 
-> **E different routes sent at Ewbank grade E or harder**
+> **Ewbank 그레이드 E 이상으로 완등한 서로 다른 루트 E개**
 
-This is closer to an academic **h-index** than to Eddington: E sends at grade E or above. It uses your **best send of each route**, so repeating a favourite doesn't move it, and multipitch routes count at the hardest pitch you climbed. All grades are compared on Ewbank (see [Grades](/docs/grades)), whatever display system you use. E = 20 means 20 different routes sent at 20 / 6b+ / 5.10c or harder.
+이 지표는 에딩턴 수보다는 학계의 **h-지수**에 가깝습니다. 즉, 그레이드 E 이상에서의 완등 E개를 의미합니다. **각 루트별 최고 완등 기록**을 기준으로 하므로 좋아하는 루트를 반복 등반해도 수치가 오르지 않으며, 멀티피치 루트는 등반한 피치 중 가장 어려운 피치를 기준으로 집계됩니다. 사용 중인 표시 체계와 관계없이 모든 그레이드는 Ewbank 기준으로 비교됩니다([그레이드](/docs/grades) 참조). E = 20은 20 / 6b+ / 5.10c 이상의 서로 다른 루트를 20개 완등했다는 뜻입니다.
 
-## Boulder grade index
+## 볼더 그레이드 지수
 
-> **E different problems sent at V-grade E or harder**
+> **V-그레이드 E 이상으로 완등한 서로 다른 문제 E개**
 
-Same as the route index, on the V-scale. Split grades like V5/6 count as the lower grade. Because V-grades are coarse, this number is small. A boulder index of 4 (four problems at V4+) is already solid.
+루트 지수와 동일하며, V-스케일을 기준으로 합니다. V5/6과 같은 복합 그레이드는 더 낮은 그레이드로 집계됩니다. V-그레이드는 단계 간격이 크기 때문에 이 수치는 작게 나타납니다. 볼더 지수 4(V4+ 문제 네 개)만 되어도 이미 탄탄한 수준입니다.
 
-The **Share & embed** card keeps these index values numeric. Its explanations show each current threshold and the next milestone, with route and boulder grade labels following Settings. A boulder index of **4** still means four problems at **V4 or harder**, even when the threshold is displayed in Font; changing display systems does not change any index or count.
+**공유 및 임베드** 카드는 이러한 지수 값을 숫자로 유지합니다. 카드 설명에는 현재 기준치와 다음 마일스톤이 표시되며, 루트와 볼더 그레이드 표기는 설정을 따릅니다. 기준치가 폰트 체계로 표시되더라도 볼더 지수 **4**는 여전히 **V4 이상** 문제 네 개를 의미합니다. 표시 체계를 변경해도 지수나 횟수는 변하지 않습니다.
 
-## The "more for E+1" line
+## "E+1까지 필요한 수" 항목
 
-Under each number the card shows how many more qualifying days or routes you need for the next one. With a send-days E of 8 and four days of 9+ sends already, you need **5 more** 9-send days to reach 9.
+카드에서 각 숫자 아래에는 다음 단계로 올라가기 위해 조건을 충족하는 날이나 루트가 얼마나 더 필요한지 표시됩니다. 완등 일수 E가 8이고 이미 하루 9회 이상 완등한 날이 나흘 있다면, 9에 도달하려면 하루 9회 완등한 날이 **5일 더** 필요합니다.

@@ -1,37 +1,37 @@
-# CPR (Climber Performance Rating)
+# CPR (클라이머 퍼포먼스 평점, Climber Performance Rating)
 
-**CPR** is theCrag's rating of your climbing ability. Crag Stats shows a CPR timeline for **sport**, **trad** and **boulder** separately, as theCrag does, because the three disciplines rate very differently.
+**CPR**은 사용자의 등반 실력을 평가한 theCrag의 평점입니다. Crag Stats는 theCrag과 마찬가지로 **스포츠**, **트래드**, **볼더**의 CPR 타임라인을 각각 따로 표시합니다. 세 종목의 평점 산정 방식이 크게 다르기 때문입니다.
 
-## How theCrag calculates CPR
+## theCrag의 CPR 계산 방식
 
-theCrag built CPR from a statistical analysis of around a million ticks. The main ideas:
+theCrag은 약 백만 건의 등반 기록을 통계적으로 분석해 CPR을 개발했습니다. 핵심 원리는 다음과 같습니다:
 
-- **Each grade is about 5× harder than the one below** (power factor _P_ = 5 on the Ewbank scale). Every unique route you've done adds roughly _P_ to the power of its grade to a total. The total is turned back into a grade with a base-5 logarithm. So five ascents of a grade are worth about the same as one ascent of the next grade up.
-- **Tick shifts.** How you climbed matters. Ticks are shifted by a grade offset before scoring. For example, sport climbers red point about **2.1 grades** harder than they onsight, and on trad a pink point is about **0.8 grades** easier than a red point. Offsets are worked out separately for sport, trad and boulder.
-- **Solidifying a grade.** One tick at a new grade could be a soft route or a fluke. Your _grade_ rises only after about **three** ticks at it, but every ascent still adds to the rating.
-- **Decay.** If you stop climbing, CPR drops by about **0.7 Ewbank grades per year** (roughly three quarters of a grade).
-- **Repeats** of a route only count once (the best tick), and the route's assigned grade is used rather than your personal opinion.
+- **각 등급은 바로 아래 등급보다 약 5배 더 어렵습니다**(Ewbank 등급 체계 기준 거듭제곱 계수 _P_ = 5). 완등한 각 고유 루트마다 해당 루트 등급만큼 _P_를 거듭제곱한 값이 총점에 더해집니다. 이 총점에 밑이 5인 로그를 취해 다시 등급으로 환산합니다. 따라서 특정 등급을 다섯 번 등반한 것은 한 단계 위 등급을 한 번 등반한 것과 거의 같은 가치를 가집니다.
+- **틱 보정.** 어떤 방식으로 등반했는지가 중요합니다. 점수를 계산하기 전에 등반 방식에 따라 틱에 등급 오프셋이 적용됩니다. 예를 들어 스포츠 클라이밍에서는 온사이트보다 레드포인트로 약 **2.1등급** 더 어려운 루트를 오르며, 트래드 클라이밍에서는 핑크포인트가 레드포인트보다 약 **0.8등급** 더 쉽습니다. 오프셋은 스포츠, 트래드, 볼더별로 각각 산출됩니다.
+- **등급 안착.** 새로운 등급에서의 단 한 번의 틱은 체감 난이도가 쉬운 루트였거나 우연일 수 있습니다. 해당 등급에서 약 **세 번** 등반을 기록해야 _등급_이 오르지만, 모든 등반 기록은 평점 계산에 반영됩니다.
+- **감쇠.** 등반을 쉬면 CPR은 **연간 약 0.7 Ewbank 등급**(대략 한 등급의 사분의 삼)만큼 하락합니다.
+- 같은 루트의 **반복 등반**은 한 번만(가장 우수한 기록) 반영하며, 개인 체감 등급 대신 루트에 지정된 등급을 사용합니다.
 
-theCrag keeps a decayed and an undecayed rating for each of sport, trad and boulder.
+theCrag은 스포츠, 트래드, 볼더 각각에 대해 감쇠가 적용된 평점과 미적용 평점을 모두 관리합니다.
 
-## Where Crag Stats gets it
+## Crag Stats가 데이터를 가져오는 방식
 
-- **From theCrag's API (preferred).** When you sync with a supporter API key, each ascent can carry theCrag's own CPR values. If enough of your ascents in a discipline have them (at least 3, and at least 20% of that discipline's ascents), the timeline uses **theCrag's decayed CPR**, labelled _theCrag CPR_.
-- **Approximate model (fallback).** Otherwise Crag Stats calculates its own CPR, labelled _Approx._ It uses the same ideas: _P_ = 5, the best tick per route, tick shifts and 0.7 grades/year decay. The tick shifts are estimates, for example sport onsight +2.1, flash +1.4, red point 0, pink point −0.5, attempts −3. **It is not a copy of theCrag's proprietary implementation**, so expect small differences.
+- **theCrag API 사용(권장).** 서포터 API 키로 동기화하면 각 등반 기록에 theCrag 자체 CPR 값이 포함될 수 있습니다. 특정 종목의 등반 기록 중 해당 값이 포함된 기록이 충분하면(최소 3개 이상, 해당 종목 전체 등반의 20% 이상), 타임라인에는 _theCrag CPR_로 표시되는 **theCrag의 감쇠 적용 CPR**이 사용됩니다.
+- **근사 모델(대체 방식).** 그렇지 않은 경우 Crag Stats는 _Approx._로 표시되는 자체 CPR을 계산합니다. 이때도 동일한 원리를 따릅니다: _P_ = 5, 루트별 최고 등반 기록, 기록 유형별 보정, 연간 0.7등급 감쇠입니다. 틱 보정값은 추정치이며, 예를 들어 스포츠 클라이밍의 경우 온사이트 +2.1, 플래시 +1.4, 레드포인트 0, 핑크포인트 −0.5, 시도 −3이 적용됩니다. **이는 theCrag의 독점 구현을 그대로 복제한 것이 아니므로** 약간의 차이가 발생할 수 있습니다.
 
-## Reading the timeline
+## 타임라인 읽는 법
 
-- Each **column** is one quarter of a year.
-- **Candles** show the range of grades you climbed with each tick type in that quarter. As on theCrag, the purest tick sits on top: onsight green, flash yellow, red point red, pink point pink, send/clean blue, attempts grey.
-- The **black line** is your CPR over time. A ring marks your **peak**, and a hollow dot your **current** rating.
-- The **coloured background** shows the grade bands (Beginner → Elite) at their real grade boundaries.
-- **Bars** underneath show how many ascents you logged that quarter. Click one to open those ascents in the logbook.
-- A **dashed divider** with **⋯** on the time axis marks a gap of more than one quarter.
-- **Show empty quarters** gives every quarter its own column between your first and last logged quarter. Quarters with no ascents stay empty and **break the black line**, so a long layoff no longer reads as steady progress. The chart scrolls sideways when the extra columns need more room. Leave it unticked to keep the compact view, where only quarters with ascents get a column.
+- 각 **열**은 한 해의 한 분기를 나타냅니다.
+- **캔들**은 해당 분기에 각 틱 유형별로 등반한 등급의 범위를 보여줍니다. theCrag과 마찬가지로 가장 높은 등반 유형이 맨 위에 표시됩니다. 온사이트는 초록색, 플래시는 노란색, 레드포인트는 빨간색, 핑크포인트는 분홍색, 완등/클린은 파란색, 시도는 회색입니다.
+- **검은색 선**은 시간의 흐름에 따른 CPR 변화를 나타냅니다. 고리 모양은 **최고 평점**을, 속이 빈 점은 **현재** 평점을 표시합니다.
+- **색상이 있는 배경**은 실제 등급 경계에 맞춘 등급 구간(입문 → 엘리트)을 보여줍니다.
+- 아래의 **막대**는 해당 분기에 기록한 등반 횟수를 나타냅니다. 막대를 클릭하면 로그북에서 해당 등반 기록들을 열 수 있습니다.
+- 시간 축의 \*\*⋯\*\*가 있는 **점선 구분선**은 한 분기보다 긴 공백을 나타냅니다.
+- **빈 분기 표시**를 켜면 처음 기록한 분기부터 마지막 기록한 분기 사이의 모든 분기에 각각 열이 배정됩니다. 등반 기록이 없는 분기는 비어 있고 **검은색 선이 끊어지므로**, 긴 휴식기가 꾸준한 성장처럼 보이지 않게 됩니다. 추가된 열 때문에 공간이 더 필요할 때는 차트를 가로로 스크롤할 수 있습니다. 체크를 해제하면 등반 기록이 있는 분기만 열로 표시되는 간략 보기를 유지합니다.
 
-theCrag notes that a **grey top** above the line (failed attempts at a higher grade) often comes just before a jump up a grade.
+theCrag에 따르면 선 위의 **회색 상단**(더 높은 등급에서의 실패한 시도)은 등급이 한 단계 도약하기 직전에 나타나는 경우가 많습니다.
 
-## Sources
+## 출처
 
-- theCrag: [Climber Performance Rating (CPR)](https://www.thecrag.com/en/article/cpr)
-- theCrag: [CPR timeline explained](https://www.thecrag.com/en/article/cprtimeline)
+- theCrag: [클라이머 퍼포먼스 평점(CPR)](https://www.thecrag.com/en/article/cpr)
+- theCrag: [CPR 타임라인 설명](https://www.thecrag.com/en/article/cprtimeline)

@@ -1,53 +1,53 @@
-# Display settings
+# Definições de visualização
 
-**Settings → Display & visibility** sets how dates and measurements appear across the whole site. The choices apply to every visitor, not just the owner's browser, and they take effect on the next page load.
+**Definições → Visualização e visibilidade** definem como as datas e as medições aparecem em todo o site. As escolhas aplicam-se a todos os visitantes, não apenas ao navegador do proprietário, e entram em vigor no próximo carregamento da página.
 
-## Date format
+## Formato da data
 
-| Option         | Example     |
+| Opção          | Exemplo     |
 | -------------- | ----------- |
-| **Auto**       | 27 Oct 2026 |
-| **DD/MM/YYYY** | 27/10/2026  |
-| **MM/DD/YYYY** | 10/27/2026  |
-| **YYYY-MM-DD** | 2026-10-27  |
+| **Auto**       | 27 out 2026 |
+| **DD/MM/AAAA** | 27/10/2026  |
+| **MM/DD/AAAA** | 10/27/2026  |
+| **AAAA-MM-DD** | 2026-10-27  |
 
-**Auto** follows the site's display locale (`DISPLAY_LOCALE`), so it reads naturally for most visitors without extra configuration.
+**Auto** segue o idioma de apresentação do site (`DISPLAY_LOCALE`), para que a leitura seja natural para a maioria dos visitantes sem configuração extra.
 
-The format changes visible calendar days on the dashboard, logbook, weather pages, badges, goals, milestones, and charts. Filter links, `datetime` attributes, chart data, and URL parameters keep their ISO `YYYY-MM-DD` values, so a shared link always points at the same day.
+O formato altera os dias de calendário visíveis no painel, no livro de ascensões, nas páginas meteorológicas, nos emblemas, nos objetivos, nos marcos e nos gráficos. Os links de filtros, os atributos `datetime`, os dados dos gráficos e os parâmetros de URL mantêm os seus valores ISO `YYYY-MM-DD`, para que um link partilhado aponte sempre para o mesmo dia.
 
-## Units of measurement
+## Unidades de medida
 
-Each measurement has its own setting, so you can mix and match:
+Cada medição tem a sua própria definição, para que possas combiná-las livremente:
 
-| Measurement       | Options                       |
-| ----------------- | ----------------------------- |
-| **Height**        | Metres (m), feet (ft)         |
-| **Distance**      | Kilometres (km), miles (mi)   |
-| **Temperature**   | Celsius (°C), Fahrenheit (°F) |
-| **Wind**          | km/h, mph                     |
-| **Precipitation** | Millimetres (mm), inches (in) |
+| Medição          | Opções                          |
+| ---------------- | ------------------------------- |
+| **Altura**       | Metros (m), pés (ft)            |
+| **Distância**    | Quilómetros (km), milhas (mi)   |
+| **Temperatura**  | Celsius (°C), Fahrenheit (°F)   |
+| **Vento**        | km/h, mph                       |
+| **Precipitação** | Milímetros (mm), polegadas (in) |
 
-The presets fill all five at once:
+As predefinições preenchem as cinco opções de uma só vez:
 
-- **Metric**: metres, kilometres, Celsius, km/h, and millimetres.
-- **Imperial (US)**: feet, miles, Fahrenheit, mph, and inches.
-- **UK (Mixed)**: metres, miles, Celsius, mph, and millimetres.
+- **Métrico**: metros, quilómetros, Celsius, km/h e milímetros.
+- **Imperial (EUA)**: pés, milhas, Fahrenheit, mph e polegadas.
+- **RU (Misto)**: metros, milhas, Celsius, mph e milímetros.
 
-Presets are only a shortcut: changing an individual unit afterwards gives a custom mix, and the Settings form shows which values are stored.
+As predefinições são apenas um atalho: alterar uma unidade individual posteriormente resulta numa combinação personalizada, e o formulário de Definições mostra quais os valores que estão armazenados.
 
-## What stays metric
+## O que permanece métrico
 
-The database always stores heights in metres, distances in kilometres, temperatures in °C, wind in km/h, and precipitation in millimetres. Conversion happens only when a page is rendered, so switching units never rewrites your logbook, goals or imports.
+A base de dados armazena sempre as alturas em metros, as distâncias em quilómetros, as temperaturas em °C, o vento em km/h e a precipitação em milímetros. A conversão ocorre apenas quando uma página é renderizada, pelo que a alteração de unidades nunca reescreve o teu livro de ascensões, objetivos ou importações.
 
-- **CSV export** keeps its canonical metric columns.
-- **Badge thresholds** (height marks, heat, frost, rain, wind, and so on) are defined in metric. Only the wording converts, for example **Heat Wave** reads "35°C or hotter" in metric and "95°F or hotter" in Fahrenheit. The same climbs earn the same badges either way.
-- **Weather filters** such as the logbook's heat, frost, rain, snow, and wind filters keep their metric thresholds.
-- **Conversions are rounded** for display, so a value shown in feet, miles or inches is approximate rather than a second stored reading.
+- A **exportação de CSV** mantém as suas colunas métricas canónicas.
+- Os **limiares dos emblemas** (marcas de altura, calor, geada, chuva, vento, etc.) são definidos no sistema métrico. Apenas o texto é convertido; por exemplo, **Onda de Calor** lê-se "35°C ou mais quente" em métrico e "95°F ou mais quente" em Fahrenheit. As mesmas escaladas ganham os mesmos emblemas de qualquer forma.
+- Os **filtros meteorológicos**, tais como os filtros de calor, geada, chuva, neve e vento do livro de ascensões, mantêm os seus limiares métricos.
+- As **conversões são arredondadas** para visualização, pelo que um valor apresentado em pés, milhas ou polegadas é aproximado, em vez de ser uma segunda leitura armazenada.
 
-## One-off overrides
+## Substituições pontuais
 
-The dashboard accepts `?units=metric`, `?units=imperial`, or `?units=uk` to preview a preset without saving it. Individual parameters override one measurement at a time: `unitHeight`, `unitDistance`, `unitTemp`, `unitWind`, and `unitPrecip` (for example `?unitTemp=fahrenheit&unitWind=mph`). These apply only to that page load and do not change Settings.
+O painel aceita `?units=metric`, `?units=imperial` ou `?units=uk` para pré-visualizar uma predefinição sem a guardar. Parâmetros individuais substituem uma medição de cada vez: `unitHeight`, `unitDistance`, `unitTemp`, `unitWind` e `unitPrecip` (por exemplo, `?unitTemp=fahrenheit&unitWind=mph`). Estes aplicam-se apenas ao carregamento dessa página e não alteram as Definições.
 
-## Where the settings appear
+## Onde as definições aparecem
 
-Date and unit choices reach the dashboard, logbook, activity calendar, training load, weather pages, sectors, the climbing map, goals, badges, milestones, embed cards, and the offline snapshot. Grade systems are separate: see [Grades](/docs/grades).
+As escolhas de data e unidade aplicam-se ao painel, ao livro de ascensões, ao calendário de atividades, à carga de treino, às páginas meteorológicas, aos setores, ao mapa de escalada, aos objetivos, aos emblemas, aos marcos, aos cartões incorporados e ao instantâneo offline. Os sistemas de graus são independentes: vê [Graus](/docs/grades).

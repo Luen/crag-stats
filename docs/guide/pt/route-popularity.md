@@ -1,30 +1,30 @@
-# Route popularity
+# Popularidade da via
 
-The **Route popularity** card uses community stats theCrag caches on each route: **ascent count**, **popularity**, and **relative popularity** (0–100). Crag Stats stores these when route data import runs (`ROUTE_DATA_IMPORT=true` on the server, then restart and sync).
+O cartão de **Popularidade da via** utiliza estatísticas da comunidade que o theCrag armazena em cache para cada via: **contagem de ascensões**, **popularidade** e **popularidade relativa** (0–100). O Crag Stats armazena estes dados quando a importação de dados de vias é executada (`ROUTE_DATA_IMPORT=true` no servidor, seguido de reinicialização e sincronização).
 
-## Beaten track vs off the beaten track
+## Caminhos conhecidos vs. fora do circuito habitual
 
-For each ascent where popularity data exists, we compare **relative popularity** when present, otherwise **global popularity**:
+Para cada ascensão onde existam dados de popularidade, comparamos a **popularidade relativa** quando presente, caso contrário, a **popularidade global**:
 
-| Bucket                   | Rule          |
-| ------------------------ | ------------- |
-| **Beaten track**         | Score ≥ 50    |
-| **Off the beaten track** | Score &lt; 50 |
+| Categoria                     | Regra             |
+| ----------------------------- | ----------------- |
+| **Caminhos conhecidos**       | Pontuação ≥ 50    |
+| **Fora do circuito habitual** | Pontuação &lt; 50 |
 
-The card shows what **share of those ticks** fall in each bucket. Ascents on routes without cached stats are excluded from the percentages.
+O cartão mostra que **proporção desses registos** pertence a cada categoria. Ascensões em vias sem estatísticas em cache são excluídas das percentagens.
 
-## Hidden gems
+## Pérolas escondidas
 
-**Hidden gems** are **sends** on routes that are both well regarded (`qualityScore` ≥ 70, or at least ★★★, or a strong quality label on your tick) and quiet (community **ascent count** ≤ 100 and popularity score &lt; 50). Up to three distinct routes are listed, ranked by quality.
+**Pérolas escondidas** são **encadeamentos** em vias que são simultaneamente bem avaliadas (`qualityScore` ≥ 70, ou pelo menos ★★★, ou uma etiqueta de qualidade forte no teu tick) e pouco frequentadas (contagem de **ascensões** da comunidade ≤ 100 e pontuação de popularidade &lt; 50). São listadas até três vias distintas, classificadas por qualidade.
 
 ## Logbook
 
-Sort by **Pop.** to order ticks by route popularity (highest first by default). Rows without cached stats sort to the bottom.
+Ordene por **Pop.** para organizar os registos por popularidade da via (maior popularidade primeiro por predefinição). Linhas sem estatísticas em cache são movidas para o fim.
 
-## Source
+## Fonte
 
-Numbers come from theCrag’s route API (`show=info`). They reflect the whole community, not just your logbook.
+Os números provêm da API de vias do theCrag (`show=info`). Refletem toda a comunidade, não apenas o teu logbook.
 
-Popularity uses relative popularity when available, then global popularity. Community ascent counts are shown separately and never compared numerically with popularity scores.
+A popularidade utiliza a popularidade relativa quando disponível, e depois a popularidade global. As contagens de ascensões da comunidade são apresentadas separadamente e nunca são comparadas numericamente com as pontuações de popularidade.
 
-To keep community ascent totals, popularity and ratings fresh, the server owner can set `ROUTE_DATA_REFRESH_DAYS` to a whole number of days from 30 through 3650 (e.g. `90` recommended, or `180` for about half a year), with `ROUTE_DATA_IMPORT=true`. These are rolling day intervals. After successful logbook syncs, new routes take priority, then the oldest stale fetches refresh within the same 100-route limit and pacing. A backlog can take several syncs. Unset, `0`, under 30, or over 3650 keeps the default fetch-once cache; **Refresh all** remains available in Settings.
+Para manter os totais de ascensões da comunidade, popularidade e classificações atualizados, o proprietário do servidor pode definir `ROUTE_DATA_REFRESH_DAYS` para um número inteiro de dias entre 30 e 3650 (ex: `90` recomendado, ou `180` para cerca de meio ano), com `ROUTE_DATA_IMPORT=true`. Estes são intervalos de dias móveis. Após sincronizações bem-sucedidas do logbook, as novas vias têm prioridade, seguindo-se a atualização das obtenções de dados mais antigas, dentro do mesmo limite de 100 vias e cadência. Um backlog pode demorar várias sincronizações. Se não definido, `0`, abaixo de 30 ou acima de 3650, mantém-se a cache predefinida de obtenção única; **Atualizar tudo** permanece disponível nas Definições.

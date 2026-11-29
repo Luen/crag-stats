@@ -1,15 +1,15 @@
-# Sessions per week
+# 주당 세션 수
 
-The **Sessions per week** card counts how many climbing **sessions** you logged each week in a chosen year.
+**주당 세션 수** 카드는 선택한 연도의 매주 기록한 클라이밍 **세션** 수를 집계합니다.
 
-## What is a session?
+## 세션이란 무엇인가요?
 
-A session is a **calendar day** with at least one ascent in your logbook — the same idea as “sessions” on project cards. Two ticks on the same day still count as one session. Days with no logs are empty bars.
+세션은 로그북에 등반 기록이 하나 이상 있는 **달력상의 하루**를 뜻하며, 프로젝트 카드의 “세션”과 같은 개념입니다. 같은 날 등반을 두 번 기록해도 세션은 한 번으로 집계됩니다. 기록이 없는 날은 빈 막대로 표시됩니다.
 
-## Average
+## 평균
 
-**Average sessions / week** is the year’s total sessions divided by the number of weeks shown for that year (about 52–53 ISO weeks that overlap the calendar year). Quiet winters pull the average down; a dense trip block pulls it up.
+**주 평균 세션**은 해당 연도의 총 세션 수를 그 해에 표시된 주 수(달력 연도와 겹치는 약 52~53개의 ISO 주)로 나눈 값입니다. 등반이 적은 겨울에는 평균이 낮아지고, 원정 등반이 몰린 기간에는 평균이 올라갑니다.
 
-Weeks use a Monday start (UTC date of the ascent). Tap a bar to open the logbook for that week.
+주는 월요일을 기준으로 시작합니다(등반 기록의 UTC 날짜 기준). 막대를 탭하면 해당 주의 로그북이 열립니다.
 
-Session analytics share strict UTC calendar-day validation: placeholders (`2018-00-00`), impossible dates (`2024-02-31`), and missing dates do not count as sessions. Leap days are accepted only in leap years. Repeated ticks or timestamps on the same written date still count once, regardless of browser or server time zone. This policy is shared with Partners, Weekday, dashboard active days and weather.
+세션 분석은 엄격한 UTC 달력 날짜 유효성 검사를 적용하므로, 임시 날짜(`2018-00-00`), 존재하지 않는 날짜(`2024-02-31`), 날짜가 누락된 기록은 세션으로 집계되지 않습니다. 윤일은 윤년에만 유효한 날짜로 인정됩니다. 브라우저나 서버의 시간대와 관계없이, 동일한 날짜로 기록된 중복 완등이나 타임스탬프는 모두 한 번만 집계됩니다. 이 기준은 파트너, 요일, 대시보드 활동일 및 날씨 통계에도 동일하게 적용됩니다.

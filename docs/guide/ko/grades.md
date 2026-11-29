@@ -1,44 +1,44 @@
-# Grades & grade bands
+# 그레이드 및 그레이드 밴드
 
-Crag Stats shows grades the way [theCrag](https://www.thecrag.com/en/article/grades) does. Every grading system is converted onto one internal scale, and that scale is split into five colour-coded **bands**.
+Crag Stats는 [theCrag](https://www.thecrag.com/en/article/grades)와 동일한 방식으로 그레이드를 표시합니다. 모든 그레이드 체계는 하나의 내부 척도로 변환되며, 이 척도는 다섯 가지 색상으로 구분된 **밴드**로 나뉩니다.
 
-## The five bands
+## 다섯 가지 밴드
 
 <!-- component:grade-bands -->
 
-These colours appear in every pyramid, grade chip, CPR chart and band breakdown. They match theCrag, so a grade looks the same here as it does there.
+이 색상들은 모든 피라미드, 그레이드 칩, CPR 차트 및 밴드별 분석에 동일하게 적용됩니다. theCrag의 색상 기준과 일치하므로, 이곳에서도 theCrag에서 보던 것과 같은 그레이드로 표시됩니다.
 
-## How grades are compared
+## 그레이드 비교 방식
 
-- **One internal scale per kind of climbing.** Routes (sport, trad, top rope, alpine…) are scored on the **Ewbank** scale (the Australian numbers). Boulders are scored on the **V-scale**. They're never mixed in one list: a V5 boulder and a grade 21 route sit in different pyramids.
-- **The grade decides the scale, not the style.** Deep water solos and highballs are often given V-grades even though they aren't boulders. Those stay on the V-scale: they're counted with boulders in hardest sends and grade indexes, and get their own pyramid (for example **DWS · V**), never an Ewbank one.
-- **Your display systems** are chosen in **Settings → Display & visibility**, one for each kind of climbing. **Route grades** (Ewbank, French, or YDS; Ewbank by default) cover sport, trad, top rope, and other roped climbing. **Boulder grades** (V-scale (Hueco) or Fontainebleau; V-scale by default) cover boulders and V-graded highballs. The two are independent, so you can show French routes with Font boulders. A shared link can override them once with `?system=` (a route or boulder system) and `?boulderSystem=`.
-- **Assigned vs your grade.** theCrag stores both the route's consensus grade and the grade you gave it. Crag Stats prefers the grade on the ascent when it's in the right system, and falls back to the route's grade.
-- **Reading individual climbs.** Projects, project history, and Logbook show your selected grade first. When the original theCrag route grade differs, it follows in parentheses, for example `6b (20)`. For a partial multi-pitch ascent, the first grade still describes the pitches you climbed; the parentheses show the route's original grade. Unscored grades keep their original text rather than guessing a conversion.
-- **Multi-pitch:** the effective grade of an ascent is the hardest pitch _you_ climbed, not the hardest pitch on the route. For systems the text parser cannot read, such as UIAA, a complete climb or a matching pitch grade uses the ascent's universal score. Other pitches use their difficulty band's midpoint when available.
-- **Ambiguous boulder numbers:** provider grade-system context decides whether a bare number means V-scale or Ewbank. Country alone never changes a grade on API rows. Repairs preserve the original API evidence. CSV exports have no grade-system column, so Australian boulder rows with bare digits (`9`, `1`) get an AU hint from Country / Crag Path / australia URL stubs; explicit `V5` / `VB` stay V-scale. As with API imports, an inferred AU ascent grade does not override an explicit V-scale route grade.
-- **Ranges** such as `V1/2` count as the midpoint (V1.5).
-- **theCrag's universal score.** theCrag scores every grade, in every grading system, on one difficulty scale. Synced ascents carry that score, so Crag Stats can rank grades in any system theCrag supports (UIAA, Saxon, Nordic, Polish, Brazilian, and more), even ones it can't read as text. Bare numbers in those systems (a UIAA `7`) are never mistaken for Ewbanks.
-- **In-between grades.** French, YDS, and Fontainebleau conversions use theCrag's scores too, so grades without a whole Ewbank or V equivalent (French `5c+`, `6a`, and `7a+`, Font `6A+` and `7C+`) still rank strictly between their neighbours (`7a` < `7a+` < `7b`). French, YDS, and Font pyramids group by the nearest grade in that display system, with midpoint ties going to the harder grade. Each row links to its own grade range in the logbook. Ewbank and V-scale pyramids keep whole-grade rows. Their band comes from theCrag's score as well, so a French `6a` stays Intermediate and a `7a+` stays Experienced.
-- **CSV uploads** have no score column, so their grades are read from the text. French, YDS, Ewbank, V, and Font grades convert as above; grades in other systems may show unconverted.
+- **등반 유형별 단일 내부 척도.** 루트(스포츠, 트래드, 톱로프, 알파인 등)는 **Ewbank** 척도(호주 숫자 체계)로 점수가 매겨집니다. 볼더는 **V-스케일**로 점수가 매겨집니다. 두 유형은 하나의 목록에 절대 섞이지 않습니다. V5 볼더와 그레이드 21 루트는 서로 다른 피라미드에 배치됩니다.
+- **스타일이 아닌 그레이드가 척도를 결정합니다.** 딥 워터 솔로와 하이볼은 볼더가 아니더라도 V-그레이드가 부여되는 경우가 많습니다. 이러한 등반은 V-스케일로 유지되며, 최고 완등 기록 및 그레이드 지수에서 볼더와 함께 집계되고 Ewbank 피라미드가 아닌 별도의 피라미드(예: **DWS · V**)로 표시됩니다.
+- **표시 체계**는 **설정 → 화면 및 공개 범위**에서 등반 유형별로 하나씩 선택할 수 있습니다. **루트 그레이드**(Ewbank, 프랑스식 또는 YDS; 기본값 Ewbank)는 스포츠, 트래드, 톱로프 및 기타 로프 등반에 적용됩니다. **볼더 그레이드**(V-스케일(Hueco) 또는 퐁텐블로; 기본값 V-스케일)는 볼더와 V-그레이드가 매겨진 하이볼에 적용됩니다. 두 설정은 독립적이므로, 루트는 프랑스식으로 표시하고 볼더는 퐁텐블로 체계로 표시할 수 있습니다. 공유 링크에서는 `?system=`(루트 또는 볼더 체계) 및 `?boulderSystem=` 파라미터를 사용해 이 설정을 일회성으로 재정의할 수 있습니다.
+- **공식 그레이드와 개인 체감 그레이드.** theCrag에는 루트의 공식 그레이드와 사용자가 직접 부여한 그레이드가 모두 저장됩니다. Crag Stats는 등반 기록에 입력된 그레이드가 올바른 체계에 속하면 해당 그레이드를 우선 사용하며, 그렇지 않으면 루트의 그레이드를 사용합니다.
+- **개별 등반 기록 읽기.** 프로젝트, 프로젝트 기록 및 로그북에는 사용자가 선택한 그레이드 체계가 먼저 표시됩니다. 원본 theCrag 루트 그레이드와 다른 경우, 예를 들어 `6b (20)`처럼 괄호 안에 이어서 표시됩니다. 멀티피치 루트를 일부만 등반한 경우에도 앞의 그레이드는 실제로 등반한 피치를 나타내며, 괄호 안에는 루트 전체의 원본 그레이드가 표시됩니다. 점수가 없는 그레이드는 임의로 변환하지 않고 원본 텍스트를 그대로 유지합니다.
+- **멀티피치:** 등반의 유효 그레이드는 루트에서 가장 어려운 피치가 아니라 _본인이 실제로 등반한_ 피치 중 가장 어려운 그레이드입니다. UIAA처럼 텍스트 파서가 읽을 수 없는 체계의 경우, 완등 또는 일치하는 피치 그레이드에는 해당 등반의 통합 점수가 사용됩니다. 다른 피치들은 가능한 경우 해당 난이도 밴드의 중간값을 사용합니다.
+- **모호한 볼더 숫자:** 단위 없는 숫자만 표기된 경우 V-스케일인지 Ewbank인지는 데이터 제공자의 그레이드 체계 컨텍스트에 따라 결정됩니다. API로 가져온 데이터에서는 국가 정보만으로 그레이드가 변경되지 않습니다. 데이터 보정 시에도 원본 API 기록은 보존됩니다. CSV 내보내기 파일에는 그레이드 체계 열이 없으므로, 숫자만 적힌(`9`, `1`) 호주 볼더 데이터는 Country / Crag Path / australia URL 조각을 통해 AU 힌트를 얻습니다. 반면 `V5` / `VB`처럼 명시된 경우에는 V-스케일로 유지됩니다. API 가져오기와 마찬가지로, 추론된 AU 등반 그레이드가 명시적인 V-스케일 루트 그레이드를 덮어쓰지는 않습니다.
+- `V1/2`와 같은 **범위** 그레이드는 중간값(V1.5)으로 계산됩니다.
+- **theCrag의 통합 점수.** theCrag는 모든 그레이드 체계의 모든 그레이드를 하나의 난이도 척도로 점수화합니다. 동기화된 등반 기록에는 이 점수가 포함되므로, Crag Stats는 텍스트로 직접 해석할 수 없는 체계를 포함해 theCrag가 지원하는 모든 체계(UIAA, 작센식, 노르딕식, 폴란드식, 브라질식 등)의 그레이드 순위를 매길 수 있습니다. 이러한 체계의 단독 숫자(예: UIAA `7`)는 절대 Ewbank 그레이드로 오인되지 않습니다.
+- **중간 그레이드.** 프랑스식, YDS 및 퐁텐블로 변환 역시 theCrag의 점수를 사용하므로, 정수 형태의 Ewbank나 V-스케일로 정확히 대응되지 않는 그레이드(프랑스식 `5c+`, `6a`, `7a+`, Font `6A+`, `7C+`)도 인접한 그레이드 사이에 엄격하게 순위가 매겨집니다(`7a` < `7a+` < `7b`). 프랑스식, YDS, Font 피라미드는 해당 표시 체계에서 가장 가까운 그레이드로 그룹화되며, 정확히 중간에 걸친 경우 더 어려운 그레이드로 분류됩니다. 각 행은 로그북의 해당 그레이드 범위로 연결됩니다. Ewbank 및 V-스케일 피라미드는 정수 그레이드 단위의 행을 유지합니다. 밴드 분류 역시 theCrag의 점수를 따르므로, 프랑스식 `6a`는 중급으로, `7a+`는 숙련으로 유지됩니다.
+- **CSV 업로드**에는 점수 열이 없으므로 텍스트에서 그레이드를 읽어옵니다. 프랑스식, YDS, Ewbank, V 및 Font 그레이드는 위와 같이 변환되며, 다른 체계의 그레이드는 변환되지 않은 채 표시될 수 있습니다.
 
-## Conversion tables
+## 변환표
 
-Conversions between systems are approximate: grades are cultural, and a "6c" at one crag isn't always a "23" at another. The tables below are generated from the same code the dashboard uses.
+체계 간 변환은 근사치입니다. 그레이드는 지역적 특성이 강하므로, 한 암장의 "6c"가 다른 암장의 "23"과 항상 일치하지는 않습니다. 아래의 표는 대시보드에서 사용하는 것과 동일한 코드로 생성되었습니다.
 
-### Routes (Ewbank ↔ French ↔ YDS)
+### 루트 (Ewbank ↔ 프랑스식 ↔ YDS)
 
 <!-- component:route-conversions -->
 
-### Boulders (V-scale ↔ Fontainebleau)
+### 볼더 (V-스케일 ↔ 퐁텐블로)
 
 <!-- component:boulder-conversions -->
 
-## Sources
+## 출처
 
-- theCrag: [Grades and grade conversions](https://www.thecrag.com/en/article/grades)
-- theCrag: [Grades on theCrag](https://www.thecrag.com/en/article/gradesonthecrag)
+- theCrag: [그레이드 및 그레이드 변환](https://www.thecrag.com/en/article/grades)
+- theCrag: [theCrag의 그레이드](https://www.thecrag.com/en/article/gradesonthecrag)
 
-## Dashboard grade records
+## 대시보드 그레이드 기록
 
-The dashboard starts with **Hardest send** and **Hardest onsight / flash**. They show your all-time highest successful grade and highest successful first-go grade, in your selected systems. Attempts and unscored climbs do not qualify. Routes and boulders have separate results; V-graded DWS and highballs count with boulders. Partial multi-pitch ascents use the hardest pitch you climbed. Each result names its tick and links to the qualifying ascent. When onsight and flash records tie, the onsight is shown. A missing record shows a dash and an explanation.
+대시보드는 **최고 완등** 및 **최고 온사이트 / 플래시** 기록으로 시작합니다. 선택한 그레이드 체계를 기준으로 역대 가장 어려운 완등 그레이드와 첫 시도에 성공한 가장 어려운 그레이드를 보여줍니다. 단순 시도나 점수가 없는 등반은 집계 대상에 포함되지 않습니다. 루트와 볼더는 별도로 집계되며, V-그레이드가 부여된 DWS와 하이볼은 볼더에 포함됩니다. 멀티피치 부분 등반의 경우 본인이 등반한 가장 어려운 피치의 그레이드를 사용합니다. 각 결과에는 틱 명칭이 표시되며 해당 등반 기록으로 연결됩니다. 온사이트와 플래시 기록이 동률일 경우 온사이트 기록이 표시됩니다. 기록이 없으면 대시와 함께 설명이 표시됩니다.

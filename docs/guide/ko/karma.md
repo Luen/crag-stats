@@ -1,29 +1,29 @@
-# Karma
+# 카르마
 
-theCrag awards **Karma** for contributions to the climbing index — logging ascents and editing guidebook data. See [Karma on theCrag](https://www.thecrag.com/article/cragkarma).
+theCrag은 등반 기록 등록 및 가이드북 데이터 수정 등 등반 인덱스 기여에 대해 **카르마**를 부여합니다. [theCrag의 카르마 안내](https://www.thecrag.com/article/cragkarma)를 참조하세요.
 
-## What Crag Stats can show
+## Crag Stats에서 표시할 수 있는 정보
 
-The supporter **logbook** API account object does **not** include your personal karma total or an ascents/edits split. Area `/karma` endpoints are contributor leaderboards for a crag, not a substitute for your account score.
+서포터 **logbook** API 계정 객체에는 개인 카르마 총점이나 등반/수정 내역 분할 정보가 포함되지 **않습니다**. 구역 `/karma` 엔드포인트는 암장 기여자의 리더보드일 뿐, 사용자 계정 점수를 대체할 수 없습니다.
 
-Until theCrag exposes personal karma (or negotiated access), the dashboard card is an **approximation of the ascent portion only**:
+theCrag에서 개인 카르마(또는 협의된 접근 권한)를 제공할 때까지 대시보드 카드는 **등반 부분에 대한 추정치만** 표시합니다:
 
-| Source                                        | Points                                                                          |
-| --------------------------------------------- | ------------------------------------------------------------------------------- |
-| Log Ascent                                    | **1** once per route (node), matching theCrag’s once-per-contribution-type rule |
-| Guide edits (descriptions, topos, history, …) | **Unavailable** — not reconstructible from the logbook cache                    |
+| 출처                    | 점수                                            |
+| --------------------- | --------------------------------------------- |
+| 등반 기록                 | 기여 유형당 한 번 적용되는 theCrag의 규칙에 따라 루트(노드)당 **1** |
+| 가이드 수정 (설명, 토포, 역사 등) | **사용 불가** — logbook 캐시에서 복원할 수 없음             |
 
-When your synced account includes `routesTicked` and that figure is at least as large as the local route cache, the card uses it for the ascent total (it matches “routes you’ve logged” on theCrag). Otherwise it counts distinct routes in your local SQLite cache.
+동기화된 계정에 `routesTicked`가 포함되어 있고 그 수치가 로컬 루트 캐시보다 크거나 같으면 카드는 이를 등반 총계로 사용합니다(theCrag의 "기록한 루트"와 일치함). 그렇지 않으면 로컬 SQLite 캐시의 고유 루트 수를 계산합니다.
 
-The **local routes logged** tile always shows the number of distinct routes linked to your cached ascents, even when the ascent estimate uses the larger account counter. Repeat ticks count once; route metadata without an ascent does not count.
+**로컬 등반 기록 루트** 타일은 등반 추정치가 더 큰 계정 카운터를 사용할 때도 항상 캐시된 등반에 연결된 고유 루트 수를 표시합니다. 반복 틱은 한 번만 합산되며, 완등 기록이 없는 루트 메타데이터는 합산되지 않습니다.
 
-## What it is not
+## 포함되지 않는 정보
 
-- Not a byte-for-byte clone of the score on your theCrag profile.
-- Real karma sits in a **review queue** for about a week before it lands on your account.
-- Deleting or editing ascents, private accounts, and historical imports can leave local counts and theCrag out of sync.
-- We do **not** invent edit points from FA marks or route-setter credits — those activities may earn karma on theCrag, but the scoring rules are one-per-node per contribution type and we do not have your edit history.
+- theCrag 프로필에 있는 점수와 완벽히 일치하는 복사본이 아닙니다.
+- 실제 카르마는 계정에 반영되기 전에 약 일주일 동안 **검토 대기열**에 머뭅니다.
+- 등반 기록 삭제 또는 수정, 비공개 계정, 이전 데이터 가져오기 등으로 인해 로컬 개수와 theCrag 간에 동기화가 맞지 않을 수 있습니다.
+- FA 표시나 루트 세터 크레딧으로부터 수정 점수를 생성하지 **않습니다**. 이러한 활동은 theCrag에서 카르마를 획득할 수 있지만 점수 산정 규칙은 기여 유형당 노드별 하나씩이며 사용자의 수정 기록을 보유하고 있지 않기 때문입니다.
 
-## When this can improve
+## 향후 개선 가능성
 
-If theCrag adds karma (or ascent/edit totals) to the logbook account payload or a documented climber endpoint we can sync safely, Crag Stats can replace the estimate with the real numbers and fill in the edits tile.
+theCrag이 logbook 계정 페이로드나 안전하게 동기화할 수 있는 문서화된 클라이머 엔드포인트에 카르마(또는 등반/수정 총계)를 추가하면, Crag Stats는 추정치를 실제 숫자로 대체하고 수정 타일을 채울 수 있습니다.

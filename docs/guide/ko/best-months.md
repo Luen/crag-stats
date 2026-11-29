@@ -1,41 +1,41 @@
-# Best months
+# 최적의 달
 
-The **Best months** card compares [theCrag seasonality](https://www.thecrag.com/article/Seasonality) for the crags you climb most with **when you actually climb there**.
+**최적의 달** 카드는 가장 많이 등반하는 암장의 [theCrag 계절성](https://www.thecrag.com/article/Seasonality)과 **실제로 그곳에서 등반한 시기**를 비교해 보여줍니다.
 
-## Where the data comes from
+## 데이터 출처
 
-theCrag stores a **12-value seasonality curve** per route (one value per calendar month). Crag Stats caches it on each route during the optional route data import (`ROUTE_DATA_IMPORT`, off by default). Until a route has been fetched at least once, there is no seasonality to show.
+theCrag는 루트마다 **12개 값으로 구성된 계절성 곡선**(매달 하나씩)을 저장합니다. Crag Stats는 선택 사항인 루트 데이터 가져오기(`ROUTE_DATA_IMPORT`, 기본값 비활성화)를 실행할 때 각 루트에 이 데이터를 캐시합니다. 루트 데이터를 최소 한 번 이상 가져오기 전까지는 표시할 계절성 데이터가 없습니다.
 
-## How we aggregate it
+## 데이터 집계 방식
 
-For each crag in your logbook:
+등반 일지에 있는 각 암장에 대해:
 
-1. **Your volume** — count your ascents by calendar month (all years combined).
-2. **theCrag seasonality** — for each route you have ticked at that crag, take the cached 12-month curve and weight it by **how many times you climbed that route**. Routes with more of your ticks influence the crag average more.
+1. **내 등반량** — 월별로 등반 횟수를 집계합니다(모든 연도 합산).
+2. **theCrag 계절성** — 해당 암장에서 기록한 각 루트의 캐시된 12개월 곡선을 가져와 **해당 루트를 등반한 횟수**로 가중치를 적용합니다. 등반 기록이 더 많은 루트일수록 암장 평균에 더 큰 영향을 미칩니다.
 
-We show up to **six** crags ranked by your total ascents there, but only crags where at least one climbed route has seasonality cached.
+총 등반 횟수 순으로 최대 **여섯 곳**의 암장을 표시하며, 등반한 루트 중 최소 하나 이상에 계절성 데이터가 캐시된 암장만 포함됩니다.
 
-## Reading the chart
+## 차트 읽는 법
 
-- **Orange bars** — weighted mean seasonality (higher = more popular on theCrag that month).
-- **Grey bars** — your ascents that month at that crag.
+- **주황색 막대** — 가중 평균 계절성(높을수록 해당 월에 theCrag에서 인기가 많음).
+- **회색 막대** — 해당 월에 그 암장에서 기록한 본인의 등반 횟수.
 
-When the grey bars peak in different months than the orange strip, you may be climbing off-peak — or your sample is small.
+회색 막대가 주황색 막대와 다른 달에 정점을 보인다면 비수기에 등반하고 있거나 표본이 적기 때문일 수 있습니다.
 
-## Refreshing seasonality
+## 계절성 새로고침
 
-Run **Sync** from Settings. With route data import enabled, seasonality backfills in the background (rate-limited, up to 100 routes per run).
+설정에서 **동기화**를 실행하세요. 루트 데이터 가져오기가 활성화되어 있으면 계절성 데이터가 백그라운드에서 점진적으로 채워집니다(요청 속도 제한 적용, 실행당 최대 100개 루트).
 
-The Sectors page can also show [weather on your cached visit days](/docs/weather). This describes conditions on your logged days, separately from the route seasonality used here.
+섹터 페이지에서도 [캐시된 방문일의 날씨](/docs/weather)를 확인할 수 있습니다. 이는 여기에 사용된 루트 계절성과는 별개로, 기록된 날의 기상 조건을 설명합니다.
 
-## Search by month
+## 월별 검색
 
-Open [Seasonality search](/seasonality) from the Best months card to browse all crags and climbs in your synced logbook with cached monthly data. Choose a month (the current month in your display time zone by default), search a crag, area or climb name, and switch between **Crags** and **Climbs**. Searches, month selection, sorting and pages are stored in the URL so you can bookmark or share them. Choose **View climbs** to narrow to one crag, or **Search all crags** to leave that scope.
+최적의 달 카드에서 [계절성 검색](/seasonality)을 열면 동기화된 등반 일지에서 월별 데이터가 캐시된 모든 암장과 루트를 탐색할 수 있습니다. 월을 선택하고(기본값은 표시 시간대 기준 현재 월), 암장, 지역 또는 루트 이름을 검색한 다음 **암장**과 **루트** 보기 간에 전환할 수 있습니다. 검색어, 월 선택, 정렬 및 페이지 상태가 URL에 저장되므로 북마크하거나 공유할 수 있습니다. **루트 보기**를 선택해 특정 암장으로 범위를 좁히거나, **모든 암장 검색**을 선택해 해당 범위를 해제할 수 있습니다.
 
-Results are ranked by the selected month’s value divided by the highest value in that result’s annual curve. For example, a value of 5 with an annual peak of 10 shows **50% of annual peak**. Names break ties; you can also sort by name. There is no “in season” cutoff. A zero-only curve has **No seasonal signal** and sorts after curves with a positive peak. The month strip and expandable values table show all twelve months.
+결과는 선택한 월의 값을 해당 항목의 연간 곡선 최고값으로 나눈 비율 순으로 정렬됩니다. 예를 들어 연간 최고값이 10일 때 해당 월의 값이 5이면 \*\*연간 최고치의 50%\*\*로 표시됩니다. 동률일 경우 이름순으로 정렬되며, 이름순 정렬을 직접 선택할 수도 있습니다. 별도의 “시즌 중” 기준값은 없습니다. 모든 값이 영인 곡선은 **계절성 신호 없음**으로 표시되며, 양의 최고값이 있는 곡선 뒤에 정렬됩니다. 월별 막대와 펼칠 수 있는 값 표에서 열두 달 전체를 확인할 수 있습니다.
 
-Crag curves use the same ascent-weighted mean as the dashboard: routes with more of your logged ascents have more influence; missing route curves do not enter the mean. Searching a climb name can find its crag, but does not change that crag’s full curve. Crags are kept separate by provider area identity where available. Each crag shows how many of its logged climbs have data; the page also reports coverage among matching climbs. Missing or malformed curves stay unknown and are omitted from ranked results.
+암장 곡선은 대시보드와 동일한 등반 횟수 가중 평균을 사용합니다. 기록된 등반 횟수가 많은 루트일수록 더 큰 영향을 미치며, 곡선 데이터가 없는 루트는 평균 계산에서 제외됩니다. 루트 이름으로 검색해 해당 암장을 찾을 수는 있지만, 그 암장의 전체 곡선에는 영향을 주지 않습니다. 가능한 경우 제공자의 지역 식별자를 기준으로 암장을 구분합니다. 각 암장에는 기록된 루트 중 데이터가 있는 루트 수가 표시되며, 페이지 상에서도 일치하는 루트 중 데이터 보유 비율을 안내합니다. 누락되었거나 형식이 잘못된 곡선은 알 수 없음 상태로 유지되며 순위 결과에서 제외됩니다.
 
-Climb results link to all your logbook entries for that exact climb and to its guidebook page on theCrag. Your browser’s Back button returns to the search. Searching reads the local cache only and does not trigger a provider fetch or search the whole theCrag catalogue. Enable the optional route data import and sync to build coverage.
+루트 검색 결과는 해당 루트에 대한 모든 등반 일지 기록과 theCrag의 가이드북 페이지로 연결됩니다. 브라우저의 뒤로 가기 버튼을 누르면 검색 화면으로 돌아갑니다. 검색은 로컬 캐시만 읽으므로 제공자 서버에서 데이터를 가져오거나 전체 theCrag 카탈로그를 검색하지 않습니다. 데이터 보유 범위를 넓히려면 선택 사항인 루트 데이터 가져오기를 활성화하고 동기화하세요.
 
-Seasonality describes **community climbing patterns**, not forecast weather or measured conditions on your logged visits. See [Weather](/docs/weather) for those visit-day observations.
+계절성은 예보된 날씨나 기록된 방문일의 실제 기상 조건이 아니라 **커뮤니티의 등반 패턴**을 나타냅니다. 방문일 기준 기상 관측 데이터는 [날씨](/docs/weather)를 참고하세요.
