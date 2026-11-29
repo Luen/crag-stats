@@ -1,36 +1,32 @@
-# Rock types
+# Tipos de rocha
 
-theCrag stores geology on many routes as a structured **Rock type** tag (for example Granite or Sandstone). Crag Stats reads that tag from the synced logbook / route cache — it never scrapes pages or guesses rock from the crag name.
+o theCrag armazena a geologia de muitas vias como uma etiqueta estruturada de **Tipo de rocha** (por exemplo, Granito ou Arenito). O Crag Stats lê essa etiqueta a partir do logbook sincronizado / cache de vias — nunca faz scraping de páginas nem adivinha a rocha a partir do nome da falesia.
 
-## Rock types card
+## Cartão de tipos de rocha
 
-The dashboard **Rock types** card counts ascents whose route has a Rock type tag and shows each name’s share. The dominant type can show a short geology blurb. Each name links to the logbook filtered with `?rock=`.
+O cartão **Tipos de rocha** do painel contabiliza as ascensões cuja via possui uma etiqueta de Tipo de rocha e mostra a quota de cada nome. O tipo dominante pode exibir um pequeno texto explicativo sobre a geologia. Cada nome liga ao logbook filtrado com `?rock=`.
 
-Routes without a Rock type tag are left out of the chart, so the percentages describe tagged climbs only.
+Vias sem etiqueta de Tipo de rocha são excluídas do gráfico, pelo que as percentagens descrevem apenas as escaladas etiquetadas.
 
-## Rock & performance card
+## Cartão de Rocha e desempenho
 
-Once **20 or more** climbing days include at least one send or attempt on a Rock-type-tagged route, the **Rock & performance** card compares how those climbs went by rock. Before that it shows how many tagged days you have so far. The card stays hidden while no tagged send or attempt exists, and can be moved or hidden from Settings → Dashboard.
+Assim que **20 ou mais** dias de escalada incluam pelo menos um encadeamento ou tentativa numa via com etiqueta de Tipo de rocha, o cartão **Rocha e desempenho** compara o resultado dessas escaladas por tipo de rocha. Antes disso, mostra quantos dias etiquetados tens até ao momento. O cartão permanece oculto enquanto não existirem encadeamentos ou tentativas etiquetadas, e pode ser movido ou ocultado em Definições → Painel.
 
-**What is counted.** Sends and attempts (the same tick classification as everywhere else) on routes with a Rock type tag. Untagged climbs are reported only as coverage (“N more … have no rock type tag”).
+**O que é contabilizado.** Encadeamentos e tentativas (a mesma classificação de ticks que em qualquer outro lugar) em vias com uma etiqueta de Tipo de rocha. Escaladas sem etiqueta são reportadas apenas como cobertura (“mais N … não têm etiqueta de tipo de rocha”).
 
-**Measures** (same ideas as [Weather & performance](/docs/weather)):
+**Métricas** (os mesmos conceitos que em [Clima e desempenho](/docs/weather)):
 
-- **Send rate:** sends as a share of sends and attempts on that rock.
-- **Near-limit:** the share of graded sends within 2 grades (1 V-grade on the V-scale) of your hardest send of the **same style and grade scale** in the 365 days before that day. V-scale and route grades are never mixed.
-- **Onsight/flash:** onsights and flashes as a share of sends on that rock.
+- **Taxa de encadeamento:** encadeamentos como uma quota do total de encadeamentos e tentativas nessa rocha.
+- **Próximo do limite:** a quota de encadeamentos graduados dentro de 2 graus (1 grau-V na escala V) do teu encadeamento mais difícil no **mesmo estilo e escala de graduação** nos 365 dias anteriores a esse dia. A escala V e os graus de via nunca são misturados.
+- **Onsight/flash:** onsights e flashes como uma quota dos encadeamentos nessa rocha.
 
-**Reading it honestly.**
+**Ler os dados com honestidade.**
 
-- A rock needs at least **10** ascents (for that measure’s denominator) over at least **3** days before it shows a rate.
-- **Higher** / **Lower** uses the same cluster-robust test as weather performance: each rock-and-day group is one unit, so one big session cannot invent a pattern alone.
-- Crag choice, travel and projects confound rock type. Treat differences as correlation, not cause.
-- When you have many distinct rock names, the least frequent fold into **Other** (no logbook link). Named bands link to `/logbook?rock=…` with the same case-insensitive match as the Rock types card.
+- Uma rocha precisa de pelo menos **10** ascensões (para o denominador dessa métrica) ao longo de pelo menos **3** dias antes de mostrar uma taxa.
+- **Mais Alto** / **Mais Baixo** utiliza o mesmo teste de robustez por agrupamento cluster-robust que o desempenho meteorológico: cada grupo de rocha e dia é uma unidade, pelo que uma única sessão grande não pode inventar um padrão sozinha.
+- A escolha da falesia, viagens e projetos podem confundir os dados do tipo de rocha. Trata as diferenças como correlação, não como causa.
+- Quando tens muitos nomes de rocha distintos, os menos frequentes são agrupados em **Outros** (sem link para o logbook). As faixas nomeadas ligam a `/logbook?rock=…` com a mesma correspondência insensível a maiúsculas que o cartão de Tipos de rocha.
 
-Viewing the card never triggers a provider request, and private notes are never used.
+A visualização do cartão nunca aciona um pedido ao fornecedor, e as notas privadas nunca são utilizadas.
 
-The near-limit reference includes your same-style, same-scale sends even when
-those reference routes have no rock tag. It uses the hardest climbed-pitch grade
-when available, includes the 365th prior day, and excludes all sends on the day
-being compared. Rock and weather performance share this reference calculation;
-weather additionally restricts its reference sends to outdoor climbs.
+A referência "próximo do limite" inclui os teus encadeamentos do mesmo estilo e mesma escala, mesmo quando essas vias de referência não têm etiqueta de rocha. Quando está disponível, usa o grau da enfiada mais difícil que foi escalada. Inclui o dia que fica 365 dias antes da data em análise e exclui todos os encadeamentos da própria data em análise. O desempenho por rocha e por clima partilham este cálculo de referência; o clima restringe adicionalmente as suas referências de encadeamento a escaladas ao ar livre.

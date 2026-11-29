@@ -1,22 +1,22 @@
-# Weekday
+# 요일
 
-The **Weekday** card shows which days of the week you climb on, inspired by [Dreeve](https://dreeve.app/)’s weekday chart for Strava. The distribution is a **donut (pie) chart** with a Mon–Sun legend. By default it sits left of **Sessions per week** (half-width), on the row under **Monthly** / **Yearly** stats; Customize dashboard can move either card.
+**요일** 카드는 Strava용 [Dreeve](https://dreeve.app/)의 요일별 차트에서 영감을 받아 등반하는 요일을 보여줍니다. 분포는 월~일 범례가 있는 **도넛(파이) 차트**로 표시됩니다. 기본적으로 **월별** / **연별** 통계 아래 줄의 **주당 세션 수** 왼쪽(절반 너비)에 위치하며, 대시보드 사용자 정의를 통해 두 카드 중 하나를 이동할 수 있습니다.
 
-## What counts
+## 집계 기준
 
-- **Sessions** (default) — a calendar day with at least one matching ascent (same idea as [Sessions per week](/docs/sessions-per-week))
-- **Ascents** — every matching tick that weekday
+- **세션** (기본값) — 조건에 맞는 등반을 한 번 이상 기록한 날 ([주당 세션 수](/docs/sessions-per-week)와 동일한 개념)
+- **완등 수** — 해당 요일에 일치하는 모든 기록
 
-Weekday is taken from the ascent’s `YYYY-MM-DD` date in UTC — logbook rows are day-stamped without a time of day.
+요일은 UTC 기준 완등 기록의 `YYYY-MM-DD` 날짜에서 가져오며, 등반 기록 행에는 시간 정보 없이 날짜만 기록됩니다.
 
-## Filters
+## 필터
 
-- **All time** / **Last 12 weeks** — inclusive 84-day window ending today for the short range
-- **Sessions** / **Ascents** — what the slice size means
-- **All** / **Sport** / **Trad** / **Boulder** — style chips use the same discipline colours as the rest of the app, and match logbook style filters (climbed style **or** route style). Top-rope and other styles only appear under **All**.
+- **전체 기간** / **최근 12주** — 짧은 기간 설정 시 오늘 종료되는 84일간의 기간 포함
+- **세션** / **완등 수** — 차트 조각의 크기가 의미하는 바
+- **전체** / **스포츠** / **트래드** / **볼더** — 종목 칩은 앱의 다른 부분과 동일한 종목 색상을 사용하며, 등반 기록 스타일 필터(등반 방식 **또는** 루트 스타일)와 일치합니다. 톱로프 및 기타 방식은 **전체** 항목에만 표시됩니다.
 
-Choices are stored in the browser (`cs_weekday_range`, `cs_weekday_metric`, `cs_weekday_style`).
+선택한 항목은 브라우저(`cs_weekday_range`, `cs_weekday_metric`, `cs_weekday_style`)에 저장됩니다.
 
-## Most active day
+## 가장 활동적인 요일
 
-The centre of the donut and the lead line name the weekday with the highest value for the current metric (ties break toward the other metric). That weekday’s slice and legend row are emphasised. **View weekday values** under the chart lists exact sessions, ascents and share for screen readers and keyboard users.
+도넛 차트의 중앙과 인디케이터 선에는 현재 지표에서 가장 높은 값을 가진 요일이 표시됩니다(동률일 경우 다른 지표를 기준으로 결정됨). 해당 요일의 차트 조각과 범례 행이 강조 표시됩니다. 차트 아래의 **요일별 값 보기**는 스크린 리더 및 키보드 사용자를 위해 정확한 세션 수, 완등 수 및 비율을 나열합니다.

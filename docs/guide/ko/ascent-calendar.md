@@ -1,19 +1,19 @@
-# Ascent calendar
+# 등반 캘린더
 
-The **Ascent calendar** is a year-long heatmap of days you logged climbs. Cells link to `/logbook?day=` for that date.
+**등반 캘린더**는 등반을 기록한 날을 한 해 동안 보여주는 히트맵입니다. 각 셀은 해당 날짜의 `/logbook?day=` 페이지로 연결됩니다.
 
-## Intensity
+## 강도
 
-Colours scale with how many ascents you logged that day (empty → few → many), using the same green heat ramp. Attempts count toward intensity; the tooltip still separates send count.
+색상은 그날 기록한 등반 수(없음 → 적음 → 많음)에 따라 동일한 초록색 히트맵 색상 단계로 표시됩니다. 시도 기록도 강도에 포함되며, 툴팁에서는 완등 횟수를 별도로 구분해 표시합니다.
 
-## Grade
+## 그레이드
 
-Each day is coloured by the **hardest successful send** that day, using the same Beginner → Elite band palette as grade chips elsewhere. Days with only attempts (no send) use a muted “attempt” fill. When one day mixes boulder and route grades, the calendar picks the higher band id — bands are not perfectly comparable across systems.
+각 날짜는 다른 곳의 그레이드 칩과 동일한 입문 → 엘리트 등급 색상 팔레트를 사용해, 그날 기록한 **최고 난이도 완등** 기준으로 색상이 표시됩니다. 시도만 기록된 날(완등 없음)은 흐린 “시도” 색상으로 채워집니다. 하루에 볼더와 루트 그레이드가 함께 기록된 경우 캘린더는 더 높은 등급대 식별자를 선택하며, 서로 다른 그레이드 체계 간 등급대는 완벽하게 비교되지 않습니다.
 
-Your Intensity / Grade preference is stored in the browser (`cs_heatmap_mode`).
+선택한 강도 / 그레이드 보기 설정은 브라우저(`cs_heatmap_mode`)에 저장됩니다.
 
-## Weather
+## 날씨
 
-When the opt-in [weather cache](/docs/weather) has any of your climbing days, a third **Weather** mode appears. Each climbed day is coloured by the conditions at its first outdoor ascent with cached weather: snow, rain, hot (35°C+), freezing, fair (15–25°C and dry) or mild, using the same rules as the badges. Days with no cached weather (gym, no coordinates, not fetched yet) stay a muted grey. Tooltips list the high, low and rain, and a **View weather values** table under the calendar gives the same numbers as text for the selected year.
+선택형 [날씨 캐시](/docs/weather)에 등반 날짜 데이터가 하나라도 있으면 세 번째 **날씨** 모드가 나타납니다. 등반한 각 날짜는 배지와 동일한 규칙을 적용해, 캐시된 날씨가 있는 첫 번째 야외 등반의 기상 조건에 따라 색상이 표시됩니다: 눈, 비, 폭염(35°C 이상), 영하, 쾌적(15–25°C, 건조) 또는 온화. 캐시된 날씨가 없는 날(실내 암장, 좌표 없음, 아직 가져오지 않음)은 흐린 회색으로 유지됩니다. 툴팁에는 최고 기온, 최저 기온, 강수량이 표시되며, 캘린더 아래의 **날씨 수치 보기** 표에서는 선택한 연도의 동일한 수치를 텍스트로 확인할 수 있습니다.
 
-Calendar cells keep the logged calendar date in every browser time zone, including across daylight-saving changes. They do not convert climb days into local timestamps.
+캘린더 셀은 서머타임 전환을 포함한 모든 브라우저 시간대에서 기록된 달력 날짜를 그대로 유지합니다. 등반 날짜를 현지 타임스탬프로 변환하지 않습니다.

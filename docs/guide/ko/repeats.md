@@ -1,43 +1,43 @@
-# Repeats vs new routes
+# 리피트 vs 새로운 루트
 
-The **Repeats vs new routes** card shows how much of your climbing goes to routes you've logged before, compared with routes that are new to you. It sits after **Route popularity** by default (half width), and Customize dashboard can move it.
+**리피트 vs 새로운 루트** 카드는 이전에 기록한 적이 있는 루트와 자신에게 새로운 루트의 비율이 전체 등반에서 각각 얼마나 되는지 보여줍니다. 기본적으로 **루트 인기** 뒤에 위치하며(절반 너비), 대시보드 맞춤설정을 통해 위치를 이동할 수 있습니다.
 
-## What counts
+## 집계 기준
 
-Every logged ascent counts, sends and attempts alike, as long as it has a valid calendar date and a provider route ID.
+유효한 날짜와 제공업체 루트 ID가 있다면 완등이나 시도에 상관없이 기록된 모든 등반이 집계됩니다.
 
-- A **first visit** is any ascent on the first day you logged that route. An attempt and a send on that same first day are both first visits.
-- A **repeat** is any ascent on a later day on the same route.
+- **첫 방문**은 해당 루트를 처음 기록한 날에 이루어진 모든 등반을 의미합니다. 같은 첫날에 이루어진 시도와 완등은 모두 첫 방문으로 간주됩니다.
+- **리피트**는 동일한 루트에서 그 이후의 날에 이루어진 모든 등반을 의미합니다.
 
-Routes are matched by their theCrag route ID, never by name, so two different routes called "Arete" stay separate. Days are the written climbing dates in your logbook, without any time-zone shift.
+루트는 이름이 아닌 theCrag 루트 ID로 구분되므로, "Arete"라는 동일한 이름을 가진 서로 다른 두 루트도 별개로 유지됩니다. 날짜는 시간대 변환 없이 로그북에 작성된 등반 날짜를 기준으로 합니다.
 
-## Filters
+## 필터
 
-- **All time** or **Last 12 months**. The short range is the 365 days ending today. Whether an ascent is a repeat always depends on your whole history, so a route you first climbed three years ago counts as a repeat this year.
-- **All**, **Sport**, **Trad**, or **Boulder**. These match the logbook style filters (climbed style **or** route style). Top-rope and other styles appear only under **All**.
+- **전체 기간** 또는 **최근 12개월**. 짧은 범위는 오늘을 기준으로 이전 365일입니다. 재등반 여부는 전체 등반 기록으로 판단합니다. 세 해 전에 처음 올랐던 루트를 올해 다시 오르면 재등반으로 집계됩니다.
+- **전체**, **스포츠**, **트래드**, 또는 **볼더**. 이는 로그북 스타일 필터(등반 스타일 **또는** 루트 스타일)와 일치합니다. 톱로프 및 기타 스타일은 **전체**에만 표시됩니다.
 
-Your choices are saved in this browser (`cs_repeats_range`, `cs_repeats_style`).
+선택한 옵션은 이 브라우저에 저장됩니다(`cs_repeats_range`, `cs_repeats_style`).
 
-## Labels
+## 라벨
 
-Once the current view has at least 20 ascents, the card adds a short, descriptive label:
+현재 보기의 등반 기록이 최소 20개 이상이 되면 카드에 짧은 설명 라벨이 추가됩니다:
 
-| Label              | Rule                                     |
-| ------------------ | ---------------------------------------- |
-| **Explorer**       | At least 75% of ascents are first visits |
-| **Repeat climber** | At least 50% of ascents are repeats      |
-| **A bit of both**  | Anything in between                      |
+| 라벨           | 규칙                  |
+| ------------ | ------------------- |
+| **탐험가**      | 등반 기록의 75% 이상이 첫 방문 |
+| **리피트 클라이머** | 등반 기록의 50% 이상이 리피트  |
+| **둘의 조합**    | 그 사이의 모든 경우         |
 
-The thresholds use exact shares; the percentages on the card are rounded. Neither style is better than the other: projecting, training laps, and favourite circuits all show up as repeats.
+기준값은 정확한 비율을 사용하며 카드에 표시되는 백분율은 반올림됩니다. 어느 방식이 더 우수하다고 할 수 없으며, 프로젝트 완등 시도, 트레이닝 바퀴, 좋아하는 서킷 등반 모두 리피트로 표시됩니다.
 
-## Most repeated
+## 가장 많이 리피트한 루트
 
-Up to five routes you came back to most in the current view, ranked by the number of different days you climbed them, then by ascents, then by the most recent day. Each one links to its logbook entries.
+현재 보기에서 가장 자주 다시 오른 루트를 최대 다섯 개까지 표시합니다. 등반한 날짜 수, 등반 횟수, 가장 최근에 오른 날짜 순으로 정렬합니다. 각 항목은 해당 로그북 기록으로 링크됩니다.
 
-## When it shows
+## 표시 시점
 
-The card stays hidden until you have at least 20 dated ascents with a route ID.
+루트 ID와 날짜가 지정된 등반 기록이 최소 20개 이상이 될 때까지 카드는 숨겨진 상태로 유지됩니다.
 
-## Related badges
+## 관련 배지
 
-**Explorer**, **Wanderer**, **Route Collector**, **Guidebook Explorer**, **Old Faithful**, and **Home Turf** use the same first-visit and repeat rules. See [Badges](/docs/badges).
+**Explorer**, **Wanderer**, **Route Collector**, **Guidebook Explorer**, **Old Faithful**, **Home Turf** 배지도 동일한 첫 방문 및 리피트 규칙을 사용합니다. [배지](/docs/badges)를 참조하세요.

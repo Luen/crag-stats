@@ -1,25 +1,25 @@
-# Yearly stats
+# 연도별 통계
 
-The year-over-year table always shows ascent and onsight differences as counts, and height differences in your selected height unit, independently of the chart metric.
+전년 대비 표에는 차트 지표와 관계없이 등반 수 및 온사이트 수의 차이가 횟수로 표시되며, 고도 차이는 선택한 고도 단위로 항상 표시됩니다.
 
-The **Yearly stats** dashboard card (and the charts on **[Activity](/activity)** when that page is enabled) show how your volume changes year by year.
+**연도별 통계** 대시보드 카드는 (해당 페이지가 활성화된 경우 \*\*[활동](/activity)\*\*의 차트 포함) 연도별 운동량 변화를 보여줍니다.
 
-## Per year
+## 연도별
 
-Bars (oldest → newest) for the selected metric:
+선택한 지표에 대한 막대 그래프 (가장 오래된 연도 → 최신 연도):
 
-- **Ascents** — every logged tick that year
-- **Sends** — successful ticks only (see [Tick types](/docs/tick-types))
-- **Height** — summed ascent height (in meters or feet, matching your preferred height unit in Settings), falling back to route height when the tick has none
+- **등반 수** — 해당 연도에 기록된 모든 틱
+- **완등 수** — 성공한 틱만 포함 ([틱 유형](/docs/tick-types) 참조)
+- **고도** — 합산된 등반 고도(설정에서 선호하는 고도 단위에 따라 미터 또는 피트로 표시), 틱에 고도가 없는 경우 루트 고도를 대신 사용함
 
-The small figure under each bar is the **year-over-year delta** versus the previous calendar year (or “—” for your first year). Year bars link to `/logbook?year=`.
+각 막대 아래의 작은 숫자는 이전 연도 대비 **전년 대비 증감폭**입니다(첫해의 경우 “—”로 표시됨). 연도 막대를 클릭하면 `/logbook?year=`로 이동합니다.
 
-## Cumulative
+## 누적
 
-A thick accent line is your **running career total** for the selected metric. Thin coloured overlays (when daily heatmap data is available) each restart at zero on 1 January and rise day by day across the shared Jan–Dec axis, so you can compare seasons side by side. After the last climb of a year the thin line continues **flat to December** (no invented volume). Click a day on a thin line to open `/logbook?day=` for that date (hover still shows the within-year total). Under the career dots, the parenthetical figure is **that year’s contribution**, not another YoY delta.
+두꺼운 강조 선은 선택한 지표의 **전체 경력 누적 합계**를 나타냅니다. 얇은 색상 선(일별 히트맵 데이터가 있는 경우)은 새해 첫 달 1일에 영에서 출발해 같은 연간 달력 축을 따라 매일 누적되므로 계절별 추이를 비교할 수 있습니다. 한 해의 마지막 등반 이후 얇은 선은 **연말까지 수평으로 유지**됩니다(임의로 등반 횟수를 더하지 않음). 얇은 선에서 특정 날짜를 클릭하면 해당 날짜의 `/logbook?day=`가 열립니다(마우스를 올리면 해당 연도 내 누적 합계가 계속 표시됩니다). 경력 점 아래 괄호 안의 숫자는 다른 전년 대비 증감폭이 아닌 **해당 연도의 기여도**입니다.
 
-Your chart-mode preference is stored in the browser (`cs_yearly_chart`).
+차트 모드 설정은 브라우저에 저장됩니다(`cs_yearly_chart`).
 
-## Year-over-year table
+## 전년 대비 표
 
-Expand **Year-over-year table** on the card for numeric deltas across ascents, height, and onsights for every year in the logbook.
+카드에서 **전년 대비 표**를 펼쳐 로그북에 있는 모든 연도의 등반 수, 고도, 온사이트에 대한 수치 증감폭을 확인하세요.

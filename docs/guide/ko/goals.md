@@ -1,61 +1,61 @@
-# Goals
+# 목표
 
-Goals turn a target in your theCrag logbook into a progress bar on the dashboard and the **Goals** page. Height and climbing-day goals fill linearly. **Grade** goals use an approximate **pyramid readiness** model so sitting one grade under the target no longer looks almost done.
+목표는 theCrag 기록장의 목표 수치를 대시보드 및 **목표** 페이지의 진행률 표시줄로 변환해 줍니다. 등반 고도 및 등반 일수 목표는 선형적으로 채워집니다. **난이도** 목표는 대략적인 **피라미드 준비도** 모델을 사용하므로, 목표보다 한 단계 아래 난이도에 머물러 있다고 해서 거의 완료된 것처럼 보이지 않습니다.
 
-## Goal kinds
+## 목표 종류
 
-| Kind                 | What “done” means                                    | Progress bar               |
-| -------------------- | ---------------------------------------------------- | -------------------------- |
-| **Grade this year**  | A send at or above the target score in the goal year | Pyramid readiness (below)  |
-| **Height this year** | Metres climbed in that year                          | Linear: metres ÷ target    |
-| **Days this month**  | Distinct climbing days in the current calendar month | Linear: days ÷ target      |
-| **Custom**           | You mark it complete                                 | Manual (no automatic fill) |
+| 종류             | “완료”의 의미             | 진행률 표시줄         |
+| -------------- | -------------------- | --------------- |
+| **올해의 난이도**    | 목표 연도 내 목표 점수 이상의 완등 | 피라미드 준비도(아래 참조) |
+| **올해의 등반 고도**  | 해당 연도에 등반한 미터 수      | 선형: 미터 ÷ 목표     |
+| **이번 달 등반 일수** | 이번 달의 고유한 등반 일수      | 선형: 일수 ÷ 목표     |
+| **사용자 지정**     | 직접 완료로 표시            | 수동 (자동 채우기 없음)  |
 
-Venue scope (outdoor / indoor / any) filters which ascents count. Grade goals default to **outdoor**.
+장소 범위(야외 / 실내 / 전체)에 따라 집계되는 등반이 필터링됩니다. 난이도 목표의 기본값은 **야외**입니다.
 
-Height goals always **store metres**. The create form asks for the target in your selected height unit (metres or feet) and converts feet before saving, and the progress and target labels follow that unit too. Switching units later relabels the goal without changing the stored target. See [Display settings](/docs/display-settings).
+등반 고도 목표는 항상 **미터 단위로 저장**됩니다. 생성 양식에서는 선택한 고도 단위(미터 또는 피트)로 목표를 입력받으며, 피트 단위는 저장 전 미터로 변환됩니다. 진행률 및 목표 라벨 역시 해당 단위를 따릅니다. 나중에 단위를 변경하면 저장된 목표 수치는 변경되지 않고 라벨만 다시 표시됩니다. [표시 설정](/docs/display-settings)을 참조하세요.
 
-Grade goals keep their **Routes** or **Boulders** scale. Targets and progress labels follow the corresponding grade system in Settings; changing the display system does not change the target or percentage. Suggested-goal titles follow Settings too, while custom titles stay as entered. In a goal's **Grade preferences**, you can choose its scale and whether to use an automatic title.
+난이도 목표는 **루트** 또는 **볼더** 스케일을 유지합니다. 목표 및 진행률 라벨은 설정의 해당 난이도 체계를 따릅니다. 표시 체계를 변경해도 목표나 백분율은 변경되지 않습니다. 추천 목표 제목 역시 설정을 따르며, 사용자 지정 제목은 입력한 그대로 유지됩니다. 목표의 **난이도 환경설정**에서 스케일 및 자동 제목 사용 여부를 선택할 수 있습니다.
 
-If a goal says **Grade scale needed**, its progress is unavailable until the owner chooses **Routes** or **Boulders**. Its title and saved target are preserved; a title mentioning a grade does not decide its scale.
+목표에 **난이도 스케일 필요**라고 표시된 경우, 소유자가 **루트** 또는 **볼더**를 선택할 때까지 진행률을 확인할 수 없습니다. 제목과 저장된 목표는 유지되며, 제목에 난이도가 포함되어 있다고 해서 스케일이 결정되지는 않습니다.
 
-## Grade readiness
+## 난이도 준비도
 
-A grade goal asks for a **send ≥ target** (canonical score, usually Ewbank for routes or V-scale for boulders) in the goal year. The bar is **not** `best send ÷ target` — that made 22→23 look like ~96% when you still needed the send at 23.
+난이도 목표는 목표 연도 내에 **완등 ≥ 목표**(표준 점수, 통상 루트는 Ewbank, 볼더는 V-scale)를 요구합니다. 진행률 표시줄은 `최고 완등 ÷ 목표` 방식이 **아닙니다**. 기존 방식은 23 난이도 완등이 여전히 필요함에도 22→23이 약 96%로 표시되는 문제가 있었습니다.
 
-Instead the model asks how built your pyramid is under the target **N**, then how much you’ve worked near it:
+대신 이 모델은 목표 **N** 아래의 피라미드가 얼마나 잘 갖춰졌는지, 그리고 그 근처 난이도에서 얼마나 작업을 진행했는지 측정합니다:
 
-1. **Done (100%)** when your best qualifying send is already ≥ N.
-2. **Base** when you have a send at N−1 (~35%) or only at N−2 (~10%).
-3. **Pyramid fill** from distinct routes with a send in those buckets — soft need of about **2 routes at N−1** and **4 at N−2** (up to about +20% and +25%).
-4. **Attempt fill** from non-send (working) ticks with effective score **≥ N−1** — up to about +20%, with a **horizon-scaled** soft need so short-term projects move faster per attempt than long-haul ones.
-5. **Cap the base model at 94%.** The first qualifying session establishes the baseline; each additional distinct climbing day with working ticks at ≥ N−1 adds one readiness point, up to 99%. Only a qualifying send reaches 100%. Multiple routes or attempts on the same day earn one session; missing, invalid and future dates earn none. Session credit follows the goal year and venue, and does not change height or climbing-day goal ratios.
+1. 조건을 충족하는 최고 완등이 이미 ≥ N인 경우 \*\*완료 (100%)\*\*입니다.
+2. N−1 난이도 완등이 있거나(~35%), N−2 난이도 완등만 있는 경우(~10%) **기본**으로 설정됩니다.
+3. 해당 구간에서 완등 기록이 있는 서로 다른 루트를 통한 **피라미드 채우기** — **N−1 난이도 루트 약 2개** 및 **N−2 난이도 루트 약 4개**의 권장 기준(최대 약 +20% 및 +25% 추가).
+4. 유효 점수 **≥ N−1**인 미완등 기록을 통한 **시도 채우기** — 최대 약 +20%까지 채워지며, **기간 스케일(horizon-scaled)** 권장 기준이 적용되어 단기 프로젝트가 장기 프로젝트보다 시도당 진행률이 더 빠르게 상승합니다.
+5. **기본 모델 상한은 94%입니다.** 조건에 맞는 첫 세션이 기준점을 설정하며, ≥ N−1 난이도에서 작업 기록이 있는 고유 등반 일수가 추가될 때마다 준비도 포인트를 하나씩 추가하여 최대 99%까지 채워집니다. 자격을 갖춘 완등만이 100%에 도달합니다. 같은 날 여러 루트를 등반하거나 여러 번 시도하더라도 단일 세션으로 인정되며, 누락되거나 유효하지 않은 날짜 및 미래 날짜는 인정되지 않습니다. 세션 인정 점수는 목표 연도 및 장소를 따르며, 등반 고도나 등반 일수 목표 비율을 변경하지 않습니다.
 
-Send evidence uses the same year and venue filter as completion: **effective grade** (hardest climbed pitch on multipitch), and **distinct routes** per pyramid bucket (repeat sends on one route count once). Attempts count every qualifying working tick (repeats on the same route still nudge the bar).
+완등 근거는 완료 조건과 동일한 연도 및 장소 필터를 사용합니다: **유효 난이도**(멀티피치에서 등반한 가장 어려운 피치) 및 피라미드 구간별 **서로 다른 루트**(한 루트의 반복 완등은 한 번만 집계). 시도는 자격을 갖춘 모든 프로젝트 기록을 집계합니다(동일한 루트를 반복 시도해도 진행률 표시줄이 조금씩 상승합니다).
 
-The progress line shows your best send, the N−1 / N−2 route counts, attempt evidence when present, and a short horizon hint:
+진행 상황 라인에는 최고 완등 기록, N−1 / N−2 루트 수, 있는 경우 시도 근거, 그리고 짧은 기간 힌트가 표시됩니다:
 
-| Gap to target       | Hint       | Soft attempt need (≈ fill the attempt band) |
-| ------------------- | ---------- | ------------------------------------------- |
-| 1 grade             | Short-term | ~15 attempts                                |
-| 2 grades            | Medium     | ~35 attempts                                |
-| Wider / no send yet | Long-haul  | ~75 attempts                                |
+| 목표와의 격차         | 힌트 | 권장 시도 횟수 (≈ 시도 구간 채우기) |
+| --------------- | -- | ---------------------- |
+| 1 단계            | 단기 | ~15회 시도                |
+| 2 단계            | 중기 | ~35회 시도                |
+| 격차 큼 / 아직 완등 없음 | 장기 | ~75회 시도                |
 
-## Suggested next grade
+## 추천 다음 난이도
 
-On the **Goals** page, when you have outdoor sends in the last **two years**, Crag Stats may offer a soft suggestion: take your hardest outdoor send (route and/or boulder, kept separate) and aim for the **next grade step** this year (V5 → V6, 25 → 26). Suggestions never write a goal until you click **Add goal**. If you already track that outdoor target for the year, the chip says **Already tracking**.
+**목표** 페이지에서 최근 **두 해** 동안 야외 완등 기록이 있는 경우, Crag Stats는 완곡한 제안을 제공할 수 있습니다: 가장 어려운 야외 완등 기록(루트 및 볼더, 각각 별도 관리)을 기반으로 올해 **다음 난이도 단계**(V5 → V6, 25 → 26)를 목표로 설정하세요. **목표 추가**를 클릭하기 전에는 추천 항목이 목표로 등록되지 않습니다. 해당 연도에 해당 야외 목표를 이미 추적 중인 경우 칩에 **이미 추적 중**으로 표시됩니다.
 
-## What you see
+## 화면 구성
 
-- **Dashboard** “Active goals” card: up to a few open goals with the same percentages and labels.
-- **Goals** page: optional suggested next-grade chips, full Active / Achieved lists, create/edit, and the same readiness copy for grade goals.
+- **대시보드** “진행 중인 목표” 카드: 동일한 백분율 및 라벨이 적용된 몇 개의 진행 중인 목표.
+- **목표** 페이지: 옵션으로 제공되는 다음 난이도 추천 칩, 전체 진행 중 / 달성됨 목록, 생성/편집 기능, 난이도 목표에 대한 동일한 준비도 안내문.
 
-## Caveats
+## 주의 사항
 
-- **Approximate.** Soft pyramid numbers are a coaching rule of thumb, not a prediction that you will send N.
-- **Same-system scores.** Supporting buckets are the score ranges [N−1, N) and [N−2, N−1), so fractional sends below a target still support it. Scores use the goal’s canonical score; mixed grading systems are not converted inside the bar.
-- **Scale, year, and venue.** Route and V-scale evidence never mix. Older ticks outside the goal year, or the wrong venue, do not help readiness. V-graded DWS and highballs count with boulder goals, using the grade system rather than the gear style.
-- **Attempts are approximate.** We only see logged non-sends with a grade at ≥ N−1 — not every burn on an ungraded project.
-- **Custom goals** never auto-fill from the logbook.
+- **대략적인 수치입니다.** 권장 피라미드 수치는 코칭 경험칙에 불과하며 N 난이도를 반드시 완등한다는 예측이 아닙니다.
+- **동일 체계 점수.** 뒷받침하는 구간은 점수 범위 [N−1, N) 및 [N−2, N−1)이므로, 목표 미만의 부분적 완등 기록도 목표 준비도에 기여합니다. 점수는 목표의 표준 점수를 사용하며, 혼합된 난이도 체계는 진행률 표시줄 내에서 변환되지 않습니다.
+- **스케일, 연도 및 장소.** 루트 및 V-scale 근거는 절대로 혼용되지 않습니다. 목표 연도 이외의 오래된 등반 기록이나 다른 장소에서의 기록은 준비도에 반영되지 않습니다. V 난이도가 부여된 DWS 및 하이볼은 장비 스타일 대신 난이도 체계를 따라 볼더 목표에 집계됩니다.
+- **시도 횟수는 대략적입니다.** 난이도가 ≥ N−1로 기록된 미완등 등반만 확인되며, 난이도가 매겨지지 않은 프로젝트에서의 모든 시도가 포함되는 것은 아닙니다.
+- **사용자 지정 목표**는 기록장에서 자동으로 채워지지 않습니다.
 
-Height and days goals stay simple linear ratios so a half-finished kilometre or month still reads as halfway.
+고도 및 일수 목표는 단순 선형 비율을 유지하므로, 킬로미터나 한 달의 절반을 완료하면 여전히 절반으로 표시됩니다.

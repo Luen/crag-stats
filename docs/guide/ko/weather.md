@@ -1,155 +1,155 @@
-# Weather
+# 날씨
 
-Crag Stats can cache **daily outdoor weather** for climbs that have route coordinates, then use it for badges, dashboard and logbook surfaces, and a comparison of how your climbing went in different weather.
+Crag Stats는 루트 좌표가 있는 등반의 **일별 야외 날씨**를 캐시한 다음, 배지, 대시보드, 기록장 화면 및 다양한 날씨에서 등반 성과가 어떠했는지 비교하는 데 사용할 수 있습니다.
 
-## Opt-in
+## 옵트인
 
-Off by default. The server owner sets `WEATHER_IMPORT=true` in `.env` and restarts. After each successful logbook sync or CSV upload, on the background import schedule (`IMPORT_CRON`, daily by default), and from **Settings → Import weather**, Crag Stats fetches up to **50** missing outdoor days per run from [Open-Meteo](https://open-meteo.com/)'s historical weather API, oldest climb days first, with at least **1.1 seconds** between requests. The Settings action starts that run in the background so the page does not wait on the full batch. Wipe clears the cache.
+기본적으로 비활성화되어 있습니다. 서버 소유자가 `.env` 파일에서 `WEATHER_IMPORT=true`로 설정하고 재시작합니다. 성공적인 로그북 동기화 또는 CSV 업로드 후, 백그라운드 가져오기 일정(`IMPORT_CRON`, 기본값 매일)에 따라, 그리고 **설정 → 날씨 가져오기**에서 Crag Stats는 요청 간 최소 **1.1초** 간격을 두고 가장 오래된 등반일부터 실행당 [Open-Meteo](https://open-meteo.com/)의 과거 날씨 API에서 누락된 야외 등반일을 최대 **50일**까지 가져옵니다. 설정 작업은 전체 배치 작업을 기다리지 않도록 해당 실행을 백그라운드에서 시작합니다. 초기화를 실행하면 캐시가 삭제됩니다.
 
-Open-Meteo's free non-commercial tier is intended for personal self-hosted installs. Do not enable this for a commercial multi-tenant service without reviewing their terms and paid options.
+Open-Meteo의 무료 비상업용 요금제는 개인 셀프 호스팅 설치를 위한 것입니다. 이용약관 및 유료 옵션을 검토하지 않고 상업용 멀티테넌트 서비스에 이 기능을 활성화하지 마세요.
 
-## What gets fetched
+## 수집되는 정보
 
-- **Outdoor only** — likely indoor / gym routes are skipped (same heuristics as goals).
-- **Coordinates required** — the route must have latitude and longitude (from theCrag sync, or from route data import for CSV logbooks).
-- **Past days** — today's UTC date is skipped; the archive is often incomplete for the current day.
-- **Shared cache key** — lat/lon are rounded to **one decimal place**, so nearby routes at one crag share a day row.
+- **야외 전용** — 실내/암장 루트일 가능성이 높은 항목은 건너뜁니다(목표와 동일한 휴리스틱 적용).
+- **좌표 필요** — 루트에 위도와 경도가 있어야 합니다(theCrag 동기화 또는 CSV 기록장의 루트 데이터 가져오기를 통해).
+- **지나간 날짜** — UTC 기준 오늘 날짜는 건너뜁니다. 현재 날짜의 아카이브 데이터는 불완전한 경우가 많기 때문입니다.
+- **공유 캐시 키** — 위도/경도는 **소수점 첫째 자리**로 반올림되므로 한 암장의 근처 루트들은 동일한 일별 행을 공유합니다.
 
-Stored fields: daily max/min temperature (°C), precipitation (mm), WMO weather code, mean humidity, and max/mean 10 m wind (km/h). Display units for temperature (°C or °F), wind (km/h or mph), and precipitation (mm or in) can be chosen in **Settings → Display & visibility**.
+저장되는 필드: 일별 최고/최저 기온(°C), 강수량(mm), WMO 날씨 코드, 평균 습도, 10m 고도에서의 최고/평균 풍속(km/h). 기온(°C 또는 °F), 풍속(km/h 또는 mph), 강수량(mm 또는 in)의 표시 단위는 **설정 → 표시 및 시각적 설정**에서 선택할 수 있습니다.
 
-## Badges
+## 배지
 
-Once a day is cached, these badges can unlock from any **outdoor** logged ascent that day at that location (attempts count; indoor/gym rows are skipped even if they share a cached lat/lon):
+해당 위치의 날씨가 캐시되면 그날 기록한 **야외** 등반으로 다음 배지를 획득할 수 있습니다(시도도 집계하며, 캐시된 위도와 경도가 같아도 실내 암장 기록은 제외):
 
-| Badge                    | Rule                                                                             |
-| ------------------------ | -------------------------------------------------------------------------------- |
-| **Heat Wave**            | Day's high ≥ 35°C                                                                |
-| **Freeze Frame**         | Day's low ≤ 0°C                                                                  |
-| **Rain Check**           | ≥ 1 mm precipitation and not classified as snow                                  |
-| **Climbing in the Snow** | WMO snow codes (71–77, 85–86), or ≥ 1 mm precip with high ≤ 1°C                  |
-| **Blown Away**           | Day's max 10 m wind ≥ 50 km/h                                                    |
-| **Bluebird**             | High 15–25°C, measured precip < 0.1 mm, not snow/thunderstorm WMO                |
-| **Sticky**               | Mean humidity ≥ 85%                                                              |
-| **Storm Send**           | A **send** on a day with ≥ 10 mm non-snow precip                                 |
-| **Four Seasons**         | Earn Heat Wave, Freeze Frame, Rain Check, and Climbing in the Snow at least once |
+| 배지                       | 규칙                                                                         |
+| ------------------------ | -------------------------------------------------------------------------- |
+| **Heat Wave**            | 일 최고 기온 ≥ 35°C                                                             |
+| **Freeze Frame**         | 일 최저 기온 ≤ 0°C                                                              |
+| **Rain Check**           | 강수량 ≥ 1 mm이며 눈으로 분류되지 않음                                                   |
+| **Climbing in the Snow** | WMO 눈 코드(71–77, 85–86) 또는 강수량 ≥ 1 mm 및 최고 기온 ≤ 1°C                         |
+| **Blown Away**           | 일 10m 최고 풍속 ≥ 50 km/h                                                      |
+| **Bluebird**             | 최고 기온 15–25°C, 측정 강수량 < 0.1 mm, WMO 기준 눈/뇌우 제외                             |
+| **Sticky**               | 평균 습도 ≥ 85%                                                                |
+| **Storm Send**           | 눈이 아닌 강수량이 10 mm 이상인 날 달성한 **완등**                                          |
+| **Four Seasons**         | Heat Wave, Freeze Frame, Rain Check, Climbing in the Snow 배지를 각각 최소 한 번 획득 |
 
-Without `WEATHER_IMPORT` (or before the backlog is fetched), these badges stay locked even if you climbed in those conditions. A “scorcher streak” (many heat days in one week) is deferred.
+`WEATHER_IMPORT`가 설정되어 있지 않거나(또는 밀린 데이터 수집이 완료되기 전) 해당 조건에서 등반을 수행했더라도 이 배지들은 잠금 상태로 유지됩니다. “폭염 연승”(한 주에 다수의 폭염 일수 기록) 기능은 추후 제공될 예정입니다.
 
-## Weather detail page
+## 날씨 상세 페이지
 
-Open [Weather](/weather) from the analytics sidebar or either dashboard weather card title. The dashboard keeps compact conditions and a daily-high/send-rate summary when a clear signal exists. With no clear signal, performance keeps its detailed bands and controls; the detail page always offers the full view. Saved dashboard card visibility and positions still apply.
+분석 사이드바 또는 대시보드의 날씨 카드 제목에서 [날씨](/weather)를 엽니다. 명확한 신호가 있는 경우 대시보드에는 간결한 날씨 조건과 일 최고 기온/완등률 요약이 유지됩니다. 명확한 신호가 없는 경우 성과 섹션은 상세 구간 및 제어 항목을 유지하며, 상세 페이지에서는 항상 전체 보기를 제공합니다. 저장된 대시보드 카드의 표시 여부 및 위치 설정은 그대로 적용됩니다.
 
-On the detail page, performance grouping and measure are saved in the URL (`group=temperature|conditions`, `measure=sendRate|nearLimit|onsightFlash`), so you can bookmark a view and use Back/Forward. Weather patterns describe correlations, not recommendations or causes.
+상세 페이지에서 성과 그룹화 및 측정 기준은 URL(`group=temperature|conditions`, `measure=sendRate|nearLimit|onsightFlash`)에 저장되므로 화면을 북마크하고 뒤로/앞으로 이동 기능을 사용할 수 있습니다. 날씨 패턴은 추천이나 원인이 아닌 상관관계를 나타냅니다.
 
-**Coverage & location quality** separates usable cached location-days, checked days with unavailable weather, and days not checked yet (including today and future dates). Outdoor ascents with valid dates but no resolved location are counted separately: they cannot be assigned a location-day and are excluded from that denominator. Conditions count all outdoor ticks; performance counts sends and attempts only. Import and location controls remain in Settings, linked from Weather for the signed-in owner.
+**커버리지 및 위치 품질**은 사용 가능한 캐시된 위치-일수, 날씨 정보가 제공되지 않는 확인된 일수, 그리고 아직 확인되지 않은 일수(오늘 및 미래 날짜 포함)를 구분합니다. 유효한 날짜가 있지만 위치가 결정되지 않은 야외 완등 기록은 별도로 집계됩니다. 이러한 기록은 위치-일수에 할당될 수 없으므로 해당 분모에서 제외됩니다. 날씨 조건은 모든 야외 등반 기록을 집계하며, 성과는 완등 및 시도만 집계합니다. 가져오기 및 위치 설정 제어 기능은 설정에 유지되며, 로그인한 소유자는 날씨 페이지에서 링크를 통해 접근할 수 있습니다.
 
-Without cached outdoor weather the page explains how import works. Thin caches still show conditions while performance waits for its existing minimum sample. Viewing Weather never requests provider data.
+캐시된 야외 날씨 데이터가 없는 경우 페이지에 가져오기 작동 방식이 설명됩니다. 캐시 데이터가 부족하더라도 날씨 조건은 표시되는 반면, 성과는 기존의 최소 표본 수를 충족할 때까지 대기합니다. 날씨 페이지를 조회해도 제공업체 데이터 요청이 발생하지 않습니다.
 
-## Weather conditions
+## 날씨 조건
 
-The dashboard **Weather conditions** card appears once at least one outdoor climbing day has a cached weather row; without `WEATHER_IMPORT` (or before the first fetch finishes) it stays hidden. It can be shown, hidden or moved from Settings → Dashboard like any other card.
+최소 하루 이상의 야외 등반 일수에 대해 캐시된 날씨 데이터 행이 존재하면 대시보드의 **날씨 조건** 카드가 표시됩니다. `WEATHER_IMPORT`가 없거나(또는 첫 수집이 완료되기 전에는) 숨겨진 상태로 유지됩니다. 다른 카드와 마찬가지로 **설정 → 대시보드**에서 표시, 숨김 또는 위치 이동을 설정할 수 있습니다.
 
-- **Days** are _location-days_: one calendar day at one cached location (lat/lon rounded to one decimal). A day split across two crags counts twice; gym and other likely-indoor routes never count.
-- **Coverage** compares days that have a cached weather row with all outdoor days that have route coordinates. Days without a usable cached row (including unchecked and checked-but-unavailable days) are listed as "without usable weather" and left out of every other number in the conditions view.
-- **Hottest / coldest climb** use the day's maximum and minimum temperature. The link goes to the earliest-logged ascent that day on theCrag.
-- **Share of days** shows perfect, rainy, snowy, freezing and hot days as a share of days with cached weather, using the same rules as the badges above (rain ≥ 1 mm and not snow, snow codes, low ≤ 0°C, high ≥ 35°C). A day can appear in more than one row, for example a freezing, snowy day.
-- A **Perfect** day is a fair day (high 15–25°C, dry, no snow or thunderstorm) that is also calm (max wind under 25 km/h), not humid (mean humidity under 85%) and stayed above freezing overnight. If the wind, humidity or low is missing for a day, it is not counted as perfect.
-- **Daily high** is a small histogram of each day's maximum temperature in 5°C bins, labelled in your chosen temperature unit. Ranges include the lower edge and exclude the upper edge (for example, 0–<5°C or 32–<41°F).
+- **일수**는 _위치-일수_를 의미합니다. 즉, 하나의 캐시된 위치(소수점 첫째 자리로 반올림된 위도/경도)에서의 달력상의 하루입니다. 하루에 두 암장에서 등반하면 장소별로 한 번씩 집계합니다. 실내 암장과 그 밖의 실내 등반으로 추정되는 루트는 집계에서 제외됩니다.
+- **커버리지**는 캐시된 날씨 데이터 행이 있는 일수와 루트 좌표가 있는 모든 야외 등반 일수를 비교합니다. 사용 가능한 캐시 행이 없는 일수(미확인 및 확인되었으나 제공되지 않는 일수 포함)는 "사용 가능한 날씨 없음"으로 나열되며 날씨 조건 보기의 다른 모든 수치에서 제외됩니다.
+- **가장 무더웠던 / 추웠던 등반**은 해당 날짜의 최고 및 최저 기온을 사용합니다. 링크를 클릭하면 theCrag에 해당 날짜에 가장 먼저 기록된 등반으로 이동합니다.
+- **일수 비율**은 위의 배지와 동일한 규칙(강수량 ≥ 1 mm 및 눈 제외, 눈 코드, 최저 기온 ≤ 0°C, 최고 기온 ≥ 35°C)을 사용하여 캐시된 날씨 데이터가 있는 일수 대비 쾌적한 날, 비 온 날, 눈 온 날, 영하인 날, 무더운 날의 비율을 보여줍니다. 영하이면서 눈이 내린 날처럼 하루가 여러 행에 중복으로 표시될 수 있습니다.
+- **완벽한** 날은 온화한 날(최고 기온 15–25°C, 건조, 눈/뇌우 없음)이면서 바람이 조용하고(최고 풍속 25 km/h 미만), 습하지 않으며(평균 습도 85% 미만), 밤사이 기온이 영하로 내려가지 않은 날입니다. 풍속, 습도 또는 최저 기온 정보가 누락된 날은 완벽한 날로 집계되지 않습니다.
+- **일 최고 기온**은 선택한 온도 단위로 레이블이 지정된 5°C 구간별 각 날짜의 최고 기온을 보여주는 소형 히스토그램입니다. 범위에는 하한값이 포함되고 상한값은 제외됩니다(예: 0–<5°C 또는 32–<41°F).
 
-These are model values for the nearest grid cell, not official climate normals or a measurement at the wall.
+이 값은 가장 가까운 격자 셀에 대한 모델 예측값이며, 공식 기후 평년값이나 암벽 현장에서 직접 측정한 값이 아닙니다.
 
-## Weather & performance
+## 날씨 및 성과
 
-Once **20 or more** outdoor location-days have cached weather, the **Weather & performance** detail view compares how your outdoor climbing went in different weather. Before that it shows how many eligible location-days are cached so far. The dashboard summary stays hidden while no weather is cached and can be moved or hidden from Settings → Dashboard; the detail page remains accessible with an empty-state explanation.
+**20일 이상**의 야외 위치-일수에 대한 날씨 데이터가 캐시되면 **날씨 및 성과** 상세 보기에서 다양한 날씨 조건에 따른 야외 등반 성과를 비교합니다. 그 전까지는 현재까지 캐시된 대상 위치-일수를 보여줍니다. 날씨가 캐시되지 않은 동안 대시보드 요약은 숨김 상태로 유지되며 **설정 → 대시보드**에서 이동하거나 숨길 수 있습니다. 상세 페이지는 빈 상태 안내와 함께 계속 접근 가능합니다.
 
-**What is counted.** Outdoor sends and attempts (the same tick classification as everywhere else) whose location-day has cached weather. Gym routes, ticks that are neither a send nor an attempt, and ascents without a weather location are left out. Ascents whose weather comes from an approximate nearby place or area polygon are included, and the view says how many there are.
+**집계 대상.** 해당 위치-일수의 날씨가 캐시된 야외 완등 및 시도(다른 모든 곳과 동일한 기록 분류)입니다. 실내 루트, 완등이나 시도가 모두 아닌 기록, 날씨 위치가 없는 등반은 제외됩니다. 인근 인접 지역이나 영역 다각형에서 제공된 날씨 데이터를 사용하는 등반도 포함되며, 보기 화면에 해당 항목의 개수가 표시됩니다.
 
-The compact dashboard summary shows daily-high/send rate. Its no-signal fallback and the detail page offer both controls below.
+간결한 대시보드 요약에는 일 최고 기온/완등률이 표시됩니다. 신호 없음 대체 화면과 상세 페이지는 아래 두 가지 제어 항목을 모두 제공합니다.
 
-**Group by:**
+**그룹화 기준:**
 
-- **Daily high:** under 10°, 10–17°, 18–24°, 25–29° and 30°+. Each band includes its lower edge and stops just below the next one, like the logbook temperature range.
-- **Conditions:** Fair, Dry (measured precipitation under 1 mm and no snow; missing rain is unknown, not dry), Rainy, Snowy, Hot, Freezing, Calm (max wind under 25 km/h) and Windy (≥ 50 km/h), using the badge / logbook rules above. One day can be in several conditions. Measured wind from 25 to under 50 km/h is neither Calm nor Windy.
+- **일 최고 기온:** 10° 미만, 10–17°, 18–24°, 25–29°, 30° 이상. 각 구간은 기록장의 기온 범위와 마찬가지로 하한값을 포함하고 다음 구간 직전에서 멈춥니다.
+- **날씨 조건:** 위 배지와 로그북의 규칙을 따라 온화함, 건조함(측정 강수량 1 mm 미만이며 눈이 오지 않음. 강수량이 누락되면 건조함이 아니라 알 수 없음), 비, 눈, 더위, 영하, 잔잔함(최대 풍속 25 km/h 미만), 강풍(≥ 50 km/h)으로 구분합니다. 하루가 여러 날씨 조건에 동시에 해당할 수 있습니다. 측정 풍속이 25 km/h 이상 50 km/h 미만인 경우 Calm 또는 Windy 어디에도 해당하지 않습니다.
 
-**Measures:**
+**측정 기준:**
 
-- **Send rate:** sends as a share of sends and attempts.
-- **Near-limit:** the share of graded sends within 2 grades (1 V-grade on the V-scale) of your hardest outdoor send of the **same style and grade scale** in the 365 days before that day. Trad is compared with trad and sport with sport, and V-scale and route grades are never mixed. Using your recent best rather than your all-time best means getting stronger over the years does not make recent weather look better. Sends with no earlier same-style send in that year, and ungraded sends, are left out of this measure.
-- **Onsight/flash:** onsights and flashes as a share of sends.
+- **완등률:** 전체 완등 및 시도 중 완등이 차지하는 비율.
+- **한계 근접:** 해당 날짜 이전 365일 동안 **동일한 스타일 및 난이도 체계**에서 기록한 가장 어려운 야외 완등 난이도와 2단계(V-난이도 체계에서는 1 V-난이도) 이내에 있는 등급별 완등의 비율. 트래드는 트래드끼리, 스포츠는 스포츠끼리 비교되며, V-난이도 체계와 루트 난이도는 절대로 혼합되지 않습니다. 역대 최고 기록 대신 최근 최고 기록을 사용함으로써 세월이 흐르며 기량이 향상되더라도 최근 날씨가 더 좋게 왜곡되는 현상을 방지합니다. 해당 연도에 동일한 스타일의 이전 완등 기록이 없는 완등 및 난이도가 없는 완등은 이 측정 기준에서 제외됩니다.
+- **온사이트/플래시:** 전체 완등 중 온사이트 및 플래시가 차지하는 비율.
 
-**Reading it honestly.**
+**객관적으로 해석하기.**
 
-- Each bar shows the band's rate; the line marks your overall rate. A band needs at least **10** ascents (for that measure's denominator) over at least **3** days before it shows a rate. Smaller bands show "Not enough data".
-- A band is marked **Higher** or **Lower** only when it differs from all your _other_ weather days by more than day-to-day variation explains (a two-sided test at about 95%), with at least 5 days on each side. Ascents on the same day share the same weather and usually the same crag and partner, so the test treats each location-day as one unit rather than each ascent. One big day out cannot create a pattern by itself.
-- The one-line summary names the band that stands out most for the selected measure, or says that nothing stands out yet.
-- This is a **correlation, not a cause**. Season, crag, partners and where you are in a project all change with the weather. With many bands and measures, an occasional "Higher" or "Lower" can appear by chance.
+- 각 막대는 해당 구간의 비율을 나타내며, 선은 전체 평균 비율을 표시합니다. 구간에 비율이 표시되려면 최소 **3일**에 걸쳐 최소 **10회**의 등반(해당 측정 기준의 분모 대상)이 있어야 합니다. 기준 미달 구간에는 "데이터 부족"이 표시됩니다.
+- 구간이 일상적인 변동폭으로 설명되는 수준을 넘어 _다른_ 모든 날씨 일수와 차이를 보이고(약 95% 신뢰수준의 양측 검정), 양쪽 모두 최소 5일 이상의 데이터가 있는 경우에만 **높음** 또는 **낮음**으로 표시됩니다. 동일한 날짜의 등반은 같은 날씨와 일반적으로 같은 암장 및 등반 파트너를 공유하므로, 검정 시 각 등반 건수가 아닌 위치-일수를 한 단위로 취급합니다. 단 하루의 대규모 등반 활동만으로는 패턴이 생성되지 않습니다.
+- 한 줄 요약은 선택한 측정 기준에서 가장 두드러지는 구간을 명시하거나, 아직 두드러진 구간이 없음을 나타냅니다.
+- 이것은 **상관관계일 뿐 원인이 아닙니다**. 계절, 암장, 등반 파트너, 프로젝트 진행 상황 모두 날씨에 따라 달라집니다. 구간과 측정 기준이 다양하기 때문에 우연히 "높음" 또는 "낮음" 표시가 나타날 수 있습니다.
 
-Each daily-high band and the fair, rain, snow, heat, freeze, calm and windy conditions link to the logbook filtered to those ascents. Dry has no logbook filter. A values table under the detail-page bars lists every band with counts for all three measures. Viewing the card never triggers a weather request, and private notes are never used.
+각 일 최고 기온 구간과 온화함, 비, 눈, 무더움, 영하, 조용함, 바람 붊 조건은 해당 등반으로 필터링된 기록장으로 연결됩니다. 건조함 조건은 별도의 기록장 필터가 없습니다. 상세 페이지 막대 아래의 수치 테이블에는 세 가지 지표 모두에 대한 수치와 함께 각 구간이 나열됩니다. 카드를 조회해도 날씨 데이터 요청이 발생하지 않으며, 비공개 메모는 절대로 사용되지 않습니다.
 
-When the dashboard's daily-high/send-rate comparison has no clear signal, the Weather & performance card keeps its detailed bands, local grouping/measure controls and values table. These controls leave the dashboard URL unchanged. A clear signal retains the compact summary; both versions link to the weather page. Minimum sample thresholds are unchanged.
+대시보드의 일 최고 기온/완등률 비교에 명확한 신호가 없는 경우에도 날씨 및 성과 카드는 상세 구간, 자체 그룹화/측정 제어 항목 및 수치 테이블을 유지합니다. 이 제어 항목들은 대시보드 URL을 변경하지 않습니다. 신호가 명확한 경우에는 간결한 요약이 유지되며, 두 버전 모두 날씨 페이지로 연결되는 링크를 제공합니다. 최소 표본 임계값은 변경되지 않습니다.
 
-## Logbook filters and chips
+## 기록장 필터 및 칩
 
-Near-limit references use the same style-and-grade-scale calculation as
-[Rock & performance](/docs/rock-types), using climbed-pitch grades when available.
-The weather reference includes outdoor sends without cached weather, includes
-the 365th prior day, and excludes sends on the day being compared.
+한계 근접 참조는 가능한 경우 등반한 피치 난이도를 활용하여
+[암질 및 성과](/docs/rock-types)와 동일한 스타일 및 난이도 체계 계산 방식을 사용합니다.
+날씨 참조에는 캐시된 날씨가 없는 야외 완등 기록이 포함되고,
+365일 전 이전 날짜가 포함되며, 비교 대상이 되는 당일의 완등 기록은 제외됩니다.
 
-When any weather is cached, the logbook gains a **Weather on the day** filter (`?weather=`): `fair`, `perfect`, `heat`, `freeze`, `rain`, `snow`, `wind` or `calm`. **Windy day** matches daily max 10 m wind **≥ 50 km/h**, the same threshold as **Blown Away**. **Calm / still day** matches measured max wind **under 25 km/h**, the calm threshold used by **Perfect day**, without requiring fair temperatures, dry weather or low humidity. Missing wind readings match neither option; days from 25 to under 50 km/h match neither wind filter. The other options use the same rules as the badges. It only matches **outdoor** ascents with route coordinates and a cached day for that location; gym routes, ascents without coordinates and days that have not been fetched never match.
+날씨 데이터가 캐시되면 기록장에 **당일 날씨** 필터(`?weather=`)가 추가됩니다: `fair`, `perfect`, `heat`, `freeze`, `rain`, `snow`, `wind` 또는 `calm`. **바람 부는 날**은 **Blown Away**와 동일한 임계값인 일 10m 최고 풍속 **≥ 50 km/h**와 일치합니다. **조용한 날**은 온화한 기온, 건조한 날씨, 낮 습도 조건 없이 **Perfect day**에서 사용되는 조용함 임계값인 측정 최고 풍속 **25 km/h 미만**과 일치합니다. 풍속 데이터가 누락된 경우 두 옵션 모두 일치하지 않으며, 25 km/h 이상 50 km/h 미만인 날도 두 바람 필터 모두에 해당하지 않습니다. 다른 옵션들은 배지와 동일한 규칙을 사용합니다. 루트 좌표가 있고 해당 위치에 캐시된 일수가 있는 **야외** 등반 기록만 일치합니다. 실내 루트, 좌표가 없는 등반, 데이터를 가져오지 않은 날짜는 절대로 일치하지 않습니다.
 
-Rows on cached days also show small text chips (for example "Hot 36°C", "Freezing -2°C", "Rain 4 mm", "Snow", "Windy 55 km/h", "Fair 21°C"). Ordinary days show nothing.
+캐시된 날짜의 행에는 작은 텍스트 칩도 표시됩니다(예: "Hot 36°C", "Freezing -2°C", "Rain 4 mm", "Snow", "Windy 55 km/h", "Fair 21°C"). 평범한 날에는 아무것도 표시되지 않습니다.
 
-The signed-in owner also gets **No weather cached** (`?missing=weather`), which lists outdoor ascents with coordinates and a past date that still have no cached weather, so you can see what the next imports will fetch. Visitors never see this option.
+로그인한 소유자에게는 좌표와 과거 날짜가 있지만 아직 캐시된 날씨가 없는 야외 등반 목록을 나열하는 **캐시된 날씨 없음**(`?missing=weather`) 옵션이 제공되므로 다음 가져오기 시 수집할 항목을 확인할 수 있습니다. 방문자에게는 이 옵션이 표시되지 않습니다.
 
-The missing-weather backlog excludes days the provider has already checked but could not supply. These negative cache entries do not produce weather chips and are not automatically queued again. Invalid calendar dates are excluded from both the importer and backlog.
+누락된 날씨 백로그에서는 제공업체가 이미 확인했지만 데이터를 제공할 수 없었던 일수가 제외됩니다. 이러한 네거티브 캐시 항목은 날씨 칩을 생성하지 않으며 자동으로 다시 대기열에 추가되지 않습니다. 유효하지 않은 달력 날짜는 가져오기 및 백로그 모두에서 제외됩니다.
 
-## Recent activities
+## 최근 활동
 
-The dashboard **Recent activities** card shows the same text chips under an outdoor climb when its day is cached. They are read as a short list labelled "Weather on the day", never colour-only, and the strip is omitted for gym routes, uncached days and ordinary weather.
+해당 날짜가 캐시된 경우 대시보드의 **최근 활동** 카드에서 야외 등반 아래에 동일한 텍스트 칩이 표시됩니다. 텍스트 칩은 "당일 날씨"라는 레이블이 지정된 짧은 목록으로 읽히며 색상으로만 표시되지 않습니다. 실내 루트, 캐시되지 않은 날짜, 평범한 날씨의 경우 영역이 생략됩니다.
 
-## Climbing story
+## 등반 스토리
 
-Story percentages describe cached outdoor location-days, not days whose weather is still unknown.
+스토리의 비율은 날씨를 아직 알 수 없는 날이 아닌, 캐시된 야외 위치-일수를 설명합니다.
 
-When the cache covers at least 20 outdoor days and half or more of your outdoor days, the [Climbing story](/docs/climbing-story) can add one short line about the conditions you climb in (snow, cold, heat, rain or a wide temperature spread). It describes what you do climb in, never what you avoid, and stays out of the story when coverage is thin.
+캐시 범위가 최소 20일의 야외 일수 및 전체 야외 일수의 절반 이상을 충족하면 [등반 스토리](/docs/climbing-story)에 등반 환경 조건(눈, 추위, 더위, 비 또는 큰 일교차)에 대한 짧은 한 줄을 추가할 수 있습니다. 회피하는 환경이 아닌 실제로 등반하는 환경을 설명하며, 데이터 커버리지가 부족할 때는 스토리에 포함되지 않습니다.
 
-## Ascent calendar
+## 등반 달력
 
-The [Ascent calendar](/docs/ascent-calendar) has a **Weather** colour mode (only shown once weather is cached). It shares the badge rules; see that page for the colour key.
+[등반 달력](/docs/ascent-calendar)에는 **날씨** 색상 모드가 제공됩니다(날씨가 캐시된 경우에만 표시됨). 배지 규칙을 동일하게 공유하며, 색상 범주는 해당 페이지를 참조하세요.
 
-## Sectors: climate on your visits
+## 섹터: 방문 시 기후
 
-On the **Sectors** page, a crag with at least **5** cached outdoor visit days shows a one-line summary: average daily high and low, and the share of those days with rain, snow, freezing or hot weather (snow, freezing and hot only when above 0%). It describes the days you actually climbed there, so it leans towards the seasons you visit. It is **not** official climate normals or a forecast, and it is hidden for crags below the threshold, for gym routes and when no weather is cached.
+**섹터** 페이지에서 최소 **5일** 이상의 캐시된 야외 방문 일수가 있는 암장은 평균 일 최고/최저 기온, 그리고 비, 눈, 영하, 무더운 날씨의 비율(눈, 영하, 무더움은 0% 초과일 때만)을 나타내는 한 줄 요약을 표시합니다. 실제로 해당 암장에서 등반한 날짜를 기준으로 설명하므로 등반객이 주로 방문하는 계절에 맞춰 표시됩니다. 이것은 공식 기후 평년값이나 예보가 **아니며**, 기준 미달 암장, 실내 루트 및 날씨가 캐시되지 않은 경우에는 숨겨집니다.
 
-## Fair-weather rate
+## 온화한 날씨 비율
 
-Once **20 or more** outdoor days have cached weather, the Weather conditions card adds a **Fair-weather rate**: the share of those days that were _fair_ (high 15-25°C, dry, no snow or thunderstorm - the same rule as **Bluebird**). It also reports the share of _tough_ days (hot, freezing, wet, snowy, or very windy). Days in between, such as a dry 29°C day, are counted in neither group.
+**20일 이상**의 야외 일수에 대한 날씨 데이터가 캐시되면 날씨 조건 카드에 **온화한 날씨 비율**이 추가됩니다. 이는 _온화했던_(최고 기온 15-25°C, 건조, 눈/뇌우 없음 - **Bluebird**와 동일한 규칙) 날의 비율입니다. 또한 _혹독했던_(무더움, 영하, 습함/비, 눈, 강풍) 날의 비율도 보고합니다. 건조한 29°C 날씨처럼 중간에 해당하는 날은 어느 그룹에도 집계되지 않습니다.
 
-The label is descriptive, not a grade: **Fair-weather leaning** at 60% fair or more, **All-weather climber** at 50% tough or more, otherwise **A bit of both**. The groups can overlap: a mild dry day may still be very windy or freezing overnight. When both label thresholds are met, **All-weather climber** takes priority. Below 20 days nothing is shown, so a thin cache never labels you. The link opens the logbook filtered to fair days.
-For seasonal recommendations from route metadata, see [Best months](/docs/best-months); those recommendations are separate from the weather sampled on your logged visits.
+이 레이블은 등급이 아닌 서술형입니다. 온화한 날씨가 60% 이상이면 **Fair-weather leaning**, 혹독한 날씨가 50% 이상이면 **All-weather climber**, 그 외에는 **A bit of both**로 표시됩니다. 그룹은 중복될 수 있습니다. 온화하고 건조한 날이라도 여전히 강풍이 불거나 밤사이 영하로 내려갈 수 있습니다. 두 레이블 임계값을 모두 충족하는 경우 **All-weather climber**가 우선 적용됩니다. 20일 미만인 경우 아무것도 표시되지 않으므로, 데이터 캐시가 부족할 때는 레이블이 부여되지 않습니다. 링크를 클릭하면 온화한 날로 필터링된 기록장이 열립니다.
+루트 메타데이터 기반의 계절별 추천은 [최적의 월](/docs/best-months)을 참조하세요. 이 추천은 기록된 방문 시 추출한 날씨와는 별개입니다.
 
-Fair-weather labels use the exact day counts for their thresholds; displayed rates are rounded to one decimal place. Display rounding alone never changes your label.
+온화한 날씨 레이블은 정확한 일수를 기준으로 임계값을 적용하며, 표시되는 비율은 소수점 첫째 자리로 반올림됩니다. 화면 표시상의 반올림만으로는 레이블이 변경되지 않습니다.
 
-### From weather details to your logbook
+### 날씨 상세 정보에서 기록장으로
 
-Each condition row and each daily-high bar in the **Weather conditions** detail view opens the logbook filtered to those days. A temperature bar includes its lower bound and stops just below the next bar (for example 20–24° covers 20.0 °C up to, but not including, 25 °C). The range stays applied while you sort, page or add other filters; use **Clear weather range** to remove only that range.
+**날씨 조건** 상세 보기의 각 조건 행과 일 최고 기온 막대를 클릭하면 해당 일수로 필터링된 기록장이 열립니다. 기온 막대는 하한값을 포함하고 다음 막대 직전에서 멈춥니다(예: 20–24°는 20.0 °C부터 25 °C 미만까지 포함). 정렬, 페이지 이동 또는 다른 필터를 추가하는 동안에도 범위가 유지됩니다. 해당 범위만 제거하려면 **날씨 범위 해제**를 사용하세요.
 
-The card counts outdoor _days_ at each location, while the logbook lists every matching _ascent_, so the two numbers can differ. On wide screens the logbook shows a Weather column with the cached daily high, low and rain; on smaller screens the condition chips appear next to the route instead. Indoor or uncached ascents show a dash. Viewing these pages never triggers a weather request.
+카드는 각 위치에서의 야외 _일수_를 집계하는 반면 기록장은 일치하는 모든 _등반_을 나열하므로 두 수치가 다를 수 있습니다. 넓은 화면에서 기록장에는 캐시된 일 최고/최저 기온 및 강수량이 포함된 날씨 열이 표시되고, 작은 화면에서는 루트 옆에 날씨 조건 칩이 대신 표시됩니다. 실내 등반이나 날씨가 캐시되지 않은 등반은 대시로 표시됩니다. 이 페이지들을 조회해도 날씨 데이터 요청이 발생하지 않습니다.
 
-## Weather locations when route coordinates are missing
+## 루트 좌표가 누락된 경우의 날씨 위치
 
-CSV exports do not include coordinates. With both weather import and route-data import enabled (`WEATHER_IMPORT=true` and `ROUTE_DATA_IMPORT=true`), the configured supporter API key can also look up locations for the crag/sector IDs found in cached route data. This does not import that key owner's logbook or profile. Both keyed logbook ancestors and route API ancestor arrays are supported.
+CSV 내보내기 파일에는 좌표가 포함되지 않습니다. 날씨 가져오기와 루트 데이터 가져오기(`WEATHER_IMPORT=true` 및 `ROUTE_DATA_IMPORT=true`)가 모두 활성화된 경우 설정된 후원자 API 키를 통해 캐시된 루트 데이터에서 발견된 암장/섹터 ID의 위치도 조회할 수 있습니다. 이 작업은 해당 키 소유자의 기록장이나 프로필을 가져오지 않습니다. 키가 지정된 기록장 상위 항목과 루트 API 상위 배열이 모두 지원됩니다.
 
-Area lookups share the route import's ten-request budget and one-second pacing. Route checks use the budget first; remaining requests check up to ten areas each. Settings shows **weather areas pending** and offers **Check weather locations now** when all routes are checked. Existing CSV installations can fill missing area locations without **Refresh all routes**. The next import run also checks the backlog. Once location checks finish, a background weather batch starts when eligible days exist.
+지역 조회에는 루트 가져오기와 동일하게 요청 열 건의 한도와 일 초의 요청 간격이 적용됩니다. 루트 확인에 예산이 먼저 사용되며, 남은 요청으로 각각 최대 열 곳의 지역을 확인합니다. 설정에는 **날씨 영역 대기 중**이 표시되며, 모든 루트 확인이 끝나면 **지금 날씨 위치 확인** 옵션이 제공됩니다. 기존 CSV 설치 환경에서는 **모든 루트 새로고침** 없이도 누락된 영역 위치를 채울 수 있습니다. 다음 가져오기 실행 시 밀린 데이터도 확인합니다. 위치 확인이 완료되고 대상 일수가 존재하면 백그라운드 날씨 배치 작업이 시작됩니다.
 
-Area responses (including missing locations) are cached once by provider area ID. `ROUTE_DATA_REFRESH_DAYS` also controls their optional refresh age, and **Refresh all routes** makes area lookups eligible again. Access failures stop the import and use its existing backoff; a key that can read route history is not guaranteed access to area locations. If the API supplies no supported location, use the explicit nearby-place fallback below. No API calls run while viewing weather pages.
+영역 응답(누락된 위치 포함)은 제공업체 영역 ID별로 한 번 캐시됩니다. `ROUTE_DATA_REFRESH_DAYS`는 선택적인 새로고침 주기도 제어하며, **모든 루트 새로고침**을 실행하면 영역 조회가 다시 가능해집니다. 접근 실패 시 가져오기가 중단되고 기존 대기 시간을 적용합니다. 루트 이력을 읽을 수 있는 키라도 영역 위치 접근 권한이 보장되지는 않습니다. API에서 지원되는 위치를 제공하지 않는 경우 아래의 명시적인 인근 장소 대체 옵션을 사용하세요. 날씨 페이지를 보는 동안에는 API 호출이 실행되지 않습니다.
 
-Weather prefers an explicit route point, then its top-level crag (TLC) point, then its immediate sector point from cached provider data. It ignores country-only and arbitrary ancestor geometry. Older cached points without original provider geometry remain usable and are labelled “Cached point”; their original precision cannot be recovered from that point alone. Indoor routes remain excluded.
+날씨 기능은 캐시된 제공업체 데이터에서 명시적인 루트 지점, 최상위 암장(TLC) 지점, 직속 섹터 지점 순으로 우선 사용합니다. 국가 전용 정보 및 임의의 상위 지형 정보는 무시합니다. 원래 제공업체 지형 정보가 없는 이전 캐시 지점은 계속 사용할 수 있으며 “캐시된 지점”으로 표시됩니다. 해당 지점만으로는 원래의 정밀도를 복구할 수 없습니다. 실내 루트는 계속 제외됩니다.
 
-Settings → Import weather → **Review weather locations** lists outdoor areas and unresolved route counts. For a missing location, search a nearby town using its name/region and a two-letter country code, then explicitly choose the correct result. The search submits only that entered text and country code to [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api), whose location data comes from GeoNames. It does not send routes, ascent dates, private notes or API keys. Searches happen only after submitting the form, are cached for 30 days, paced, and back off on errors.
+설정 → 날씨 가져오기 → **날씨 위치 검토**에 야외 영역 및 미결정 루트 수가 나열됩니다. 누락된 위치의 경우 도시 이름/지역 및 두 글자 국가 코드를 사용하여 인근 마을을 검색한 다음 올바른 결과를 명시적으로 선택하세요. 검색 시 입력된 텍스트와 국가 코드만 [Open-Meteo 지오코딩](https://open-meteo.com/en/docs/geocoding-api)으로 전송되며, 이 위치 데이터는 GeoNames에서 제공받습니다. 루트, 등반 날짜, 비공개 메모 또는 API 키는 전송하지 않습니다. 검색은 폼을 제출한 후에만 실행되며, 30일간 캐시되고 속도가 조절되며 오류 발생 시 대기 시간이 적용됩니다.
 
-A chosen town is an **approximate nearby-place fallback**, shared only by the same provider area ID (or route identity if no area ID exists). It does not overwrite route coordinates, alter route maps or claim to be the nearest settlement. A valid route/sector/crag point always wins. Town weather can differ from a cliff because of distance, elevation and terrain, so town-based data appears in weather views and filters but **does not unlock weather badges**. You can remove the fallback at any time.
+선택한 마을은 **추정된 인근 장소 대체** 항목이며, 동일한 제공업체 영역 ID(영역 ID가 없는 경우 루트 식별자)에 의해서만 공유됩니다. 루트 좌표를 덮어쓰거나 루트 지도를 수정하지 않으며, 가장 가까운 거주지라고 보장하지 않습니다. 유효한 루트/섹터/암장 지점이 항상 우선 적용됩니다. 마을 날씨는 거리, 고도, 지형 차이로 인해 암벽의 날씨와 다를 수 있으므로 마을 기반 데이터는 날씨 보기 및 필터에는 표시되지만 **날씨 배지를 해제하지는 않습니다**. 대체 항목은 언제든지 제거할 수 있습니다.
 
-The logbook and recent activity show the weather location source. The importer, backlog, calendar, conditions card, crag visit summaries and logbook use the same resolved location/day key. Changing or removing a fallback immediately stops using its old key; old weather stays cached and can still be used by other climbs at that location. Fetch the next weather batch to fill a newly chosen location. Wipe clears resolutions, place choices and search results, and cancels in-flight searches.
+기록장과 최근 활동에 날씨 위치 출처가 표시됩니다. 가져오기 도구, 백로그, 달력, 조건 카드, 암장 방문 요약 및 기록장은 동일한 확정 위치/일수 키를 사용합니다. 대체 항목을 변경하거나 제거하면 이전 키의 사용이 즉시 중단됩니다. 이전 날씨는 캐시된 상태로 유지되며 해당 위치의 다른 등반에서 계속 사용할 수 있습니다. 새로 선택한 위치를 채우려면 다음 날씨 배치를 수집하세요. 초기화를 실행하면 위치 결정, 장소 선택 및 검색 결과가 삭제되며 진행 중인 검색이 취소됩니다.
 
-When those points are missing, explicitly typed GeoJSON Polygon/MultiPolygon geometry on an identified crag or sector can supply its first outer-boundary coordinate directly; no centre or centroid is calculated. This is labelled **Approximate area polygon** and does not unlock weather or Summer Sun Face badges. Route and crag points always take priority. Country/region boundaries, malformed shapes, large areas (over a conservative 15 km bounding diagonal), and shapes crossing the date line are excluded. Untyped boundary arrays and undocumented Fence formats remain unsupported; no captured provider polygon fixture is available yet. A selected town is used only if these geometry fallbacks also fail. Weather importing must still be enabled to fetch missing days. Summer Sun Face uses separately verified route-tag evidence; see [Badges](/docs/badges).
+해당 지점들이 누락된 경우 식별된 암장 또는 섹터에 명시적으로 입력된 GeoJSON Polygon/MultiPolygon 지형 정보를 통해 첫 번째 외곽 경계 좌표를 직접 제공할 수 있으며, 중심점이나 가중 중심은 계산되지 않습니다. 이 항목은 **추정 영역 다각형**으로 표시되며 날씨 또는 Summer Sun Face 배지를 해제하지 않습니다. 루트 및 암장 지점이 항상 우선권을 가집니다. 국가/지역 경계, 잘못된 형식의 도형, 대형 지역(보수적인 기준 15 km 대각선 경계 상자 초과) 및 날짜 변경선을 통과하는 도형은 제외됩니다. 유형이 지정되지 않은 경계 배열 및 문서화되지 않은 Fence 형식은 계속 지원되지 않으며, 아직 캡처된 제공업체의 폴리곤 픽스처를 사용할 수 없습니다. 이러한 지오메트리 폴백도 실패하는 경우에만 선택한 마을이 사용됩니다. 누락된 날짜를 가져오려면 날씨 가져오기 기능이 계속 활성화되어 있어야 합니다. Summer Sun Face는 별도로 검증된 루트 태그 증거를 사용합니다. [배지](/docs/badges)를 참조하세요.

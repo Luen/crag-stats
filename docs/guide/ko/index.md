@@ -1,5 +1,5 @@
-# Docs
+# 문서
 
-How Crag Stats works out the numbers on your dashboard. Crag Stats reads your [theCrag](https://www.thecrag.com/) logbook; theCrag stays the source of truth, and everything here is computed from what you've logged.
+Crag Stats가 대시보드 수치를 계산하는 방식입니다. Crag Stats는 사용자의 [theCrag](https://www.thecrag.com/) 로그북을 읽어옵니다. theCrag가 원본 데이터로 유지되며, 이곳의 모든 수치는 기록된 내용을 바탕으로 계산됩니다.
 
-Pick a topic below. Every dashboard card that uses one of these ideas links back here.
+아래에서 주제를 선택하세요. 이러한 개념 중 하나를 사용하는 모든 대시보드 카드는 여기로 다시 연결됩니다.

@@ -1,25 +1,25 @@
-# Partners
+# Parceiros
 
-The **Partners** page (and the dashboard card) ranks people tagged in your logbook’s `with` / partners field. Click a name to open the logbook with an exact partner match.
+A página **Parceiros** (e o cartão do painel) classifica as pessoas marcadas no campo `with` / parceiros do seu livro de ascensões. Clique num nome para abrir o livro de ascensões com uma correspondência exata de parceiro.
 
-## Metrics (`/partners`)
+## Métricas (`/partners`)
 
-Use the top-right toggle:
+Utilize o seletor no canto superior direito:
 
-- **Ascents** (default) — every logged ascent that names that partner
-- **Sessions** — unique calendar days with at least one shared ascent (same “session = day” idea as [Sessions per week](/docs/sessions-per-week); invalid placeholders like `2018-00-00` are skipped, as on Weekday)
-- **Areas** — distinct crags climbed with that partner, using cached provider area IDs when available. Renames keep one identity and equally named crags with different IDs stay separate. Without an ID, names are matched case-insensitively; blank and “Unknown” names are skipped. A name-only row joins a known ID only when that name maps to exactly one ID
+- **Ascensões** (predefinição) — cada ascensão registada que mencione esse parceiro
+- **Sessões** — dias de calendário únicos com pelo menos uma ascensão partilhada (a mesma ideia de “sessão = dia” de [Sessões por semana](/docs/sessions-per-week); marcadores de posição inválidos como `2018-00-00` são ignorados, tal como em Dia da semana)
+- **Áreas** — falésias distintas escaladas com esse parceiro, utilizando IDs de área do fornecedor em cache quando disponíveis. As mudanças de nome mantêm uma identidade e as falésias com nomes iguais mas IDs diferentes permanecem separadas. Sem um ID, os nomes são comparados sem diferenciar maiúsculas de minúsculas; nomes em branco e “Unknown” são ignorados. Uma linha apenas com nome associa-se a um ID conhecido apenas quando esse nome corresponde a exatamente um ID
 
-Your choice is stored in the browser (`cs_partners_metric`).
+A sua escolha é armazenada no navegador (`cs_partners_metric`).
 
-## Notes
+## Notas
 
-- Handles are normalised (leading `@` stripped); the same person under different casing shares one bar.
-- Multi-pitch days with many ticks inflate **Ascents** more than **Sessions**.
-- Someone you only climb with at one crag ranks lower under **Areas** than a travelling partner with fewer ticks.
+- Os handles são normalizados (o `@` inicial é removido); a mesma pessoa com diferentes grafias de maiúsculas partilha uma única barra.
+- Dias de vias de vários largos com muitos registos inflam mais as **Ascensões** do que as **Sessões**.
+- Alguém com quem apenas escala numa falésia terá uma classificação inferior em **Áreas** do que um parceiro de viagem com menos registos.
 
-The dashboard preview and full page use the same logged ascents, including legacy ascents whose route record is unavailable. Missing route details do not erase partner ascents or valid session days; they contribute no area without a known venue. Other route-based dashboard analytics still require a route record.
+A pré-visualização do painel e a página completa utilizam as mesmas ascensões registadas, incluindo ascensões antigas cujo registo da via não está disponível. A falta de detalhes da via não apaga as ascensões com parceiros ou dias de sessão válidos; não contribuem para nenhuma área sem um local conhecido. Outras análises do painel baseadas em vias ainda requerem um registo de via.
 
-The dashboard card shares your selected metric with this page and shows the top seven partners for that metric. Click its Partners title to see the full list.
+O cartão do painel partilha a sua métrica selecionada com esta página e mostra os sete principais parceiros para essa métrica. Clique no título Parceiros para ver a lista completa.
 
-Badges, hardest sends, notable ascents, recent activities and climb-specific grade/FA milestones also show recorded companions. Attribution follows the selected ascent, not every repeat of the route. Route-level development/community cards and aggregate milestones do not infer companions. Names are deduplicated ignoring case; missing names are omitted, never treated as proof of solo climbing.
+Badges, encadeamentos mais difíceis, ascensões notáveis, atividades recentes e marcos de grau/FA específicos da escalada também mostram os companheiros registados. A atribuição segue a ascensão selecionada, não cada repetição da via. Cartões de desenvolvimento/comunidade ao nível da via e marcos agregados não inferem companheiros. Os nomes são desduplicados ignorando as maiúsculas e minúsculas; nomes em falta são omitidos, nunca tratados como prova de escalada a solo.

@@ -1,69 +1,69 @@
-# Logbook sync
+# 로그북 동기화
 
-Crag Stats gets your logbook in one of two ways:
+Crag Stats는 다음 두 가지 방식 중 하나로 로그북을 가져옵니다:
 
-- **API sync** with a theCrag supporter API key. It runs on the existing schedule (`SYNC_CRON`, daily by default), from **Settings → Sync now** (open **`/settings`**, or **`/login`** first when `APP_PASSWORD` is set), and from the Docker worker. A new installation syncs on startup when a key is configured.
-- **Manual CSV upload**. Export your logbook on theCrag and upload the file in **Settings → CSV import** whenever you want to refresh.
+- theCrag 후원자 API 키를 통한 **API 동기화**. 이 작업은 기존 일정(`SYNC_CRON`, 기본값 매일)에 따라 실행되며, **설정 → 지금 동기화**(**`/settings`** 열기, 또는 `APP_PASSWORD`가 설정된 경우 \*\*`/login`\*\*을 먼저 거침) 및 Docker 워커에서 실행할 수 있습니다. 키가 설정되어 있으면 새 설치 시 시작할 때 동기화가 수행됩니다.
+- **수동 CSV 업로드**. 새로고침하고 싶을 때마다 theCrag에서 로그북을 내보낸 후 **설정 → CSV 가져오기**에서 파일을 업로드하세요.
 
-## Backup: keep a local copy
+## 백업: 로컬 복사본 유지
 
-Your theCrag account remains the source of truth for the live logbook. Crag Stats stores synced ascents, settings, goals, route-history cache, weather days and related state in **SQLite** (`DATABASE_PATH`, typically `./data/crag-stats.sqlite` or `/data/crag-stats.sqlite` in Docker). Back up the Docker **data volume** (or the host directory you mount at `/data`) with the rest of your homelab backups. For a consistent file backup, stop every app and worker using that database, copy the volume including any `-wal` / `-shm` sidecars, then restart them. Copying these files one at a time while writers are running can produce an inconsistent backup; use a SQLite-aware online backup tool if you need to keep the app running. Compose already persists the volume across image upgrades.
+실시간 로그북의 최신 원본 데이터는 여전히 귀하의 theCrag 계정입니다. Crag Stats는 동기화된 완등 기록, 설정, 목표, 루트 이력 캐시, 날씨 데이터 및 관련 상태를 **SQLite**(`DATABASE_PATH`, 일반적으로 Docker의 `./data/crag-stats.sqlite` 또는 `/data/crag-stats.sqlite`)에 저장합니다. Docker **데이터 볼륨**(또는 `/data`에 마운트한 호스트 디렉토리)을 다른 홈랩 백업과 함께 백업하세요. 일관된 파일 백업을 위해 해당 데이터베이스를 사용하는 모든 앱과 워커를 중지하고, `-wal` / `-shm` 사이드카 파일을 포함한 볼륨을 복사한 다음 재시작하세요. 쓰기 작업이 실행 중일 때 이러한 파일을 하나씩 복사하면 일관성이 없는 백업이 생성될 수 있습니다. 앱을 계속 실행해야 하는 경우 SQLite를 지원하는 온라인 백업 도구를 사용하세요. Compose는 이미지 업그레이드 시에도 볼륨을 이미 지속적으로 유지합니다.
 
-For a portable spreadsheet-style copy, open **Settings → Privacy & data control** and use **Download logbook CSV** (same action as `/settings/export`). The file is a theCrag-like CSV of the local logbook: routes, ticks, partners, quality, dates and comments/notes. Notes are always included in this download because it is your backup; treat the file like personal data. You can re-import it later with **Settings → CSV import** (upsert only — it does not remove ascents that are missing from the file). Download a CSV before **Wipe all local data** if you want a fallback while rebuilding from theCrag — a volume backup is still the complete restore path.
+휴대 가능한 스프레드시트 형태의 복사본을 얻으려면 **설정 → 개인정보 및 데이터 제어**를 열고 **로그북 CSV 다운로드**(`/settings/export`와 동일한 작업)를 사용하세요. 이 파일은 로컬 로그북의 루트, 완등 기록, 동반자, 품질, 날짜 및 댓글/메모가 포함된 theCrag 형식의 CSV입니다. 이 다운로드에는 백업 용도이므로 메모가 항상 포함됩니다. 이 파일을 개인 데이터처럼 취급하세요. 나중에 **설정 → CSV 가져오기**를 통해 다시 가져올 수 있습니다(업서트 전용 — 파일에 없는 완등 기록은 삭제되지 않음). theCrag에서 다시 불러오는 동안 대비책을 마련하고 싶다면 **모든 로컬 데이터 삭제** 전에 CSV를 다운로드하세요. 완전히 복구하려면 볼륨 백업이 필요합니다.
 
-The Settings CSV is from Crag Stats, not a live pull from theCrag. For an upstream backup of the logbook itself, use theCrag’s own **Action → Export logbook as CSV** in your online logbook as well.
+설정의 CSV는 theCrag에서 실시간으로 가져온 것이 아니라 Crag Stats에서 생성된 파일입니다. 로그북 자체의 업스트림 백업을 원한다면 온라인 로그북에서 theCrag의 **Action → Export logbook as CSV**도 함께 사용하세요.
 
-## What a manual sync imported
+## 수동 동기화가 가져온 항목
 
-After **Sync now** or **Full re-sync** succeeds, Settings shows processed ascents,
-new ascents, existing ascents refreshed, new routes, and removed ascents/routes.
-A route shared by several ascents counts as one new route. “Refreshed” means an
-existing ascent was processed again; it does not mean its contents changed.
-An unchanged logbook therefore shows zero additions/removals and existing ascents
-refreshed. Skipped runs and errors show their own messages, not a success summary.
+**지금 동기화** 또는 **전체 재동기화**가 성공하면 설정에 처리된 완등 기록,
+새 완등 기록, 갱신된 기존 완등 기록, 새 루트, 삭제된 완등 기록/루트가 표시됩니다.
+여러 완등 기록에 공유된 하나의 루트는 하나의 새 루트로 카운트됩니다. “갱신됨”은 기존 완등 기록이
+다시 처리되었음을 의미하며, 내용이 변경되었음을 의미하지는 않습니다.
+따라서 변경 사항이 없는 로그북은 추가되거나 삭제된 항목이 없으며 기존 완등 기록이
+갱신된 것으로 표시됩니다. 건너뛴 실행 및 오류는 성공 요약 대신 자체 메시지를 표시합니다.
 
-Manual CSV uploads show processed/new/refreshed counts too, but never remove
-missing entries. Route data and weather enrichment are separate background
-imports: when enabled, they start after every successful sync or CSV upload
-(including uploads to `POST /api/logbook/csv`), and are not included in these
-logbook counts. The summary describes the
-completed button action; it is not a persistent sync history.
+수동 CSV 업로드도 처리된/새로 추가된/갱신된 수가 표시되지만, 누락된 항목을
+삭제하지는 않습니다. 루트 데이터 및 날씨 데이터 보강은 별도의 백그라운드
+가져오기 항목입니다. 활성화된 경우 성공적인 동기화 또는 CSV 업로드(`POST /api/logbook/csv`로의 업로드 포함)
+직후 시작되며, 이 로그북 수치에는
+포함되지 않습니다. 요약은 완료된 버튼
+작업을 설명하며, 지속적인 동기화 이력이 아닙니다.
 
-## API sync
+## API 동기화
 
-Set `THECRAG_API_KEY` to your supporter logbook read key. Each sync reads the full logbook and reconciles local ascents, including deletions. This mode provides richer route, profile, and multipitch data, and it is the only way Crag Stats contacts theCrag for your logbook automatically.
+`THECRAG_API_KEY`를 후원자 로그북 읽기 키로 설정하세요. 각 동기화 시 전체 로그북을 읽고 삭제된 항목을 포함하여 로컬 완등 기록을 대조 및 동기화합니다. 이 모드는 더 풍부한 루트, 프로필 및 멀티피치 데이터를 제공하며, Crag Stats가 로그북을 위해 theCrag에 자동으로 접속하는 유일한 방법입니다.
 
-### If API sync fails
+### API 동기화가 실패할 경우
 
-Settings shows the failure and retains the time of the last successful sync. The message names the cause when theCrag reports one, followed by theCrag's short error code (for example `invalid-api-key`):
+설정에 실패 사실이 표시되며 마지막으로 성공한 동기화 시간이 유지됩니다. theCrag에서 원인을 보고하는 경우 해당 원인과 theCrag의 짧은 오류 코드(예: `invalid-api-key`)가 메시지에 표시됩니다:
 
-- **Invalid key:** theCrag rejected `THECRAG_API_KEY`. Check it for typos, or replace it if it expired or was revoked, then restart the server.
-- **Access denied:** the key lacks logbook read access. Check your supporter key, or upload your CSV export by hand instead (below).
-- **Usage limit:** the key has hit theCrag's request limit. Wait for it to reset, then sync again.
+- **유효하지 않은 키:** theCrag에서 `THECRAG_API_KEY`를 거부했습니다. 오타가 있는지 확인하거나 만료/철회된 경우 교체한 다음 서버를 재시작하세요.
+- **접근 거부됨:** 키에 로그북 읽기 권한이 없습니다. 후원자 키를 확인하거나, 대신 CSV 내보내기 파일을 수동으로 업로드하세요(아래 참조).
+- **사용량 제한:** 키가 theCrag의 요청 제한에 도달했습니다. 재설정될 때까지 기다렸다가 다시 동기화하세요.
 
-If a later page fails, updates from earlier pages remain cached, but no missing ascents are deleted and the run is not marked successful. The next scheduled run (daily by default) or **Sync now** retries the full logbook from page 1. API failures do not pause the schedule.
+이후 페이지가 실패하더라도 이전 페이지의 업데이트는 캐시되어 유지되지만, 누락된 완등 기록은 삭제되지 않으며 실행이 성공으로 표시되지 않습니다. 다음 예약된 실행(기본값 매일) 또는 **지금 동기화** 시 1페이지부터 전체 로그북을 다시 시도합니다. API 오류가 발생해도 일정이 일시 중단되지 않습니다.
 
-## Manual CSV upload
+## 수동 CSV 업로드
 
-No supporter key? On theCrag, open your logbook and choose **Action → Export logbook as CSV**, then upload the file in **Settings → CSV import**. Repeat whenever you want to bring in new ticks.
+후원자 키가 없으신가요? theCrag에서 로그북을 열고 **Action → Export logbook as CSV**를 선택한 다음, **설정 → CSV 가져오기**에서 파일을 업로드하세요. 새로운 완등 기록을 가져오고 싶을 때마다 이 과정을 반복하세요.
 
-Manual uploads add and update ascents but never remove ascents that are missing from the file. To drop deleted ticks, **Wipe all local data** and upload a fresh export. The CSV has fewer fields than the API, including less profile, route metadata, and multipitch information, and it does not include theCrag's private ascent notes (`privateMarkdown`); only the public Comment column is imported. Australian bare boulder digits use Country / path as an AU hint so they do not become fake V-grades.
+수동 업로드는 완등 기록을 추가하고 업데이트하지만, 파일에 없는 완등 기록을 삭제하지는 않습니다. 삭제된 완등 기록을 제거하려면 **모든 로컬 데이터 삭제**를 실행한 후 최신 내보내기 파일을 업로드하세요. CSV는 API보다 프로필, 루트 메타데이터, 멀티피치 정보 등 포함된 필드가 적으며, theCrag의 비공개 완등 메모(`privateMarkdown`)는 포함되지 않고 공개 Comment 열만 가져옵니다. 호주 등반의 숫자만 적힌 볼더링 난이도는 V-그레이드로 잘못 변환되지 않도록 국가/경로를 AU 힌트로 사용합니다.
 
-Route data import matches FA/FFA credits against your theCrag username. API sync saves it from your profile, and `THECRAG_USERNAME` is ignored in that mode; a CSV-only install sets it instead. Without a login the import stops before fetching anything, so set it (or mark first ascents by hand in the logbook).
+루트 데이터 가져오기는 FA/FFA 기록을 사용자의 theCrag 사용자 이름과 대조합니다. API 동기화는 사용자의 프로필에서 해당 정보를 저장하므로 이 모드에서는 `THECRAG_USERNAME`이 무시됩니다. CSV 전용 설치의 경우 이 값을 수동으로 설정합니다. 로그인이 없으면 데이터 조회를 시작하기 전에 가져오기가 중단되므로 해당 값을 설정하세요(또는 로그북에서 초등 기록을 수동으로 표시하세요).
 
-## CSV logbook with route data
+## 루트 데이터가 포함된 CSV 로그북
 
-You can keep the logbook in CSV and still have route data (popularity, ascent counts, quality, seasonality, pitches) and automatic FA/FFA marks. Set:
+로그북을 CSV 형식으로 유지하면서도 루트 데이터(인기도, 완등 수, 루트 평가/품질, 계절성, 피치 수) 및 자동 FA/FFA 표시를 유지할 수 있습니다. 설정:
 
-- `CSV_INGEST_TOKEN`: a long random value. It is what lets a container or script send you a CSV export, so it also tells Crag Stats that uploads are the logbook source: no API sync runs, so uploaded ascents are never removed, and the sync never writes the key holder's climber profile.
-- `THECRAG_API_KEY`: your supporter logbook read key, now used only for route data and crag/sector location lookups.
-- `THECRAG_USERNAME`: your theCrag username, so FA/FFA history matches you (CSV exports don't include it).
+- `CSV_INGEST_TOKEN`: 긴 임의의 값. 이 설정은 컨테이너나 스크립트가 CSV 내보내기 파일을 전송할 수 있도록 허용하며, Crag Stats에 업로드 파일이 로그북 원본임을 알립니다. API 동기화가 실행되지 않으므로 업로드된 완등 기록은 삭제되지 않으며 동기화 과정에서 키 소유자의 클라이머 프로필을 덮어쓰지 않습니다.
+- `THECRAG_API_KEY`: 후원자 로그북 읽기 키로, 이제 루트 데이터 및 암장/섹터 위치 조회에만 사용됩니다.
+- `THECRAG_USERNAME`: 사용자의 theCrag 사용자 이름으로, FA/FFA 이력을 사용자 기록과 일치시키는 데 사용됩니다(CSV 내보내기에는 포함되지 않음).
 
-That is the whole configuration: three values, no mode switch. Without `CSV_INGEST_TOKEN`, `THECRAG_API_KEY` syncs the logbook and route data shares the same key. Background route and weather imports start after each successful sync or CSV upload, and also follow `IMPORT_CRON` (daily by default) rather than the logbook schedule, so a weekly or monthly `SYNC_CRON` still gets route data daily. Settings → **Import route data** shows progress and starts a run by hand.
+설정은 이것이 전부입니다. 별도의 모드 전환 없이 세 가지 값만 설정하면 됩니다. `CSV_INGEST_TOKEN`이 없으면 `THECRAG_API_KEY`가 로그북을 동기화하며 루트 데이터도 동일한 키를 공유합니다. 백그라운드 루트 및 날씨 가져오는 성공적인 동기화 또는 CSV 업로드 후 시작되며, 로그북 일정 대신 `IMPORT_CRON`(기본값 매일)을 따르므로 `SYNC_CRON`이 주간 또는 월간으로 설정되어 있어도 루트 데이터를 매일 업데이트할 수 있습니다. 설정 → **루트 데이터 가져오기**에서 진행 상황을 확인하고 수동으로 실행을 시작할 수 있습니다.
 
-## Uploading a CSV from another container
+## 다른 컨테이너에서 CSV 업로드하기
 
-Uploading by hand is fine for occasional refreshes. If you keep your export somewhere your network can read — a shared folder, a Nextcloud or Dropbox share, or a small companion container that uploads each new export — Crag Stats can accept it over HTTP instead. Set `CSV_INGEST_TOKEN` to a long random value, restart, and then `POST` the file:
+가끔 새로고침할 때는 수동으로 업로드해도 충분합니다. 네트워크에서 읽을 수 있는 위치—공유 폴더, Nextcloud 또는 Dropbox 공유, 혹은 새 내보내기 파일을 업로드하는 경량 컴패니언 컨테이너 등—에 내보내기 파일을 보관하면 Crag Stats가 HTTP를 통해 이를 대신 수신할 수 있습니다. `CSV_INGEST_TOKEN`을 긴 임의의 값으로 설정하고 재시작한 후 파일에 `POST` 요청을 보내세요:
 
 ```bash
 curl -X POST https://cragstats.example.com/api/logbook/csv \
@@ -72,13 +72,13 @@ curl -X POST https://cragstats.example.com/api/logbook/csv \
   --data-binary @thecrag-logbook.csv
 ```
 
-A multipart upload with the file in a `file` field works too. Requests without the token are rejected, and a successful response reports how many ascents were processed and how many were new:
+`file` 필드에 파일을 포함한 멀티파트 업로드도 작동합니다. 토큰이 없는 요청은 거부되며, 성공적인 응답은 처리된 완등 기록 수와 새로 추가된 완등 기록 수를 보고합니다:
 
 ```json
 { "ok": true, "imported": 412, "created": { "routes": 318, "ascents": 412 } }
 ```
 
-To check an install without importing anything, send a body that is not an export:
+아무것도 가져오지 않고 설치 상태만 확인하려면 내보내기 파일이 아닌 본문을 보내세요:
 
 ```bash
 curl -s -o /dev/null -w '%{http_code}\n' -X POST https://cragstats.example.com/api/logbook/csv \
@@ -86,10 +86,10 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST https://cragstats.example.com/a
   -H "Content-Type: text/csv" --data-binary 'x'
 ```
 
-`400` means the endpoint is reachable and the token was accepted: it rejected the body, so nothing was written. `401` means the token did not match, while `404` means that image predates this endpoint. On a whole-UI-gated install (`AUTH_SCOPE=all`), an older image answers `401` for any unknown `/api/` path, so read `401` as "token or image".
+`400`은 엔드포인트에 도달할 수 있고 토큰이 승인되었음을 의미합니다. 본문이 거부되었으므로 기록된 데이터는 없습니다. `401`은 토큰이 일치하지 않음을 의미하며, `404`는 이 이미지가 해당 엔드포인트 생성 이전의 버전임을 의미합니다. 전체 UI 인증 설치(`AUTH_SCOPE=all`)의 경우 이전 이미지는 알 수 없는 모든 `/api/` 경로에 대해 `401`로 응답하므로 `401`을 "토큰 오류 또는 이미지 버전 문제"로 해석하세요.
 
-An empty file, a login page saved by mistake, or anything over 25 MB is rejected rather than imported. This endpoint does the same upsert-only import as the Settings form, so it never removes ascents that are missing from the file. It makes no request to theCrag: the export still has to come from your own browser or another tool you control.
+빈 파일, 실수로 저장된 로그인 페이지, 또는 25 MB를 초과하는 파일은 가져오지 않고 거부됩니다. 이 엔드포인트는 설정 양식과 동일한 업서트 전용 가져오기를 수행하므로 파일에 없는 완등 기록을 삭제하지 않습니다. 이 엔드포인트는 theCrag에 요청을 보내지 않으므로, 내보내기 파일은 사용자의 브라우저나 제어 가능한 다른 도구에서 직접 가져와야 합니다.
 
-## Why there are no automatic CSV downloads
+## 자동 CSV 다운로드가 제공되지 않는 이유
 
-Crag Stats never signs in to the theCrag website or downloads exports for you. theCrag's [terms](https://www.thecrag.com/terms#ownership-and-licenses) require all programmatic access to go through the API, and every export is a full logbook dump that is costly for their servers. Exporting and uploading the CSV yourself is fine.
+Crag Stats는 theCrag 웹사이트에 대신 로그인하거나 내보내기 파일을 대신 다운로드하지 않습니다. theCrag의 [이용약관](https://www.thecrag.com/terms#ownership-and-licenses)에 따라 모든 프로그래밍 방식의 접근은 API를 통과해야 하며, 각 내보내기는 서버 부담이 큰 전체 로그북 덤프 작업입니다. CSV를 직접 내보내고 업로드하는 것은 전혀 문제없습니다.

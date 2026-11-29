@@ -1,27 +1,27 @@
-# Solo climbing
+# Escalada em solo
 
-The **Solo climbing** card counts your solo ascents by type, plus every ascent you logged without a partner.
+O cartão **Escalada em solo** conta as tuas ascensões em solo por tipo, além de cada ascensão que registaste sem parceiro.
 
-## What counts as which kind of solo
+## O que conta como cada tipo de solo
 
-It follows how theCrag records your tick ([theCrag tick types](https://www.thecrag.com/en/article/ticktypes)):
+Segue a forma como o theCrag regista o teu tick ([tipos de tick do theCrag](https://www.thecrag.com/en/article/ticktypes)):
 
-| On the card     | What you logged on theCrag                                                                               |
-| --------------- | -------------------------------------------------------------------------------------------------------- |
-| Top-rope solo   | The **Roped Solo** tick: you top-roped the route by yourself, self-belaying on a rope set up from above. |
-| Lead solo       | The **Lead solo** tick: you led the route with a lead-solo device, the rope anchored at the bottom.      |
-| Free solo       | The **Free solo** climbing style, with any tick (onsight, flash, red point…): no rope at all.            |
-| Deep water solo | The **Deep water solo** climbing style.                                                                  |
-| Aid solo        | The **Aid solo** tick.                                                                                   |
+| No cartão          | O que registaste no theCrag                                                                                            |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Solo em top-rope   | O tick **Roped Solo**: fizeste a via em top-rope sozinho, fazendo a tua própria segurança numa corda montada por cima. |
+| Solo guiado        | O tick **Lead solo**: guiaste a via com um dispositivo de solo guiado, com a corda ancorada na base.                   |
+| Solo integral      | O estilo de escalada **Solo integral**, com qualquer tick (onsight, flash, redpoint…): sem qualquer corda.             |
+| Deep water solo    | O estilo de escalada **Deep water solo**.                                                                              |
+| Solo em artificial | O tick **Aid solo**.                                                                                                   |
 
-For each kind you see how many ascents and sends, the years they span, and your **hardest send**. That uses the grade you climbed, so a partial multipitch counts at the hardest pitch. Routes use Ewbank and boulders use V-grades, and they're never compared with each other. When a kind has both, the hardest route is shown.
+Para cada tipo, vês quantas ascensões e encadeamentos tens, os anos que abrangem e o teu **encadeamento mais difícil**. Isso utiliza o grau que escalaste, portanto uma via de várias enfiadas parcial conta pela enfiada mais difícil. As vias usam Ewbank e os boulders usam graus-V, e nunca são comparados entre si. Quando um tipo tem ambos, é mostrada a via mais difícil.
 
-## No partner tagged
+## Sem parceiro identificado
 
-The last line counts ascents with nobody in theCrag's **With** field, and how many were sends. That's not the same as soloing. It also includes days you climbed with someone but didn't tag them, and indoor sessions. It's a rough measure of how often you climb without logging a partner, and it includes your roped and free solos.
+A última linha conta as ascensões sem ninguém no campo **With** do theCrag, e quantas foram encadeamentos. Isto não é o mesmo que escalar em solo. Inclui também os dias em que escalaste com alguém sem o identificar no registo e as sessões em espaços interiores. É uma medida aproximada de quão frequentemente escalas sem registar um parceiro, e inclui os teus solos com corda e integrais.
 
-## First rope-solo badges
+## Primeiros distintivos de solo com corda
 
-Successful **Lead solo** and **Roped Solo / Top rope solo** ascents unlock separate first-event badges. The card and badges share normalization of explicit solo ticks, including the documented `leadsolo` and `ropedsolo` identifiers and ordinary case/spacing/separator variants. Original provider tick text is retained. The card can count an explicitly classified ascent without a send, but the badges require successful completion and a valid calendar date. See [Badges](/docs/badges).
+Ascensões bem-sucedidas de **Lead solo** e **Roped Solo / Top rope solo** desbloqueiam distintivos de primeiro evento separados. O cartão e os distintivos partilham a normalização de ticks de solo explícitos, incluindo os identificadores documentados `leadsolo` e `ropedsolo` e variantes comuns de maiúsculas/espaçamento/separador. O texto original do tick do fornecedor é mantido. O cartão pode contar uma ascensão explicitamente classificada sem um encadeamento, mas os distintivos requerem a conclusão com sucesso e uma data de calendário válida. Consulta [Distintivos](/docs/badges).
 
-Click a solo-type card to open all matching ascents in the logbook, including attempts. The Solo type filter stays selected when you sort, paginate, or change other filters. The hardest-send link still opens that individual climb on theCrag.
+Clica num cartão de tipo de solo para abrir todas as ascensões correspondentes no teu livro de vias, incluindo tentativas. O filtro de tipo Solo permanece selecionado quando ordenas, paginas ou alteras outros filtros. O link do encadeamento mais difícil continua a abrir essa escalada individual no theCrag.

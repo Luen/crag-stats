@@ -1,79 +1,79 @@
-# First ascents
+# Primeiras ascensões
 
-The **First ascents** card counts the routes and boulders where you did the first ascent (**FA**) or the first free ascent (**FFA**). When route history is cached, it also shows how many routes credit you as **route setter** (bolting / setting).
+O cartão **Primeiras ascensões** conta as vias e blocos onde tu fizeste a primeira ascensão (**FA**) ou a primeira ascensão em livre (**FFA**). Quando o histórico da via está em cache, também mostra quantas vias te creditam como **equipador** (abertura / equipagem).
 
-## What you need
+## O que precisas
 
-- **Owner login** — If `APP_PASSWORD` is set, sign in so you can open Settings and use **Mark FA** / **FFA** in the logbook. Visitors see the card and badges once at least one route is marked, but cannot add marks themselves.
-- **Optional route data import** — Set `ROUTE_DATA_IMPORT=true` on the server if you want Crag Stats to auto-mark FAs and FFAs from public theCrag route history (see below). Manual marks and import both write to the same `first_ascents` table; neither depends on private notes.
-- **Private notes are unrelated** — **Settings → Show private notes** only controls whether your **ascent comments** appear on `/logbook` (and in search). It does not gate the First ascents card, FA/FFA badges, milestones, or route data import.
+- **Login de proprietário** — Se `APP_PASSWORD` estiver definido, inicia sessão para que possas abrir as Definições e usar **Marcar FA** / **FFA** no livro de vias. Os visitantes veem o cartão e os emblemas assim que pelo menos uma via for marcada, mas não podem adicionar marcações.
+- **Importação opcional de dados de vias** — Define `ROUTE_DATA_IMPORT=true` no servidor se quiseres que o Crag Stats marque automaticamente FAs e FFAs a partir do histórico público de vias do theCrag (vê abaixo). As marcações manuais e a importação escrevem ambas na mesma tabela `first_ascents`; nenhuma depende de notas privadas.
+- **As notas privadas não estão relacionadas** — **Definições → Mostrar notas privadas** apenas controla se os teus **comentários de ascensão** aparecem em `/logbook` (e na pesquisa). Isso não bloqueia o cartão de Primeiras ascensões, emblemas de FA/FFA, marcos ou a importação de dados de vias.
 
-## Marking a first ascent
+## Marcar uma primeira ascensão
 
-theCrag records first ascents in each route's **history** (the FA / FFA entries on the route page), not as a tick type. Its logbook API doesn't return route history, so a normal sync can't see them. You can mark them yourself, or turn on the optional import below.
+theCrag regista as primeiras ascensões no **histórico** de cada via (as entradas FA / FFA na página da via), em vez de usar um tipo de registo próprio. A sua API do logbook não devolve o histórico da via, por isso uma sincronização normal não consegue vê-las. Podes marcá-las tu mesmo, ou ativar a importação opcional abaixo.
 
-### Mark one yourself
+### Marca uma tu mesmo
 
-1. Open the **Logbook** and find any ascent of the route.
-2. Hover the row (or tab to it) and press **Mark FA** or **FFA**.
-3. Press **Unmark** to undo.
+1. Abre o **Livro de vias** e encontra qualquer ascensão da via.
+2. Passa o rato sobre a linha (ou usa o tab) e pressiona **Marcar FA** ou **FFA**.
+3. Pressiona **Desmarcar** para anular.
 
-Only someone who can open Settings can mark FAs: anyone if no `APP_PASSWORD` is set, otherwise only when logged in. Visitors see the FA badge and the card, but not the buttons.
+Apenas alguém que consiga abrir as Definições pode marcar FAs: qualquer pessoa se não houver `APP_PASSWORD` definido, caso contrário apenas quando tiver iniciado sessão. Os visitantes veem o emblema de FA e o cartão, mas não os botões.
 
-The mark is stored against theCrag's route ID, so it survives re-syncs. It disappears from the card if every ascent of the route is deleted on theCrag, and it comes back if you log the route again. **Settings → Wipe** removes all marks.
+A marcação é guardada associada ao ID da via no theCrag, por isso sobrevive a sincronizações. Desaparece do cartão se todas as ascensões da via forem eliminadas no theCrag, e reaparece se registares a via novamente. **Definições → Limpar** remove todas as marcações.
 
-### Filter the logbook
+### Filtrar o livro de vias
 
-On **Logbook**, use the **First ascent mark** control to show only your FAs, FFAs, either, or climbs with no mark yet (`?fa=FA|FFA|any|none`). If route data import is enabled, the owner also gets **History not checked yet** (`?history=pending`), which lists climbs the importer has not fetched.
+No **Livro de vias**, usa o controlo **Marcação de primeira ascensão** para mostrar apenas as tuas FAs, FFAs, ambas, ou escaladas sem marcação (`?fa=FA|FFA|any|none`). Se a importação de dados de vias estiver ativada, o proprietário também terá **Histórico ainda não verificado** (`?history=pending`), que lista escaladas que o importador ainda não obteve.
 
-### Import them from route history (optional, off by default)
+### Importar a partir do histórico da via (opcional, desativado por defeito)
 
-If your server owner turns it on (`ROUTE_DATA_IMPORT=true`; older versions called this `ROUTE_HISTORY_IMPORT`, which is no longer read, so rename it and restart), Crag Stats reads each logbook route's public history from theCrag in the background and marks the FAs and FFAs that name you.
+Se o proprietário do servidor a ativar (`ROUTE_DATA_IMPORT=true`; versões antigas chamavam a isto `ROUTE_HISTORY_IMPORT`, que já não é lido, por isso renomeia-o e reinicia), o Crag Stats lê o histórico público de cada via do livro de vias no theCrag em segundo plano e marca as FAs e FFAs que te nomeiam.
 
-- **Only entries naming your theCrag username** (`@yourlogin`) count. Plain-text names are ignored because they're too easy to mix up. API sync saves that login; if your logbook comes from CSV uploads, set `THECRAG_USERNAME` so the import knows which entries are yours.
-- **Your choices win.** Marks you set stay as they are, and routes you unmarked stay unmarked. **Settings → Import route data → Re-apply** can override either, using history already saved, without asking theCrag again.
-- **Gentle on theCrag.** Each route is checked **once** by default (optional periodic data refreshes are described below), at most **100 routes per run** and one request a second. A run happens after each logbook sync or CSV upload, on the background import schedule (`IMPORT_CRON`, daily by default), when the app restarts with routes still waiting (for example after an upgrade), or when you press **Check next 100 routes now**. If theCrag pushes back, the import pauses for at least a day.
-- Settings shows how many of your routes have been checked so far. With the daily sync, a few hundred routes take a few weeks; pressing the button speeds that up.
+- **Apenas as entradas que nomeiam o teu utilizador do theCrag** (`@yourlogin`) contam. Nomes em texto simples são ignorados porque são fáceis de confundir. A sincronização por API guarda esse login; se o teu livro de vias vier de uploads de CSV, define `THECRAG_USERNAME` para que a importação saiba quais as entradas que são tuas.
+- **As tuas escolhas vencem.** As marcações que definiste mantêm-se como estão, e as vias que desmarcaste permanecem desmarcadas. **Definições → Importar dados de vias → Reaplicar** pode substituir qualquer uma, usando o histórico já guardado, sem perguntar novamente ao theCrag.
+- **Suave com o theCrag.** Cada via é verificada **uma vez** por defeito (as atualizações periódicas opcionais são descritas abaixo), no máximo **100 vias por execução** e um pedido por segundo. Uma execução acontece após cada sincronização do livro de vias ou upload de CSV, no agendamento de importação em segundo plano (`IMPORT_CRON`, diariamente por defeito), quando a app reinicia com vias ainda em espera (por exemplo, após uma atualização), ou quando pressionas **Verificar as próximas 100 vias agora**. Se o theCrag restringir o acesso, a importação pausa durante pelo menos um dia.
+- As Definições mostram quantas das tuas vias foram verificadas até agora. Com a sincronização diária, algumas centenas de vias demoram algumas semanas; pressionar o botão acelera o processo.
 
-Only public route history is saved, never your private ascent notes. **Settings → Wipe** removes it along with your marks.
+Apenas o histórico público da via é guardado, nunca as tuas notas privadas de ascensão. **Definições → Limpar** remove-o juntamente com as tuas marcações.
 
-## What the card shows
+## O que o cartão mostra
 
-When the card includes imported FA/FFA or setter credits, its footer credits theCrag route history. This follows the saved credits, even if import is later disabled. Manual marks need no attribution label; mixed collections retain the route-history credit.
+Quando o cartão inclui créditos de FA/FFA ou de equipador importados, o rodapé credita o histórico de vias do theCrag. Isto segue os créditos guardados, mesmo que a importação seja desativada mais tarde. Marcações manuais não precisam de rótulo de atribuição; coleções mistas mantêm o crédito do histórico da via.
 
-- **Count:** how many routes are credited as FA or FFA, from manual marks or the route data import (public route history). When you have FFAs, it also shows the FA / FFA split.
-- **Routes set:** distinct routes whose cached history lists you as route setter (`@yourlogin`). Same `@login` rule as FA import; free-text names don't count. Needs route data import (`ROUTE_DATA_IMPORT=true`) so those rows are saved locally.
-- **Community ascents (estimate):** cached ticks on routes you put up (FA/FFA marks **or** setter credits), minus your own logbook ticks recorded at the same fetch. A second tile splits out **sport / bolted** routes (Sport gear style, or any route with bolts recorded). Later owner repeats or deletions do not change the old snapshot. These are estimates of ascent totals, not unique climbers or live counters; visibility differences and an incomplete owner logbook can affect them.
-- **Community coverage:** the card shows how many credited logbook routes have paired count snapshots, out of all eligible routes. Known zero totals are displayed as zero; unavailable counts are excluded rather than treated as zero. Partial coverage is labelled explicitly. An entirely missing cache shows an unavailable message.
-- **Years:** from the year of your first FA to your latest. Each FA is dated by your **first logged send** of the route (see below).
-- **Grade range:** your easiest and hardest FA, using the route's grade (not a single pitch). Routes and boulders are listed separately, because Ewbank and V-grades can't be compared. Grades show in your route and boulder display systems.
-- **Styles:** how your FAs split across sport, trad, boulder and so on, using the route's style on theCrag.
-- **Latest:** your three most recent FAs on the dashboard card (full list via the logbook).
-- **Community by route:** top three credited routes on the dashboard (more counted below the list).
-- **Community by route:** up to eight credited routes, ranked by the community estimate. Each row shows FA, FFA and/or setter credit, a style badge (Sport/bolted, Trad, Boulder, or other known gear style from cached route info), the estimate (or Unavailable), and when that count was fetched. Count freshness is stored separately from other route-info fields, so refreshing beta or quality alone does not pretend the counter is new.
+- **Contagem:** quantas vias são creditadas como FA ou FFA, a partir de marcações manuais ou da importação de dados de vias (histórico público de vias). Quando tens FFAs, também mostra a divisão entre FA / FFA.
+- **Vias equipadas:** vias distintas cujo histórico em cache te lista como equipador (`@yourlogin`). A mesma regra de `@login` da importação de FA; nomes em texto livre não contam. Necessita da importação de dados de vias (`ROUTE_DATA_IMPORT=true`) para que essas linhas sejam guardadas localmente.
+- **Ascensões da comunidade (estimativa):** registos em cache em vias que abriste (marcações FA/FFA **ou** créditos de equipador), menos os teus próprios registos no livro de vias obtidos na mesma recolha. Um segundo mosaico separa as vias **desportivas / equipadas** (estilo de material Sport, ou qualquer via com pernos registados). Repetições ou eliminações posteriores do proprietário não alteram o snapshot antigo. Estas são estimativas de totais de ascensões, não escaladores únicos ou contadores em tempo real; diferenças de visibilidade e um livro de vias incompleto do proprietário podem afetá-las.
+- **Cobertura da comunidade:** o cartão mostra quantas vias creditadas no livro de vias têm snapshots de contagem emparelhados, de todas as vias elegíveis. Totais zero conhecidos são exibidos como zero; contagens indisponíveis são excluídas em vez de serem tratadas como zero. A cobertura parcial é assinalada explicitamente. Uma cache inteiramente em falta mostra uma mensagem de indisponibilidade.
+- **Anos:** desde o ano da tua primeira FA até à última. Cada FA é datada pela tua **primeira ascensão registada** da via (vê abaixo).
+- **Gama de graus:** a tua FA mais fácil e a mais difícil, usando o grau da via (não apenas de uma enfiada). Vias e blocos são listados separadamente, porque os graus Ewbank e V não podem ser comparados. Os graus são mostrados nos teus sistemas de exibição de vias e blocos.
+- **Estilos:** como as tuas FAs se dividem entre desportiva, tradicional, bloco e assim por diante, usando o estilo da via no theCrag.
+- **Mais recentes:** as tuas três FAs mais recentes no cartão do painel (lista completa através do livro de vias).
+- **Comunidade por via:** as três melhores vias creditadas no painel (mais contadas abaixo da lista).
+- **Comunidade por via:** até oito vias creditadas, classificadas pela estimativa da comunidade. Cada linha mostra FA, FFA e/ou crédito de equipador, um emblema de estilo (Desportiva/equipada, Tradicional, Bloco, ou outro estilo de material conhecido da info da via em cache), a estimativa (ou Indisponível), e quando essa contagem foi obtida. A frescura da contagem é guardada separadamente de outros campos de info da via, para que a atualização da beta ou da qualidade por si só não finja que o contador é novo.
 
-The card only appears for visitors once at least one FA is marked. Until then, the owner sees a short how-to instead.
+O cartão apenas aparece para visitantes assim que pelo menos uma FA for marcada. Até lá, o proprietário vê um pequeno guia em substituição.
 
-Route data import must be enabled (`ROUTE_DATA_IMPORT=true`) to fill count snapshots. Community totals and owner-count snapshots come from the route API during background import (100 routes per run, pacing and back-off apply). To keep totals and other route data fresh automatically, set `ROUTE_DATA_REFRESH_DAYS` to a whole number of days from 30 through 3650 (e.g. `90` recommended, or `180` for about half a year) alongside `ROUTE_DATA_IMPORT=true`. Routes become eligible after that many days and refresh after a successful logbook sync, sharing the 100-route budget with new routes. New routes go first, then the oldest stale data; large backlogs can take multiple syncs. Unset, `0`, under 30, or over 3650 retains fetch-once behavior; **Refresh all** in Settings remains an optional manual reset. Manual marks and unmarks stay protected.
+A importação de dados de vias tem de estar ativada (`ROUTE_DATA_IMPORT=true`) para preencher os snapshots de contagem. Os totais da comunidade e os snapshots de contagem do proprietário vêm da API de vias durante a importação em segundo plano (100 vias por execução, aplicam-se ritmos e tempos de espera). Para manter os totais e outros dados de vias atualizados automaticamente, define `ROUTE_DATA_REFRESH_DAYS` para um número inteiro de dias entre 30 e 3650 (ex: `90` recomendado, ou `180` para cerca de meio ano) juntamente com `ROUTE_DATA_IMPORT=true`. As vias tornam-se elegíveis após esse número de dias e atualizam-se após uma sincronização bem-sucedida do livro de vias, partilhando a quota de 100 vias com as novas vias. As vias novas vão primeiro, depois os dados obsoletos mais antigos; grandes acumulações podem demorar várias sincronizações. Não definido, `0`, abaixo de 30, ou acima de 3650 mantém o comportamento de obtenção única; **Atualizar tudo** nas Definições continua a ser uma reposição manual opcional. As marcações e desmarcações manuais permanecem protegidas.
 
-In Settings, the route-history check button counts down until the next run is allowed and becomes available automatically. Runs have a one-minute minimum interval; a block or error can require a longer wait. Without JavaScript, reload Settings to update availability.
+Nas Definições, o botão de verificação do histórico de vias faz a contagem decrescente até que a próxima execução seja permitida e fica disponível automaticamente. As execuções têm um intervalo mínimo de um minuto; um bloqueio ou erro pode exigir uma espera mais longa. Sem JavaScript, recarrega as Definições para atualizar a disponibilidade.
 
-## When an FA counts, and its date
+## Quando uma FA conta, e a sua data
 
-A first ascent is the send, so each one is dated by your **first logged send** of the marked route. Earlier attempts and hang-dogs while you worked it don't count, and neither do later repeats. If you've only logged attempts so far, the route still appears on the card (dated by your earliest ascent), but it doesn't earn badges or a milestone until you log the send.
+Uma primeira ascensão é a encadeamento, por isso cada uma é datada pela tua **primeira ascensão registada** da via marcada. Tentativas anteriores e hang-dogs enquanto estavas a trabalhar a via não contam, assim como repetições posteriores. Se até agora apenas registaste tentativas, a via continua a aparecer no cartão (datada pela tua ascensão mais antiga), mas não ganha emblemas nem um marco até registares a encadeamento.
 
-## Badges and milestones
+## Emblemas e marcos
 
-These unlock from owner-marked FAs/FFAs (and your first send of each marked route), not from turning on private notes. The Milestones card and badge catalog use the same thresholds — not one row per route.
+Estes desbloqueiam-se a partir de FAs/FFAs marcadas pelo proprietário (e da tua primeira ascensão de cada via marcada), não pela ativação das notas privadas. O cartão de Marcos e o catálogo de emblemas usam os mesmos limiares — não uma linha por via.
 
-- **First Ascent** and **First Free Ascent:** your first send of a route you marked FA, or FFA.
-- **Combined first-ascent counts** (5, 10 / Pioneer, 20, 50, 100): that many different routes marked FA or FFA.
-- **First free ascent counts** (5, 10, 20, 50, 100): FFA marks only.
-- **Style first-ascent counts** (10, 20, 50 for Sport, Trad, and Boulder): FA or FFA marks on that gear style.
-- **Route Setter**, **Route Developer** (5), **Wall Builder** (10), **Crag Architect** (25): route setter credits from cached route history, dated by the earliest setter entry that names your `@login` on each route (not by logbook sends).
-- **Shared Crag** (10), **Crowd Pleaser** (50), **Hundred Hands** (100), **Local Classic** (500): approximate community ascents on routes you put up (FA/FFA or setter), from paired count snapshots. Counts are ascents, not distinct climbers. Incomplete coverage is noted on the badge detail.
-- **Bolted Buzz** (10), **Sport Magnet** (50), **Clip Classic** (100): the same estimate restricted to Sport gear style or bolted routes.
+- **Primeira Ascensão** e **Primeira Ascensão em Livre:** a tua primeira encadeamento de uma via que marcaste como FA, ou FFA.
+- **Contagens combinadas de primeiras ascensões** (5, 10 / Pioneiro, 20, 50, 100): esse número de vias diferentes marcadas como FA ou FFA.
+- **Contagens de primeiras ascensões em livre** (5, 10, 20, 50, 100): apenas marcações FFA.
+- **Contagens de primeiras ascensões por estilo** (10, 20, 50 para Desportiva, Tradicional e Bloco): marcações FA ou FFA nesse estilo de material.
+- **Equipador de Vias**, **Desenvolvedor de Vias** (5), **Construtor de Paredes** (10), **Arquiteto de Falesias** (25): créditos de equipador do histórico de vias em cache, datados pela entrada de equipador mais antiga que nomeia o teu `@login` em cada via (não pelas ascensões do livro de vias).
+- **Falesia Partilhada** (10), **Favorito do Público** (50), **Cem Mãos** (100), **Clássico Local** (500): ascensões aproximadas da comunidade em vias que abriste (FA/FFA ou equipador), a partir de snapshots de contagem emparelhados. As contagens são ascensões, não escaladores distintos. A cobertura incompleta é anotada nos detalhes do emblema.
+- **Zumbido dos Pernos** (10), **Íman da Desportiva** (50), **Clássico da Express** (100): a mesma estimativa restrita ao estilo de material Sport ou vias equipadas.
 
-Each threshold is dated by the first send of the route that crossed it; the detail names that unlocking route.
+Cada limiar é datado pela primeira encadeamento da via que o ultrapassou; os detalhes nomeiam essa via de desbloqueio.
 
-Setter credits with no valid history date still count toward setter badges, but their earned date is left unknown. Community-ascent badges likewise leave the earned date unknown — the totals are cached aggregates, not an event day.
+Créditos de equipador sem uma data de histórico válida continuam a contar para os emblemas de equipador, mas a sua data de obtenção permanece desconhecida. Os emblemas de ascensão da comunidade também deixam a data de obtenção desconhecida — os totais são agregados em cache, não um dia de evento.

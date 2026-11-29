@@ -1,63 +1,63 @@
-# Training load
+# Carga de treino
 
-The **Training load** card (and the dedicated [`/training-load`](/training-load) page) estimates how hard you've been climbing recently compared with what your body is used to. A quick increase is when finger and shoulder injuries most often happen. The dashboard card summarises the newest 12 weeks; the page shows 26 weeks plus a 28-day daily load strip.
+O cartão **Carga de treino** (e a página dedicada [`/training-load`](/training-load)) estima o quão forte tens escalado recentemente em comparação com aquilo a que o teu corpo está habituado. Um aumento rápido é quando as lesões nos dedos e ombros ocorrem com maior frequência. O cartão do painel resume as últimas 12 semanas; a página mostra 26 semanas, além de uma faixa de carga diária de 28 dias.
 
-## 1. Load per ascent
+## 1. Carga por ascensão
 
-Each ascent gets a load score:
+Cada ascensão recebe uma pontuação de carga:
 
-> **load = 10 × intensity × style factor**
+> **carga = 10 × intensidade × fator de estilo**
 
-**Intensity** compares the ascent's grade with your **hardest send of the last 12 months** in the same discipline. Routes are compared on Ewbank and boulders on the V-scale.
+A **Intensidade** compara o grau da ascensão com o teu **encadeamento mais difícil dos últimos 12 meses** na mesma disciplina. As vias são comparadas em Ewbank e os blocos na escala-V.
 
-| Grade compared with your 12-month max                      | Intensity |
-| ---------------------------------------------------------- | --------- |
-| At your max                                                | 1.0       |
-| 2 Ewbank grades (1 V-grade) below                          | 0.5       |
-| 4 Ewbank grades (2 V-grades) below                         | 0.25      |
-| Above your max (a new high)                                | up to 1.5 |
-| Working an ungraded route or a theCrag Project (see below) | 1.0       |
-| Ungraded send, or no sends in 12 months                    | 0.3       |
+| Grau comparado com o teu máximo de 12 meses                  | Intensidade |
+| ------------------------------------------------------------ | ----------- |
+| No teu máximo                                                | 1.0         |
+| 2 graus Ewbank (1 grau V) abaixo                             | 0.5         |
+| 4 graus Ewbank (2 graus V) abaixo                            | 0.25        |
+| Acima do teu máximo (um novo recorde)                        | até 1.5     |
+| Trabalhar uma via sem grau ou um Projeto theCrag (vê abaixo) | 1.0         |
+| Encadeamento sem grau, ou sem encadeamentos em 12 meses      | 0.3         |
 
-Climbing near your limit counts much more than mileage well below it. A day of ten easy routes and a day spent on one project can come out similar.
+Escalar perto do teu limite conta muito mais do que acumular metros bem abaixo dele. Um dia de dez vias fáceis e um dia passado num único projeto podem resultar em cargas semelhantes.
 
-**Ungraded and flagged projects:** an attempt, hang-dog or other unsent tick on a route with **no grade**, or on a route theCrag marks with the **Project** flag (from the optional route-info import), is treated as climbing **at your max**. Ungraded routes you keep working are usually new lines near your limit; the flag is the definite case when we have it. The same attempts also count towards the near-limit share. If you gave the tick a grade yourself on theCrag, that grade is used instead. An ungraded _send_ still counts as light (0.3), since an unnamed easy route shouldn't look like a limit day.
+**Projetos sem grau ou marcados:** uma tentativa, hang-dog ou outro registo sem encadear numa via **sem grau**, ou numa via que o theCrag marca com a bandeira de **Projeto** (da importação opcional de informações da via), é tratado como escalar **no teu máximo**. Vias sem grau que continuas a trabalhar são geralmente linhas novas perto do teu limite; a bandeira é o caso definitivo quando a temos. As mesmas tentativas também contam para a percentagem perto do limite. Se tu próprio deste um grau ao registo no theCrag, esse grau será usado em vez disso. Um _encadenamento_ sem grau ainda conta como leve (0.3), pois uma via fácil sem nome não deve parecer um dia no limite.
 
-**Style factor:** a lead send is 1.0. Attempts and hang-dogs are 0.8, because working a route is still real effort. Top-roping or seconding is 0.8× on top of that.
+**Fator de estilo:** um encadeamento a guiar é 1.0. Tentativas e hang-dogs são 0.8, porque trabalhar uma via continua a ser um esforço real. Fazer em top-rope ou em segundo é 0.8× acumulado a isso.
 
-## 2. Fatigue and fitness
+## 2. Fadiga e fitness
 
-Daily loads are averaged two ways, both weighted towards recent days:
+As cargas diárias são calculadas de duas formas, ambas ponderadas para os dias recentes:
 
-- **Fatigue (acute):** a 7-day exponentially weighted average.
-- **Fitness (chronic):** a 28-day exponentially weighted average.
+- **Fadiga (aguda):** uma média ponderada exponencialmente de 7 dias.
+- **Fitness (crónica):** uma média ponderada exponencialmente de 28 dias.
 
-## 3. Acute : chronic ratio
+## 3. Rácio Agudo : Crónico
 
-**ratio = fatigue ÷ fitness**
+**rácio = fadiga ÷ fitness**
 
-| Ratio     | Status      | Meaning                                                    |
-| --------- | ----------- | ---------------------------------------------------------- |
-| —         | Resting     | Nothing logged recently                                    |
-| < 0.8     | Below usual | Lighter than normal: fresh, tapering, or losing fitness    |
-| 0.8 – 1.3 | Sweet spot  | In line with what you're used to                           |
-| 1.3 – 1.5 | Ramping up  | Climbing more than usual; keep an eye on recovery          |
-| > 1.5     | Spike       | A big jump; the zone most associated with overuse injuries |
+| Rácio     | Estado             | Significado                                                            |
+| --------- | ------------------ | ---------------------------------------------------------------------- |
+| —         | Em repouso         | Nada registado recentemente                                            |
+| < 0.8     | Abaixo do habitual | Mais leve que o normal: fresco, em 'tapering' ou a perder forma física |
+| 0.8 – 1.3 | Ponto ideal        | De acordo com o que estás habituado                                    |
+| 1.3 – 1.5 | A intensificar     | A escalar mais do que o habitual; fica atento à recuperação            |
+| > 1.5     | Pico               | Um grande salto; a zona mais associada a lesões por esforço excessivo  |
 
-These bands come from the acute:chronic workload ratio used in sports science and climbing coaching. Treat them as a nudge, not a diagnosis.
+Estes intervalos provêm do rácio de carga de trabalho agudo:crónico utilizado na ciência do desporto e no treino de escalada. Encare-os como um aviso, não como um diagnóstico.
 
-## Also on the card / page
+## Também no cartão / página
 
-- **Weekly load:** the total load for each week (12 on the card, 26 on the page). The current week is the highlighted bar.
-- **Daily load (page):** the last 28 days of intensity-weighted load, including rest days.
-- **Near-limit sends · 28d:** sends in the last 28 days within 2 Ewbank grades (1 V-grade) of your 12-month max.
-- **Near-limit share:** the percentage of the last 28 days' graded ascents that were near your limit. A high share over several weeks means a lot of limit climbing; consider deload weeks.
-- **Last 7 / 28 days:** ascents, sends, active and rest days, height climbed and send rate.
+- **Carga semanal:** a carga total para cada semana (12 no cartão, 26 na página). A semana atual é a barra destacada.
+- **Carga diária (página):** os últimos 28 dias de carga ponderada pela intensidade, incluindo dias de descanso.
+- **Encadeamentos perto do limite · 28d:** encadeamentos nos últimos 28 dias dentro de 2 graus Ewbank (1 grau V) do teu máximo de 12 meses.
+- **Percentagem perto do limite:** a percentagem de ascensões graduadas nos últimos 28 dias que foram perto do teu limite. Uma percentagem elevada ao longo de várias semanas significa muita escalada no limite; considera semanas de 'deload'.
+- **Últimos 7 / 28 dias:** ascensões, encadeamentos, dias ativos e de descanso, altura escalada e taxa de encadeamento.
 
-## Caveats
+## Ressalvas
 
-- **Only what you log counts.** Gym sessions, hangboarding and other training you don't log are invisible.
-- **Grades are noisy**, and a soft or sandbagged route skews intensity.
-- **The ratio needs history.** With fewer than a few weeks of logs, "fitness" is low and the ratio jumps around.
+- **Apenas o que registas conta.** Sessões de ginásio, hangboard e outros treinos que não registas são invisíveis.
+- **Os graus são variáveis**, e uma via 'soft' ou sandbagged distorce a intensidade.
+- **O rácio precisa de histórico.** Com menos de algumas semanas de registos, o "fitness" é baixo e o rácio varia muito.
 
-For Project routes, a personal grade must come from the ascent or a climbed pitch (or the CSV Ascent Grade field). An effective grade copied from the route is only a fallback, so it does not disable the at-max Project assumption.
+Para vias de Projeto, o grau pessoal deve vir da ascensão ou de uma enfiada escalada (ou do campo CSV Ascent Grade). Um grau efetivo copiado da via é apenas uma alternativa, por isso não anula o pressuposto de Projeto no máximo.

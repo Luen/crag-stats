@@ -1,13 +1,13 @@
-# Climbing map
+# 클라이밍 지도
 
-The Map & sectors page shows where you have climbed around the world. Glowing markers grow with logged ascent counts, including repeat ascents, and glow more strongly for higher counts. Counts are not unique routes; the values table lists both measures.
+지도 및 섹터 페이지에서는 전 세계에서 등반한 위치를 확인할 수 있습니다. 빛나는 마커는 재등을 포함해 기록된 등반 횟수가 많을수록 크기가 커지고 더 밝게 빛납니다. 표시되는 횟수는 고유 루트 수가 아니며, 값 표에는 두 지표가 모두 나열됩니다.
 
-Nearby places cluster in a projected grid at the current zoom. Each place belongs to one cluster. Zoom in to separate them, or select a marker to see individual places and exact counts. Fit places frames your filtered locations using the shortest longitude arc, including across the international date line. The world outline uses an equirectangular projection, so shapes are distorted at high latitudes.
+가까운 장소들은 현재 확대/축소 수준에서 투영된 그리드를 기준으로 클러스터링됩니다. 각 장소는 하나의 클러스터에 속합니다. 지도를 확대하여 분리하거나, 마커를 선택해 개별 장소와 정확한 횟수를 확인하세요. 장소 맞춤 기능은 날짜변경선을 가로지르는 경우를 포함해 가장 짧은 경도 호를 기준으로 필터링된 위치들을 화면에 맞춥니다. 세계 윤곽선은 정거원통도법을 사용하므로 고위도 지역에서는 형태가 왜곡됩니다.
 
-Filter by date range, style and Indoor/Outdoor/All. Date bounds include both endpoint days; incomplete dates are skipped when a date bound is present. Style matches either ascent style or route style, as in the logbook. Each place links to an exact filtered logbook query that survives sorting, pagination and form submission. Clusters list their constituent places rather than constructing a misleading combined name filter.
+날짜 범위, 스타일 및 실내/야외/전체 기준으로 필터링할 수 있습니다. 날짜 범위에는 시작일과 종료일이 모두 포함되며, 날짜 범위가 설정된 경우 불완전한 날짜는 제외됩니다. 스타일은 로그북과 마찬가지로 등반 스타일 또는 루트 스타일 중 하나와 일치하면 적용됩니다. 각 장소는 정렬, 페이지 이동 및 양식 제출 후에도 유지되는 정확한 필터링된 로그북 쿼리로 연결됩니다. 클러스터는 혼동을 줄 수 있는 결합된 이름 필터를 생성하는 대신 포함된 개별 장소 목록을 표시합니다.
 
-Stable provider area IDs keep renamed areas together and same-name crags separate. Without an area ID, grouping uses provider, normalized country/name and rounded coordinates; unnamed venues fall back to route identity. The upstream holding area named "To be deleted" is excluded from map places and the crag list; its ascents remain in the logbook and count as unmapped. Missing or invalid coordinates are counted separately, never moved to 0,0. A legitimate location at 0,0 is still valid. Cached crag coordinates can be approximate. Weather fallbacks are resolved separately from map coordinates and do not move these markers; see [Weather](/docs/weather).
+안정적인 제공자 지역 ID를 통해 이름이 변경된 지역은 하나로 유지되고, 이름이 같은 암장은 별도로 구분됩니다. 지역 ID가 없는 경우 제공자, 정규화된 국가/이름 및 반올림된 좌표를 기준으로 그룹화하며, 이름이 없는 장소는 루트 식별 정보를 기준으로 삼습니다. 상위 서비스의 임시 보관 지역인 "To be deleted"는 지도 장소 및 암장 목록에서 제외되며, 해당 등반 기록은 로그북에 남고 미매핑 항목으로 집계됩니다. 누락되었거나 유효하지 않은 좌표는 별도로 집계되며, 0,0 위치로 이동되지 않습니다. 실제 좌표가 0,0인 정상적인 위치는 유효한 것으로 처리됩니다. 캐시된 암장 좌표는 대략적인 위치일 수 있습니다. 날씨 대체 좌표는 지도 좌표와 별도로 확인되며 이 마커의 위치를 이동시키지 않습니다. 자세한 내용은 [날씨](/docs/weather)를 참고하세요.
 
-The outline is bundled Natural Earth public-domain data. No map tiles, ascent data, notes or location requests are sent to third-party services while viewing the page. Existing whole-app authentication applies. The full values table and native marker/navigation buttons provide keyboard and screen-reader access. There are no map animations.
+세계 윤곽선에는 내장된 Natural Earth 퍼블릭 도메인 데이터가 사용됩니다. 이 페이지를 보는 동안 지도 타일, 등반 데이터, 메모 또는 위치 요청이 서드파티 서비스로 전송되지 않습니다. 기존의 전체 앱 인증이 그대로 적용됩니다. 전체 값 표와 기본 마커/탐색 버튼은 키보드 및 스크린 리더 접근성을 제공합니다. 지도에는 애니메이션이 적용되지 않습니다.
 
-Below the map, expand a crag to browse its sectors and open their logbook links. This list includes all logged climbs, independent of the map filters. Cached ancestor chains provide nested sectors; otherwise routes use their immediate parent sector. Cached visit weather appears when available.
+지도 아래에서 암장을 펼쳐 섹터를 살펴보고 해당 로그북 링크를 열 수 있습니다. 이 목록에는 지도 필터와 무관하게 기록된 모든 등반이 포함됩니다. 캐시된 상위 계층 체인이 있는 경우 중첩된 섹터가 표시되며, 그렇지 않으면 루트의 직속 상위 섹터를 사용합니다. 방문 시점의 캐시된 날씨 정보가 있는 경우 함께 표시됩니다.

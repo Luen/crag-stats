@@ -1,155 +1,153 @@
-# Weather
+# Clima
 
-Crag Stats can cache **daily outdoor weather** for climbs that have route coordinates, then use it for badges, dashboard and logbook surfaces, and a comparison of how your climbing went in different weather.
+O Crag Stats pode guardar a **meteorologia diária ao ar livre** dos locais de escalada com coordenadas. Usa estes dados nos emblemas, no painel, no registo de escalada e nas comparações de desempenho em diferentes condições meteorológicas.
 
-## Opt-in
+## Ativação opcional
 
-Off by default. The server owner sets `WEATHER_IMPORT=true` in `.env` and restarts. After each successful logbook sync or CSV upload, on the background import schedule (`IMPORT_CRON`, daily by default), and from **Settings → Import weather**, Crag Stats fetches up to **50** missing outdoor days per run from [Open-Meteo](https://open-meteo.com/)'s historical weather API, oldest climb days first, with at least **1.1 seconds** between requests. The Settings action starts that run in the background so the page does not wait on the full batch. Wipe clears the cache.
+Desativado por predefinição. O proprietário do servidor define `WEATHER_IMPORT=true` no ficheiro `.env` e reinicia. Após cada sincronização bem-sucedida do registo de escalada ou carregamento de CSV, de acordo com o agendamento de importação em segundo plano (`IMPORT_CRON`, diário por predefinição), e a partir de **Definições → Importar meteorologia**, o Crag Stats obtém até **50** dias de escalada ao ar livre em falta por execução na API de meteorologia histórica do [Open-Meteo](https://open-meteo.com/). Começa pelos dias mais antigos e espera pelo menos **1,1 segundos** entre pedidos. A ação nas Definições inicia esse processo em segundo plano para que a página não fique à espera de todo o lote. Apagar os dados locais também limpa a cache.
 
-Open-Meteo's free non-commercial tier is intended for personal self-hosted installs. Do not enable this for a commercial multi-tenant service without reviewing their terms and paid options.
+O nível gratuito não comercial do Open-Meteo destina-se a instalações pessoais auto-hospedadas. Não atives esta opção para um serviço comercial multi-inquilino sem rever os seus termos e opções pagas.
 
-## What gets fetched
+## O que é recolhido
 
-- **Outdoor only** — likely indoor / gym routes are skipped (same heuristics as goals).
-- **Coordinates required** — the route must have latitude and longitude (from theCrag sync, or from route data import for CSV logbooks).
-- **Past days** — today's UTC date is skipped; the archive is often incomplete for the current day.
-- **Shared cache key** — lat/lon are rounded to **one decimal place**, so nearby routes at one crag share a day row.
+- **Apenas exterior** — vias provavelmente interiores / de ginásio são ignoradas (mesma heurística dos objetivos).
+- **Coordenadas necessárias** — a via deve ter latitude e longitude (da sincronização com o theCrag ou da importação de dados de via para logbooks CSV).
+- **Dias passados** — a data UTC de hoje é ignorada; o ficheiro está frequentemente incompleto para o dia atual.
+- **Chave de cache partilhada** — a lat/lon são arredondadas para **uma casa decimal**, para que vias próximas numa mesma falésia partilhem a mesma linha de dia.
 
-Stored fields: daily max/min temperature (°C), precipitation (mm), WMO weather code, mean humidity, and max/mean 10 m wind (km/h). Display units for temperature (°C or °F), wind (km/h or mph), and precipitation (mm or in) can be chosen in **Settings → Display & visibility**.
+Campos armazenados: temperatura máxima/mínima diária (°C), precipitação (mm), código meteorológico WMO, humidade média e vento máximo/médio a 10 m (km/h). As unidades de exibição para temperatura (°C ou °F), vento (km/h ou mph) e precipitação (mm ou in) podem ser escolhidas em **Definições → Exibição e visibilidade**.
 
 ## Badges
 
-Once a day is cached, these badges can unlock from any **outdoor** logged ascent that day at that location (attempts count; indoor/gym rows are skipped even if they share a cached lat/lon):
+Assim que um dia é armazenado no cache, estes badges podem ser desbloqueados a partir de qualquer ascensão registada **ao ar livre** nesse dia e local (as tentativas contam; as linhas de interior/ginásio são ignoradas, mesmo que partilhem uma lat/lon em cache):
 
-| Badge                    | Rule                                                                             |
-| ------------------------ | -------------------------------------------------------------------------------- |
-| **Heat Wave**            | Day's high ≥ 35°C                                                                |
-| **Freeze Frame**         | Day's low ≤ 0°C                                                                  |
-| **Rain Check**           | ≥ 1 mm precipitation and not classified as snow                                  |
-| **Climbing in the Snow** | WMO snow codes (71–77, 85–86), or ≥ 1 mm precip with high ≤ 1°C                  |
-| **Blown Away**           | Day's max 10 m wind ≥ 50 km/h                                                    |
-| **Bluebird**             | High 15–25°C, measured precip < 0.1 mm, not snow/thunderstorm WMO                |
-| **Sticky**               | Mean humidity ≥ 85%                                                              |
-| **Storm Send**           | A **send** on a day with ≥ 10 mm non-snow precip                                 |
-| **Four Seasons**         | Earn Heat Wave, Freeze Frame, Rain Check, and Climbing in the Snow at least once |
+| Badge                          | Regra                                                                                      |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| **Onda de Calor**              | Máxima do dia ≥ 35°C                                                                       |
+| **Congelamento**               | Mínima do dia ≤ 0°C                                                                        |
+| **Pausa pela Chuva**           | ≥ 1 mm de precipitação e não classificado como neve                                        |
+| **Escalada na Neve**           | Códigos de neve WMO (71–77, 85–86), ou ≥ 1 mm de precipitação com máxima ≤ 1°C             |
+| **Levado pelo Vento**          | Vento máximo a 10 m no dia ≥ 50 km/h                                                       |
+| **Céu Limpo**                  | Máxima entre 15–25°C, precipitação medida < 0,1 mm, sem código WMO de neve/trovoada        |
+| **Pegajoso**                   | Humidade média ≥ 85%                                                                       |
+| **Encadeamento na Tempestade** | Um **encadeamento** num dia com ≥ 10 mm de precipitação que não seja neve                  |
+| **Quatro Estações**            | Ganhar Onda de Calor, Congelamento, Pausa pela Chuva e Escalada na Neve pelo menos uma vez |
 
-Without `WEATHER_IMPORT` (or before the backlog is fetched), these badges stay locked even if you climbed in those conditions. A “scorcher streak” (many heat days in one week) is deferred.
+Sem `WEATHER_IMPORT` (ou antes de o histórico ser recolhido), estes badges permanecem bloqueados mesmo que tenhas escalado nessas condições. Uma “sequência escaldante” (muitos dias de calor numa semana) está pendente.
 
-## Weather detail page
+## Página de detalhes do clima
 
-Open [Weather](/weather) from the analytics sidebar or either dashboard weather card title. The dashboard keeps compact conditions and a daily-high/send-rate summary when a clear signal exists. With no clear signal, performance keeps its detailed bands and controls; the detail page always offers the full view. Saved dashboard card visibility and positions still apply.
+Abre o [Clima](/weather) a partir da barra lateral de análises ou de qualquer um dos títulos dos cartões de clima do painel. O painel mantém as condições compactas e um resumo da máxima diária/taxa de encadeamento quando existe um sinal claro. Sem um sinal claro, o desempenho mantém as suas bandas e controlos detalhados; a página de detalhes oferece sempre a visualização completa. A visibilidade e as posições dos cartões guardadas no painel continuam a aplicar-se.
 
-On the detail page, performance grouping and measure are saved in the URL (`group=temperature|conditions`, `measure=sendRate|nearLimit|onsightFlash`), so you can bookmark a view and use Back/Forward. Weather patterns describe correlations, not recommendations or causes.
+Na página de detalhes, o agrupamento e a métrica de desempenho são guardados no URL (`group=temperature|conditions`, `measure=sendRate|nearLimit|onsightFlash`), para que possas marcar uma vista nos favoritos e utilizar o Retroceder/Avançar. Os padrões meteorológicos descrevem correlações, não recomendações ou causas.
 
-**Coverage & location quality** separates usable cached location-days, checked days with unavailable weather, and days not checked yet (including today and future dates). Outdoor ascents with valid dates but no resolved location are counted separately: they cannot be assigned a location-day and are excluded from that denominator. Conditions count all outdoor ticks; performance counts sends and attempts only. Import and location controls remain in Settings, linked from Weather for the signed-in owner.
+**Qualidade de cobertura e localização** separa as localizações-dias em cache utilizáveis, os dias verificados com clima indisponível e os dias ainda não verificados (incluindo hoje e datas futuras). As ascensões ao ar livre com datas válidas mas sem localização resolvida são contadas separadamente: não podem ser atribuídas a uma localização-dia e são excluídas desse denominador. As condições contabilizam todos os registos ao ar livre. O desempenho contabiliza apenas encadeamentos e tentativas. Os controlos de importação e localização permanecem nas Definições, ligados a partir do Clima para o proprietário com sessão iniciada.
 
-Without cached outdoor weather the page explains how import works. Thin caches still show conditions while performance waits for its existing minimum sample. Viewing Weather never requests provider data.
+Sem clima ao ar livre em cache, a página explica como funciona a importação. Caches limitados continuam a mostrar condições enquanto o desempenho aguarda pela sua amostra mínima existente. A visualização do Clima nunca solicita dados ao fornecedor.
 
-## Weather conditions
+## Condições meteorológicas
 
-The dashboard **Weather conditions** card appears once at least one outdoor climbing day has a cached weather row; without `WEATHER_IMPORT` (or before the first fetch finishes) it stays hidden. It can be shown, hidden or moved from Settings → Dashboard like any other card.
+O cartão **Condições meteorológicas** do painel aparece assim que pelo menos um dia de escalada ao ar livre tiver uma linha de clima em cache; sem `WEATHER_IMPORT` (ou antes de a primeira recolha terminar), este permanece oculto. Pode ser mostrado, ocultado ou movido em Definições → Painel, como qualquer outro cartão.
 
-- **Days** are _location-days_: one calendar day at one cached location (lat/lon rounded to one decimal). A day split across two crags counts twice; gym and other likely-indoor routes never count.
-- **Coverage** compares days that have a cached weather row with all outdoor days that have route coordinates. Days without a usable cached row (including unchecked and checked-but-unavailable days) are listed as "without usable weather" and left out of every other number in the conditions view.
-- **Hottest / coldest climb** use the day's maximum and minimum temperature. The link goes to the earliest-logged ascent that day on theCrag.
-- **Share of days** shows perfect, rainy, snowy, freezing and hot days as a share of days with cached weather, using the same rules as the badges above (rain ≥ 1 mm and not snow, snow codes, low ≤ 0°C, high ≥ 35°C). A day can appear in more than one row, for example a freezing, snowy day.
-- A **Perfect** day is a fair day (high 15–25°C, dry, no snow or thunderstorm) that is also calm (max wind under 25 km/h), not humid (mean humidity under 85%) and stayed above freezing overnight. If the wind, humidity or low is missing for a day, it is not counted as perfect.
-- **Daily high** is a small histogram of each day's maximum temperature in 5°C bins, labelled in your chosen temperature unit. Ranges include the lower edge and exclude the upper edge (for example, 0–<5°C or 32–<41°F).
+- **Dias** são _localizações-dias_: um dia civil numa localização em cache (lat/lon arredondada a uma casa decimal). Um dia dividido entre duas falésias conta duas vezes; vias de ginásio e outras provavelmente interiores nunca contam.
+- **Cobertura** compara os dias que têm uma linha de clima em cache com todos os dias ao ar livre que têm coordenadas de via. Os dias sem uma linha em cache utilizável (incluindo dias não verificados e verificados mas indisponíveis) são listados como "sem clima utilizável" e ficam de fora de todos os outros números na vista de condições.
+- **Escalada mais quente / mais fria** utilizam a temperatura máxima e mínima do dia. O link remete para a ascensão registada mais cedo nesse dia no theCrag.
+- **Percentagem de dias** mostra dias perfeitos, chuvosos, com neve, gélidos e quentes como uma percentagem dos dias com clima em cache, utilizando as mesmas regras dos badges acima (chuva ≥ 1 mm e não neve, códigos de neve, mínima ≤ 0°C, máxima ≥ 35°C). Um dia pode aparecer em mais de uma linha, por exemplo, um dia gélido e com neve.
+- Um dia **Perfeito** é um dia ameno (máxima 15–25°C, seco, sem neve ou trovoada) que também esteja calmo (vento máximo abaixo de 25 km/h), não húmido (humidade média abaixo de 85%) e que se tenha mantido acima de zero durante a noite. Se faltarem os dados de vento, humidade ou a mínima para um dia, este não é contado como perfeito.
+- **Máxima diária** é um pequeno histograma da temperatura máxima de cada dia em intervalos de 5°C, legendado na tua unidade de temperatura escolhida. Os intervalos incluem o limite inferior e excluem o limite superior (por exemplo, 0–<5°C ou 32–<41°F).
 
-These are model values for the nearest grid cell, not official climate normals or a measurement at the wall.
+Estes são valores de modelo para a célula de grelha mais próxima, não normais climáticas oficiais ou uma medição na parede da rocha.
 
-## Weather & performance
+## Clima e desempenho
 
-Once **20 or more** outdoor location-days have cached weather, the **Weather & performance** detail view compares how your outdoor climbing went in different weather. Before that it shows how many eligible location-days are cached so far. The dashboard summary stays hidden while no weather is cached and can be moved or hidden from Settings → Dashboard; the detail page remains accessible with an empty-state explanation.
+Assim que **20 ou mais** localizações-dias ao ar livre tiverem clima em cache, a vista de detalhes **Clima e desempenho** compara como correu a tua escalada ao ar livre em diferentes condições meteorológicas. Antes disso, mostra quantas localizações-dias elegíveis foram armazenadas em cache até ao momento. O resumo do painel permanece oculto enquanto não houver clima em cache e pode ser movido ou ocultado em Definições → Painel; a página de detalhes permanece acessível com uma explicação de estado vazio.
 
-**What is counted.** Outdoor sends and attempts (the same tick classification as everywhere else) whose location-day has cached weather. Gym routes, ticks that are neither a send nor an attempt, and ascents without a weather location are left out. Ascents whose weather comes from an approximate nearby place or area polygon are included, and the view says how many there are.
+**O que é contado.** Encadeamentos e tentativas ao ar livre (a mesma classificação de registos de todos os outros locais) cuja localização-dia tem clima em cache. Vias de ginásio, registos que não são nem um encadeamento nem uma tentativa, e ascensões sem uma localização meteorológica ficam de fora. Ascensões cujo clima provém de um local próximo aproximado ou de um polígono de área são incluídas, e a vista indica quantas existem.
 
-The compact dashboard summary shows daily-high/send rate. Its no-signal fallback and the detail page offer both controls below.
+O resumo compacto do painel mostra a máxima diária/taxa de encadeamento. A sua alternativa para quando não há sinal e a página de detalhes oferecem ambos os controlos abaixo.
 
-**Group by:**
+**Agrupar por:**
 
-- **Daily high:** under 10°, 10–17°, 18–24°, 25–29° and 30°+. Each band includes its lower edge and stops just below the next one, like the logbook temperature range.
-- **Conditions:** Fair, Dry (measured precipitation under 1 mm and no snow; missing rain is unknown, not dry), Rainy, Snowy, Hot, Freezing, Calm (max wind under 25 km/h) and Windy (≥ 50 km/h), using the badge / logbook rules above. One day can be in several conditions. Measured wind from 25 to under 50 km/h is neither Calm nor Windy.
+- **Máxima diária:** abaixo de 10°, 10–17°, 18–24°, 25–29° e 30°+. Cada banda inclui o seu limite inferior e termina logo abaixo da seguinte, tal como o intervalo de temperatura do logbook.
+- **Condições:** Ameno, Seco (precipitação medida abaixo de 1 mm e sem neve; chuva em falta é desconhecida, não seco), Chuvoso, Com Neve, Quente, Gélido, Calmo (vento máximo abaixo de 25 km/h) e Ventoso (≥ 50 km/h), utilizando as regras dos badges / logbook acima. Um dia pode estar em várias condições. Vento medido de 25 a menos de 50 km/h não é nem Calmo nem Ventoso.
 
-**Measures:**
+**Métricas:**
 
-- **Send rate:** sends as a share of sends and attempts.
-- **Near-limit:** the share of graded sends within 2 grades (1 V-grade on the V-scale) of your hardest outdoor send of the **same style and grade scale** in the 365 days before that day. Trad is compared with trad and sport with sport, and V-scale and route grades are never mixed. Using your recent best rather than your all-time best means getting stronger over the years does not make recent weather look better. Sends with no earlier same-style send in that year, and ungraded sends, are left out of this measure.
-- **Onsight/flash:** onsights and flashes as a share of sends.
+- **Taxa de encadeamento:** encadeamentos como uma percentagem de encadeamentos e tentativas.
+- **Perto do limite:** a percentagem de encadeamentos graduados dentro de 2 graus (1 grau V na escala V) do teu encadeamento ao ar livre mais difícil do **mesmo estilo e escala de graduação** nos 365 dias anteriores a esse dia. Tradicional é comparado com tradicional e desportiva com desportiva, e a escala V e os graus de via nunca são misturados. Utilizar o teu melhor desempenho recente em vez do melhor de sempre significa que tornar-te mais forte ao longo dos anos não faz com que o clima recente pareça melhor. Encadeamentos sem um encadeamento anterior do mesmo estilo nesse ano, e encadeamentos sem graduação, ficam de fora desta métrica.
+- **À vista/flash:** à vista e flashes como uma percentagem dos encadeamentos.
 
-**Reading it honestly.**
+**Lendo honestamente.**
 
-- Each bar shows the band's rate; the line marks your overall rate. A band needs at least **10** ascents (for that measure's denominator) over at least **3** days before it shows a rate. Smaller bands show "Not enough data".
-- A band is marked **Higher** or **Lower** only when it differs from all your _other_ weather days by more than day-to-day variation explains (a two-sided test at about 95%), with at least 5 days on each side. Ascents on the same day share the same weather and usually the same crag and partner, so the test treats each location-day as one unit rather than each ascent. One big day out cannot create a pattern by itself.
-- The one-line summary names the band that stands out most for the selected measure, or says that nothing stands out yet.
-- This is a **correlation, not a cause**. Season, crag, partners and where you are in a project all change with the weather. With many bands and measures, an occasional "Higher" or "Lower" can appear by chance.
+- Cada barra mostra a taxa da banda; a linha marca a tua taxa global. Uma banda precisa de pelo menos **10** ascensões (para o denominador dessa métrica) ao longo de pelo menos **3** dias antes de mostrar uma taxa. Bandas mais pequenas mostram "Dados insuficientes".
+- Uma banda é marcada como **Superior** ou **Inferior** apenas quando difere de todos os teus _outros_ dias meteorológicos mais do que a variação diária explica (um teste bilateral a cerca de 95%), com pelo menos 5 dias de cada lado. As ascensões no mesmo dia partilham o mesmo clima e, geralmente, a mesma falésia e parceiro, pelo que o teste trata cada localização-dia como uma unidade, em vez de cada ascensão. Um único grande dia de escalada não pode criar um padrão por si só.
+- O resumo de uma linha nomeia a banda que mais se destaca para a métrica selecionada, ou indica que nada se destaca ainda.
+- Isto é uma **correlação, não uma causa**. A estação, a falésia, os parceiros e o ponto em que te encontras num projeto mudam todos com o clima. Com muitas bandas e métricas, pode aparecer ocasionalmente um "Superior" ou "Inferior" por acaso.
 
-Each daily-high band and the fair, rain, snow, heat, freeze, calm and windy conditions link to the logbook filtered to those ascents. Dry has no logbook filter. A values table under the detail-page bars lists every band with counts for all three measures. Viewing the card never triggers a weather request, and private notes are never used.
+Cada banda de máxima diária e as condições ameno, chuva, neve, calor, congelamento, calmo e ventoso ligam ao logbook filtrado por essas ascensões. O estado Seco não tem filtro de logbook. Uma tabela de valores sob as barras da página de detalhes lista todas as bandas com contagens para as três métricas. A visualização do cartão nunca desencadeia um pedido de clima e as notas privadas nunca são utilizadas.
 
-When the dashboard's daily-high/send-rate comparison has no clear signal, the Weather & performance card keeps its detailed bands, local grouping/measure controls and values table. These controls leave the dashboard URL unchanged. A clear signal retains the compact summary; both versions link to the weather page. Minimum sample thresholds are unchanged.
+Quando a comparação de máxima diária/taxa de encadeamento do painel não tem um sinal claro, o cartão Clima e desempenho mantém as suas bandas detalhadas, controlos locais de agrupamento/métrica e tabela de valores. Estes controlos deixam o URL do painel inalterado. Um sinal claro retém o resumo compacto; ambas as versões ligam à página de clima. Os limiares mínimos de amostra não foram alterados.
 
-## Logbook filters and chips
+## Filtros e etiquetas do logbook
 
-Near-limit references use the same style-and-grade-scale calculation as
-[Rock & performance](/docs/rock-types), using climbed-pitch grades when available.
-The weather reference includes outdoor sends without cached weather, includes
-the 365th prior day, and excludes sends on the day being compared.
+As referências de perto do limite utilizam o mesmo cálculo de estilo e escala de graduação que [Rocha e desempenho](/docs/rock-types), utilizando graus de lances escalados quando disponíveis.
+A referência meteorológica inclui encadeamentos ao ar livre sem clima em cache, inclui o 365º dia anterior e exclui encadeamentos no dia que está a ser comparado.
 
-When any weather is cached, the logbook gains a **Weather on the day** filter (`?weather=`): `fair`, `perfect`, `heat`, `freeze`, `rain`, `snow`, `wind` or `calm`. **Windy day** matches daily max 10 m wind **≥ 50 km/h**, the same threshold as **Blown Away**. **Calm / still day** matches measured max wind **under 25 km/h**, the calm threshold used by **Perfect day**, without requiring fair temperatures, dry weather or low humidity. Missing wind readings match neither option; days from 25 to under 50 km/h match neither wind filter. The other options use the same rules as the badges. It only matches **outdoor** ascents with route coordinates and a cached day for that location; gym routes, ascents without coordinates and days that have not been fetched never match.
+Quando existem dados meteorológicos em cache, o registo de escalada ganha o filtro **Meteorologia do dia** (`?weather=`): `fair`, `perfect`, `heat`, `freeze`, `rain`, `snow`, `wind` ou `calm`. **Dia ventoso** corresponde a vento máximo diário a 10 m **≥ 50 km/h**, o mesmo limiar que **Levado pelo Vento**. **Dia calmo / sem vento** corresponde a vento máximo medido **abaixo de 25 km/h**, o limiar de calma utilizado pelo **Dia perfeito**, sem exigir temperaturas amenas, tempo seco ou humidade baixa. Leituras de vento em falta não correspondem a nenhuma das opções; dias de 25 a menos de 50 km/h não correspondem a nenhum filtro de vento. As outras opções utilizam as mesmas regras dos badges. Apenas corresponde a ascensões **ao ar livre** com coordenadas de via e um dia em cache para essa localização; vias de ginásio, ascensões sem coordenadas e dias que não foram recolhidos nunca correspondem.
 
-Rows on cached days also show small text chips (for example "Hot 36°C", "Freezing -2°C", "Rain 4 mm", "Snow", "Windy 55 km/h", "Fair 21°C"). Ordinary days show nothing.
+As linhas em dias com cache também mostram pequenas etiquetas de texto (por exemplo, "Quente 36°C", "Gélido -2°C", "Chuva 4 mm", "Neve", "Ventoso 55 km/h", "Ameno 21°C"). Dias comuns não mostram nada.
 
-The signed-in owner also gets **No weather cached** (`?missing=weather`), which lists outdoor ascents with coordinates and a past date that still have no cached weather, so you can see what the next imports will fetch. Visitors never see this option.
+O proprietário com sessão iniciada também tem acesso a **Sem clima em cache** (`?missing=weather`), que lista ascensões ao ar livre com coordenadas e uma data passada que ainda não têm clima em cache, para que possas ver o que as próximas importações irão recolher. Os visitantes nunca veem esta opção.
 
-The missing-weather backlog excludes days the provider has already checked but could not supply. These negative cache entries do not produce weather chips and are not automatically queued again. Invalid calendar dates are excluded from both the importer and backlog.
+O histórico de clima em falta exclui dias que o fornecedor já verificou mas não conseguiu fornecer. Estas entradas de cache negativas não produzem etiquetas de clima e não são colocadas automaticamente na fila de novo. Datas de calendário inválidas são excluídas tanto do importador como do histórico.
 
-## Recent activities
+## Atividades recentes
 
-The dashboard **Recent activities** card shows the same text chips under an outdoor climb when its day is cached. They are read as a short list labelled "Weather on the day", never colour-only, and the strip is omitted for gym routes, uncached days and ordinary weather.
+O cartão **Atividades recentes** do painel mostra as mesmas etiquetas de texto sob uma escalada ao ar livre quando o seu dia está em cache. Estas são lidas como uma pequena lista com a legenda "Clima no dia", nunca apenas por cores, e a faixa é omitida para vias de ginásio, dias sem cache e clima comum.
 
-## Climbing story
+## História de escalada
 
-Story percentages describe cached outdoor location-days, not days whose weather is still unknown.
+As percentagens da história descrevem localizações-dias ao ar livre em cache, não dias cujo clima ainda é desconhecido.
 
-When the cache covers at least 20 outdoor days and half or more of your outdoor days, the [Climbing story](/docs/climbing-story) can add one short line about the conditions you climb in (snow, cold, heat, rain or a wide temperature spread). It describes what you do climb in, never what you avoid, and stays out of the story when coverage is thin.
+Quando o cache cobre pelo menos 20 dias ao ar livre e metade ou mais dos teus dias ao ar livre, a [História de escalada](/docs/climbing-story) pode adicionar uma pequena linha sobre as condições em que escalas (neve, frio, calor, chuva ou uma grande amplitude térmica). Descreve em que condições realmente escalas, nunca o que evitas, e fica fora da história quando a cobertura é reduzida.
 
-## Ascent calendar
+## Calendário de ascensões
 
-The [Ascent calendar](/docs/ascent-calendar) has a **Weather** colour mode (only shown once weather is cached). It shares the badge rules; see that page for the colour key.
+O [Calendário de ascensões](/docs/ascent-calendar) tem um modo de cor **Clima** (apenas mostrado quando o clima está em cache). Partilha as regras dos badges; consulta essa página para a legenda de cores.
 
-## Sectors: climate on your visits
+## Setores: clima nas tuas visitas
 
-On the **Sectors** page, a crag with at least **5** cached outdoor visit days shows a one-line summary: average daily high and low, and the share of those days with rain, snow, freezing or hot weather (snow, freezing and hot only when above 0%). It describes the days you actually climbed there, so it leans towards the seasons you visit. It is **not** official climate normals or a forecast, and it is hidden for crags below the threshold, for gym routes and when no weather is cached.
+Na página **Setores**, uma falésia com pelo menos **5** dias de visita ao ar livre em cache mostra um resumo de uma linha: média da máxima e mínima diária, e a percentagem desses dias com chuva, neve, frio ou calor (neve, frio e calor apenas quando acima de 0%). Descreve os dias em que realmente escalaste lá, por isso tende para as estações em que visitas o local. **Não** são normais climáticas oficiais nem uma previsão, e está oculto para falésias abaixo do limiar, para vias de ginásio e quando não há clima em cache.
 
-## Fair-weather rate
+## Taxa de bom tempo
 
-Once **20 or more** outdoor days have cached weather, the Weather conditions card adds a **Fair-weather rate**: the share of those days that were _fair_ (high 15-25°C, dry, no snow or thunderstorm - the same rule as **Bluebird**). It also reports the share of _tough_ days (hot, freezing, wet, snowy, or very windy). Days in between, such as a dry 29°C day, are counted in neither group.
+Assim que **20 ou mais** dias ao ar livre tiverem clima em cache, o cartão de Condições meteorológicas adiciona uma **Taxa de bom tempo**: a percentagem desses dias que foram _amenos_ (máxima 15-25°C, seco, sem neve ou trovoada — a mesma regra que **Céu Limpo**). Também reporta a percentagem de dias _difíceis_ (quentes, gélidos, húmidos, com neve ou muito ventosos). Dias intermédios, como um dia seco de 29°C, não são contados em nenhum grupo.
 
-The label is descriptive, not a grade: **Fair-weather leaning** at 60% fair or more, **All-weather climber** at 50% tough or more, otherwise **A bit of both**. The groups can overlap: a mild dry day may still be very windy or freezing overnight. When both label thresholds are met, **All-weather climber** takes priority. Below 20 days nothing is shown, so a thin cache never labels you. The link opens the logbook filtered to fair days.
-For seasonal recommendations from route metadata, see [Best months](/docs/best-months); those recommendations are separate from the weather sampled on your logged visits.
+A etiqueta é descritiva, não uma nota: **Tendência para bom tempo** com 60% de dias amenos ou mais, **Escalador de todo o terreno** com 50% de dias difíceis ou mais, caso contrário **Um pouco de ambos**. Os grupos podem sobrepor-se: um dia seco e ameno pode ainda ser muito ventoso ou gélido durante a noite. Quando ambos os limiares de etiqueta são atingidos, **Escalador de todo o terreno** tem prioridade. Abaixo de 20 dias nada é mostrado, para que um cache reduzido nunca te rotule. O link abre o logbook filtrado por dias amenos.
+Para recomendações sazonais a partir dos metadados da via, consulta [Melhores meses](/docs/best-months); essas recomendações são separadas do clima amostrado nas tuas visitas registadas.
 
-Fair-weather labels use the exact day counts for their thresholds; displayed rates are rounded to one decimal place. Display rounding alone never changes your label.
+As etiquetas de bom tempo utilizam a contagem exata de dias para os seus limiares; as taxas exibidas são arredondadas a uma casa decimal. O arredondamento da exibição por si só nunca altera a tua etiqueta.
 
-### From weather details to your logbook
+### Dos detalhes do clima para o teu logbook
 
-Each condition row and each daily-high bar in the **Weather conditions** detail view opens the logbook filtered to those days. A temperature bar includes its lower bound and stops just below the next bar (for example 20–24° covers 20.0 °C up to, but not including, 25 °C). The range stays applied while you sort, page or add other filters; use **Clear weather range** to remove only that range.
+Cada linha de condição e cada barra de máxima diária na vista detalhada de **Condições meteorológicas** abre o logbook filtrado por esses dias. Uma barra de temperatura inclui o seu limite inferior e termina logo abaixo da barra seguinte (por exemplo, 20–24° cobre de 20,0 °C até, mas não incluindo, 25 °C). O intervalo permanece aplicado enquanto ordenas, paginas ou adicionas outros filtros; utiliza **Limpar intervalo de clima** para remover apenas esse intervalo.
 
-The card counts outdoor _days_ at each location, while the logbook lists every matching _ascent_, so the two numbers can differ. On wide screens the logbook shows a Weather column with the cached daily high, low and rain; on smaller screens the condition chips appear next to the route instead. Indoor or uncached ascents show a dash. Viewing these pages never triggers a weather request.
+O cartão contabiliza _dias_ ao ar livre em cada localização, enquanto o logbook lista cada _ascensão_ correspondente, pelo que os dois números podem diferir. Em ecrãs largos, o logbook mostra uma coluna de Clima com a máxima, mínima e chuva diária em cache; em ecrãs mais pequenos, as etiquetas de condição aparecem junto à via. Ascensões em interior ou sem cache mostram um traço. A visualização destas páginas nunca desencadeia um pedido de clima.
 
-## Weather locations when route coordinates are missing
+## Localizações meteorológicas quando faltam as coordenadas da via
 
-CSV exports do not include coordinates. With both weather import and route-data import enabled (`WEATHER_IMPORT=true` and `ROUTE_DATA_IMPORT=true`), the configured supporter API key can also look up locations for the crag/sector IDs found in cached route data. This does not import that key owner's logbook or profile. Both keyed logbook ancestors and route API ancestor arrays are supported.
+As exportações CSV não incluem coordenadas. Com a importação de clima e de dados de via ativadas (`WEATHER_IMPORT=true` e `ROUTE_DATA_IMPORT=true`), a chave de API de apoiante configurada também pode procurar localizações para os IDs de falésia/setor encontrados nos dados de via em cache. Isto não importa o logbook ou perfil do proprietário dessa chave. São suportados tanto antepassados de logbook com chave como arrays de antepassados da API de via.
 
-Area lookups share the route import's ten-request budget and one-second pacing. Route checks use the budget first; remaining requests check up to ten areas each. Settings shows **weather areas pending** and offers **Check weather locations now** when all routes are checked. Existing CSV installations can fill missing area locations without **Refresh all routes**. The next import run also checks the backlog. Once location checks finish, a background weather batch starts when eligible days exist.
+As procuras de área partilham o orçamento de dez pedidos e o ritmo de um segundo da importação de via. As verificações de via utilizam o orçamento primeiro; os pedidos restantes verificam até dez áreas cada. As Definições mostram **áreas meteorológicas pendentes** e oferecem **Verificar localizações meteorológicas agora** quando todas as vias estiverem verificadas. Instalações CSV existentes podem preencher localizações de área em falta sem precisar de **Atualizar todas as vias**. A próxima execução da importação também verifica o histórico. Assim que as verificações de localização terminam, um lote de clima em segundo plano é iniciado quando existem dias elegíveis.
 
-Area responses (including missing locations) are cached once by provider area ID. `ROUTE_DATA_REFRESH_DAYS` also controls their optional refresh age, and **Refresh all routes** makes area lookups eligible again. Access failures stop the import and use its existing backoff; a key that can read route history is not guaranteed access to area locations. If the API supplies no supported location, use the explicit nearby-place fallback below. No API calls run while viewing weather pages.
+As respostas de área (incluindo localizações em falta) são armazenadas uma vez em cache pelo ID de área do fornecedor. `ROUTE_DATA_REFRESH_DAYS` também controla a idade de atualização opcional e **Atualizar todas as vias** torna as procuras de área elegíveis novamente. Falhas de acesso param a importação e utilizam o seu tempo de espera existente; uma chave que pode ler o histórico de vias não tem acesso garantido às localizações das áreas. Se a API não fornecer nenhuma localização suportada, utiliza o recurso explícito de local próximo abaixo. Não são efetuadas chamadas de API enquanto visualizas as páginas de clima.
 
-Weather prefers an explicit route point, then its top-level crag (TLC) point, then its immediate sector point from cached provider data. It ignores country-only and arbitrary ancestor geometry. Older cached points without original provider geometry remain usable and are labelled “Cached point”; their original precision cannot be recovered from that point alone. Indoor routes remain excluded.
+O Clima prefere um ponto de via explícito, depois o ponto da sua falésia de nível superior (TLC) e, por fim, o seu ponto de setor imediato dos dados do fornecedor em cache. Ignora a geometria de antepassados arbitrários ou apenas de país. Pontos em cache mais antigos sem a geometria original do fornecedor permanecem utilizáveis e são legendados como “Ponto em cache”; a sua precisão original não pode ser recuperada apenas a partir desse ponto. As vias interiores continuam excluídas.
 
-Settings → Import weather → **Review weather locations** lists outdoor areas and unresolved route counts. For a missing location, search a nearby town using its name/region and a two-letter country code, then explicitly choose the correct result. The search submits only that entered text and country code to [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api), whose location data comes from GeoNames. It does not send routes, ascent dates, private notes or API keys. Searches happen only after submitting the form, are cached for 30 days, paced, and back off on errors.
+Definições → Importar clima → **Rever localizações meteorológicas** lista áreas ao ar livre e contagens de vias não resolvidas. Para uma localização em falta, pesquisa uma cidade próxima utilizando o seu nome/região e um código de país de duas letras e, em seguida, escolhe explicitamente o resultado correto. A pesquisa envia apenas o texto introduzido e o código do país para a [geocodificação Open-Meteo](https://open-meteo.com/en/docs/geocoding-api), cujos dados de localização provêm do GeoNames. Não envia vias, datas de ascensão, notas privadas ou chaves de API. As pesquisas ocorrem apenas após a submissão do formulário, são armazenadas em cache por 30 dias, ritmadas e interrompidas em caso de erro.
 
-A chosen town is an **approximate nearby-place fallback**, shared only by the same provider area ID (or route identity if no area ID exists). It does not overwrite route coordinates, alter route maps or claim to be the nearest settlement. A valid route/sector/crag point always wins. Town weather can differ from a cliff because of distance, elevation and terrain, so town-based data appears in weather views and filters but **does not unlock weather badges**. You can remove the fallback at any time.
+Uma cidade escolhida é um **recurso aproximado de local próximo**, partilhado apenas pelo mesmo ID de área do fornecedor (ou identidade de via se não existir ID de área). Não substitui as coordenadas da via, não altera os mapas de via nem afirma ser o assentamento mais próximo. Um ponto válido de via/setor/falésia tem sempre prioridade. O clima da cidade pode diferir de uma falésia devido à distância, elevação e terreno, por isso os dados baseados na cidade aparecem nas vistas de clima e filtros, mas **não desbloqueiam badges de clima**. Podes remover o recurso a qualquer momento.
 
-The logbook and recent activity show the weather location source. The importer, backlog, calendar, conditions card, crag visit summaries and logbook use the same resolved location/day key. Changing or removing a fallback immediately stops using its old key; old weather stays cached and can still be used by other climbs at that location. Fetch the next weather batch to fill a newly chosen location. Wipe clears resolutions, place choices and search results, and cancels in-flight searches.
+O logbook e a atividade recente mostram a fonte da localização meteorológica. O importador, o histórico, o calendário, o cartão de condições, os resumos de visitas a falésias e o logbook utilizam todos a mesma chave de localização/dia resolvida. Alterar ou remover um recurso interrompe imediatamente a utilização da sua chave antiga; o clima antigo permanece em cache e ainda pode ser utilizado por outras escaladas nessa localização. Recolhe o próximo lote de clima para preencher uma localização recém-escolhida. Apagar os dados locais elimina as correspondências de locais, as escolhas guardadas e os resultados das pesquisas, além de cancelar as pesquisas em curso.
 
-When those points are missing, explicitly typed GeoJSON Polygon/MultiPolygon geometry on an identified crag or sector can supply its first outer-boundary coordinate directly; no centre or centroid is calculated. This is labelled **Approximate area polygon** and does not unlock weather or Summer Sun Face badges. Route and crag points always take priority. Country/region boundaries, malformed shapes, large areas (over a conservative 15 km bounding diagonal), and shapes crossing the date line are excluded. Untyped boundary arrays and undocumented Fence formats remain unsupported; no captured provider polygon fixture is available yet. A selected town is used only if these geometry fallbacks also fail. Weather importing must still be enabled to fetch missing days. Summer Sun Face uses separately verified route-tag evidence; see [Badges](/docs/badges).
+Quando esses pontos faltam, a geometria explicitamente digitada de Polígono/MultiPolígono GeoJSON numa falésia ou setor identificado pode fornecer diretamente a sua primeira coordenada de limite exterior; nenhum centro ou centroide é calculado. Isto é legendado como **Polígono de área aproximada** e não desbloqueia badges de clima ou de Face de Sol de Verão. Os pontos de via e falésia têm sempre prioridade. Excluem-se as fronteiras de países ou regiões, as formas inválidas, as áreas grandes (com uma diagonal da caixa delimitadora superior ao limite conservador de 15 km) e as formas que cruzam a linha internacional de mudança de data. As listas de limites sem indicação de tipo e os formatos Fence não documentados continuam sem suporte. Ainda não há uma amostra de polígonos do fornecedor para testar. Só se recorre à localidade selecionada se estas alternativas geométricas também falharem. A importação de meteorologia tem de estar ativa para obter os dias em falta. O emblema Summer Sun Face usa dados das etiquetas das vias verificados em separado. Consulte [Emblemas](/docs/badges).

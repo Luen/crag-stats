@@ -1,79 +1,79 @@
-# First ascents
+# 초등
 
-The **First ascents** card counts the routes and boulders where you did the first ascent (**FA**) or the first free ascent (**FFA**). When route history is cached, it also shows how many routes credit you as **route setter** (bolting / setting).
+**초등** 카드는 귀하가 초등(**FA**) 또는 첫 자유 등반 초등(**FFA**)을 달성한 루트 및 볼더 수를 집계합니다. 루트 기록이 캐시되면 귀하가 **루트 세터**(볼팅 / 세팅)로 등록된 루트 수도 표시됩니다.
 
-## What you need
+## 필요한 항목
 
-- **Owner login** — If `APP_PASSWORD` is set, sign in so you can open Settings and use **Mark FA** / **FFA** in the logbook. Visitors see the card and badges once at least one route is marked, but cannot add marks themselves.
-- **Optional route data import** — Set `ROUTE_DATA_IMPORT=true` on the server if you want Crag Stats to auto-mark FAs and FFAs from public theCrag route history (see below). Manual marks and import both write to the same `first_ascents` table; neither depends on private notes.
-- **Private notes are unrelated** — **Settings → Show private notes** only controls whether your **ascent comments** appear on `/logbook` (and in search). It does not gate the First ascents card, FA/FFA badges, milestones, or route data import.
+- **소유자 로그인** — `APP_PASSWORD`가 설정된 경우 로그인하면 설정 메뉴를 열고 로그북에서 **FA 표시** / **FFA 표시**를 사용할 수 있습니다. 방문자는 최소 하나의 루트가 표시되면 카드와 배지를 볼 수 있지만 직접 표시를 추가할 수는 없습니다.
+- **선택적 루트 데이터 가져오기** — Crag Stats가 공개된 theCrag 루트 기록에서 FA 및 FFA를 자동으로 표시하도록 하려면 서버에서 `ROUTE_DATA_IMPORT=true`로 설정하세요(아래 참조). 수동 표시와 가져오기는 모두 동일한 `first_ascents` 테이블에 기록되며, 어느 것도 비공개 노트에 의존하지 않습니다.
+- **비공개 노트는 관련이 없음** — **설정 → 비공개 노트 표시**는 귀하의 **등반 코멘트**가 `/logbook`(및 검색)에 나타나는지 여부만 제어합니다. 이 설정은 초등 카드, FA/FFA 배지, 마일스톤 또는 루트 데이터 가져오기를 제한하지 않습니다.
 
-## Marking a first ascent
+## 초등 표시하기
 
-theCrag records first ascents in each route's **history** (the FA / FFA entries on the route page), not as a tick type. Its logbook API doesn't return route history, so a normal sync can't see them. You can mark them yourself, or turn on the optional import below.
+theCrag은 초등 기록을 틱 유형이 아닌 각 루트의 **히스토리**(루트 페이지의 FA / FFA 항목)에 기록합니다. theCrag의 로그북 API는 루트 히스토리를 반환하지 않으므로 일반 동기화에서는 이를 확인할 수 없습니다. 직접 표시하거나 아래의 선택적 가져오기 기능을 켤 수 있습니다.
 
-### Mark one yourself
+### 직접 표시하기
 
-1. Open the **Logbook** and find any ascent of the route.
-2. Hover the row (or tab to it) and press **Mark FA** or **FFA**.
-3. Press **Unmark** to undo.
+1. **Logbook**을 열고 해당 루트의 등반 기록을 찾으세요.
+2. 해당 행 위에 마우스를 올리거나(또는 탭하여 이동) **FA 표시** 또는 **FFA 표시**를 누르세요.
+3. 취소하려면 **표시 해제**를 누르세요.
 
-Only someone who can open Settings can mark FAs: anyone if no `APP_PASSWORD` is set, otherwise only when logged in. Visitors see the FA badge and the card, but not the buttons.
+설정을 열 수 있는 사용자만 FA를 표시할 수 있습니다. `APP_PASSWORD`가 설정되어 있지 않으면 누구나 가능하며, 그렇지 않은 경우에는 로그인한 경우에만 가능합니다. 방문자는 FA 배지와 카드를 볼 수 있지만 버튼은 볼 수 없습니다.
 
-The mark is stored against theCrag's route ID, so it survives re-syncs. It disappears from the card if every ascent of the route is deleted on theCrag, and it comes back if you log the route again. **Settings → Wipe** removes all marks.
+표시 항목은 theCrag의 루트 ID에 저장되므로 재동기화 후에도 유지됩니다. theCrag에서 해당 루트의 모든 등반 기록이 삭제되면 카드에서 사라지고, 해당 루트를 다시 기록하면 돌아옵니다. **설정 → Wipe**는 모든 표시를 삭제합니다.
 
-### Filter the logbook
+### 로그북 필터링
 
-On **Logbook**, use the **First ascent mark** control to show only your FAs, FFAs, either, or climbs with no mark yet (`?fa=FA|FFA|any|none`). If route data import is enabled, the owner also gets **History not checked yet** (`?history=pending`), which lists climbs the importer has not fetched.
+**Logbook**에서 **초등 표시** 컨트롤을 사용하여 자신의 FA, FFA, 둘 중 하나, 또는 아직 표시되지 않은 등반만 표시할 수 있습니다(`?fa=FA|FFA|any|none`). 루트 데이터 가져오기가 활성화되어 있으면 소유자는 가져오기 프로그램이 아직 불러오지 않은 등반 목록을 보여주는 **아직 확인되지 않은 히스토리**(`?history=pending`) 옵션도 사용할 수 있습니다.
 
-### Import them from route history (optional, off by default)
+### 루트 히스토리에서 가져오기(선택 사항, 기본적으로 꺼짐)
 
-If your server owner turns it on (`ROUTE_DATA_IMPORT=true`; older versions called this `ROUTE_HISTORY_IMPORT`, which is no longer read, so rename it and restart), Crag Stats reads each logbook route's public history from theCrag in the background and marks the FAs and FFAs that name you.
+서버 소유자가 이 기능을 켜면(`ROUTE_DATA_IMPORT=true`. 이전 버전에서는 `ROUTE_HISTORY_IMPORT`라고 불렀으며 더 이상 읽히지 않으므로 이름을 변경하고 재시작하세요), Crag Stats는 백그라운드에서 theCrag으로부터 각 로그북 루트의 공개 히스토리를 읽어 귀하의 이름이 기재된 FA 및 FFA를 표시합니다.
 
-- **Only entries naming your theCrag username** (`@yourlogin`) count. Plain-text names are ignored because they're too easy to mix up. API sync saves that login; if your logbook comes from CSV uploads, set `THECRAG_USERNAME` so the import knows which entries are yours.
-- **Your choices win.** Marks you set stay as they are, and routes you unmarked stay unmarked. **Settings → Import route data → Re-apply** can override either, using history already saved, without asking theCrag again.
-- **Gentle on theCrag.** Each route is checked **once** by default (optional periodic data refreshes are described below), at most **100 routes per run** and one request a second. A run happens after each logbook sync or CSV upload, on the background import schedule (`IMPORT_CRON`, daily by default), when the app restarts with routes still waiting (for example after an upgrade), or when you press **Check next 100 routes now**. If theCrag pushes back, the import pauses for at least a day.
-- Settings shows how many of your routes have been checked so far. With the daily sync, a few hundred routes take a few weeks; pressing the button speeds that up.
+- **귀하의 theCrag 사용자 이름**(`@yourlogin`)이 명시된 항목만 집계됩니다. 일반 텍스트 이름은 혼동하기 너무 쉽기 때문에 무시됩니다. API 동기화는 해당 로그인을 저장합니다. 로그북이 CSV 업로드를 통해 생성된 경우, 가져오기 기능이 어떤 항목이 귀하의 것인지 알 수 있도록 `THECRAG_USERNAME`을 설정하세요.
+- **귀하의 선택이 우선합니다.** 직접 설정한 표시는 그대로 유지되며, 표시를 해제한 루트는 해제된 상태로 유지됩니다. **설정 → 루트 데이터 가져오기 → 다시 적용**을 사용하면 theCrag에 다시 요청하지 않고 이미 저장된 히스토리를 사용하여 두 옵션 중 하나를 덮어쓸 수 있습니다.
+- **theCrag에 무리를 주지 않습니다.** 각 루트는 기본적으로 **한 번만** 확인되며(선택적인 주기적 데이터 새로 고침은 아래 설명 참조), 실행당 최대 **100개 루트**, 초당 하나의 요청으로 제한됩니다. 각 로그북 동기화나 CSV 업로드 후, 백그라운드 가져오기 일정(`IMPORT_CRON`, 기본값 매일)에 따라, 앱이 대기 중인 루트가 남아 있는 상태로 재시작될 때(예: 업그레이드 후), 또는 **지금 다음 100개 루트 확인**을 누를 때 실행됩니다. theCrag에서 요청을 거부하거나 제한하는 경우, 가져오기가 최소 하루 동안 일시 중지됩니다.
+- 설정에는 지금까지 확인된 루트 수가 표시됩니다. 매일 진행되는 동기화를 사용하면 수백 개의 루트를 확인하는 데 몇 주가 걸리지만, 버튼을 누르면 이 작업의 속도를 높일 수 있습니다.
 
-Only public route history is saved, never your private ascent notes. **Settings → Wipe** removes it along with your marks.
+공개 루트 히스토리만 저장되며, 개인 등반 노터는 절대로 저장되지 않습니다. **설정 → Wipe**를 사용하면 설정된 표시와 함께 삭제됩니다.
 
-## What the card shows
+## 카드가 나타내는 정보
 
-When the card includes imported FA/FFA or setter credits, its footer credits theCrag route history. This follows the saved credits, even if import is later disabled. Manual marks need no attribution label; mixed collections retain the route-history credit.
+카드에 가져온 FA/FFA 또는 세터 정보가 포함된 경우, 하단 출처 표시란에 theCrag 루트 히스토리가 출처로 명시됩니다. 이것은 나중에 가져오기 기능이 비활성화되더라도 저장된 출처 크레딧 정보를 따릅니다. 수동 표시에는 출처 라벨이 필요하지 않지만, 수동 및 자동 표시가 섞여 있는 항목에는 루트 히스토리 출처 크레딧이 유지됩니다.
 
-- **Count:** how many routes are credited as FA or FFA, from manual marks or the route data import (public route history). When you have FFAs, it also shows the FA / FFA split.
-- **Routes set:** distinct routes whose cached history lists you as route setter (`@yourlogin`). Same `@login` rule as FA import; free-text names don't count. Needs route data import (`ROUTE_DATA_IMPORT=true`) so those rows are saved locally.
-- **Community ascents (estimate):** cached ticks on routes you put up (FA/FFA marks **or** setter credits), minus your own logbook ticks recorded at the same fetch. A second tile splits out **sport / bolted** routes (Sport gear style, or any route with bolts recorded). Later owner repeats or deletions do not change the old snapshot. These are estimates of ascent totals, not unique climbers or live counters; visibility differences and an incomplete owner logbook can affect them.
-- **Community coverage:** the card shows how many credited logbook routes have paired count snapshots, out of all eligible routes. Known zero totals are displayed as zero; unavailable counts are excluded rather than treated as zero. Partial coverage is labelled explicitly. An entirely missing cache shows an unavailable message.
-- **Years:** from the year of your first FA to your latest. Each FA is dated by your **first logged send** of the route (see below).
-- **Grade range:** your easiest and hardest FA, using the route's grade (not a single pitch). Routes and boulders are listed separately, because Ewbank and V-grades can't be compared. Grades show in your route and boulder display systems.
-- **Styles:** how your FAs split across sport, trad, boulder and so on, using the route's style on theCrag.
-- **Latest:** your three most recent FAs on the dashboard card (full list via the logbook).
-- **Community by route:** top three credited routes on the dashboard (more counted below the list).
-- **Community by route:** up to eight credited routes, ranked by the community estimate. Each row shows FA, FFA and/or setter credit, a style badge (Sport/bolted, Trad, Boulder, or other known gear style from cached route info), the estimate (or Unavailable), and when that count was fetched. Count freshness is stored separately from other route-info fields, so refreshing beta or quality alone does not pretend the counter is new.
+- **수량:** 수동 표시 또는 루트 데이터 가져오기(공개 루트 히스토리)를 통해 FA 또는 FFA로 등재된 루트 수입니다. FFA 기록이 있는 경우 FA / FFA 비율도 함께 표시됩니다.
+- **세팅한 루트:** 캐시된 히스토리에 귀하가 루트 세터(`@yourlogin`)로 등재된 서로 다른 루트들입니다. FA 가져오기와 동일한 `@login` 규칙이 적용되며, 텍스트 형태의 일반 이름은 집계되지 않습니다. 해당 행들이 로컬에 저장되려면 루트 데이터 가져오기(`ROUTE_DATA_IMPORT=true`)가 필요합니다.
+- **커뮤니티 등반 횟수 (추정치):** 귀하가 개척/초등한 루트(FA/FFA 표시 **또는** 세터 기록)의 캐시된 완등 횟수에서 동일한 가져오기 시점에 기록된 귀하 자신의 로그북 완등 횟수를 뺀 값입니다. 두 번째 타일에는 **스포츠 / 볼팅된** 루트(Sport 장비 스타일 또는 볼트가 기록된 모든 루트)가 별도로 구분되어 표시됩니다. 이후 소유자의 재등이나 삭제는 이전 스냅샷을 변경하지 않습니다. 이 값들은 전체 등반 횟수의 추정치이며, 개별 등반자 수나 실시간 카운터가 아닙니다. 공개 범위 설정 차이나 불완전한 소유자 로그북의 영향을 받을 수 있습니다.
+- **커뮤니티 데이터 적용률:** 카드는 전체 대상 루트 중 횟수 스냅샷이 페어링된 등재 로그북 루트 수를 보여줍니다. 확인된 영의 합계는 영으로 표시되며, 사용할 수 없는 횟수는 영으로 처리되지 않고 집계에서 제외됩니다. 부분적 데이터 적용률은 명시적으로 라벨이 표시됩니다. 캐시가 완전히 누락된 경우 이용 불가 메시지가 표시됩니다.
+- **연도:** 첫 FA를 기록한 해부터 가장 최근 FA까지의 기간입니다. 각 FA의 날짜는 해당 루트의 **첫 번째 기록된 완등** 날짜로 지정됩니다(아래 참조).
+- **난이도 범위:** 가장 쉬운 FA 및 가장 어려운 FA(단일 피치가 아닌 루트 난이도 사용). Ewbank 난이도 체계와 V-난이도 체계는 직접 비교할 수 없으므로 루트와 볼더는 별도로 나열됩니다. 난이도는 설정된 루트 및 볼더 난이도 표시 시스템에 따라 나타납니다.
+- **스타일:** theCrag의 루트 스타일을 기준으로 스포츠, 트래드, 볼더 등으로 분류된 FA 분포입니다.
+- **최근 기록:** 대시보드 카드에 표시되는 가장 최근 FA 세 개(전체 목록은 로그북을 통해 확인).
+- **루트별 커뮤니티:** 대시보드 상위 세 개 인정 루트(목록 아래에 추가 수치 표기).
+- **루트별 커뮤니티:** 커뮤니티 추정치 순으로 순위가 매겨진 최대 여덟 개의 인정 루트. 각 행에는 FA, FFA 및/또는 세터 기록, 스타일 배지(Sport/bolted, Trad, Boulder 또는 캐시된 루트 정보의 기타 알려진 장비 스타일), 추정치(또는 이용 불가) 및 해당 횟수를 가져온 시점이 표시됩니다. 카운트 최신성은 다른 루트 정보 필드와 별도로 저장되므로 베타나 품질만 새로 고친다고 해서 카운터가 최신 상태인 것처럼 표시되지 않습니다.
 
-The card only appears for visitors once at least one FA is marked. Until then, the owner sees a short how-to instead.
+이 카드는 최소 하나의 FA가 표시된 후에만 방문자에게 나타납니다. 그전까지 소유자에게는 짧은 안내 설명이 대신 표시됩니다.
 
-Route data import must be enabled (`ROUTE_DATA_IMPORT=true`) to fill count snapshots. Community totals and owner-count snapshots come from the route API during background import (100 routes per run, pacing and back-off apply). To keep totals and other route data fresh automatically, set `ROUTE_DATA_REFRESH_DAYS` to a whole number of days from 30 through 3650 (e.g. `90` recommended, or `180` for about half a year) alongside `ROUTE_DATA_IMPORT=true`. Routes become eligible after that many days and refresh after a successful logbook sync, sharing the 100-route budget with new routes. New routes go first, then the oldest stale data; large backlogs can take multiple syncs. Unset, `0`, under 30, or over 3650 retains fetch-once behavior; **Refresh all** in Settings remains an optional manual reset. Manual marks and unmarks stay protected.
+횟수 스냅샷을 채우려면 루트 데이터 가져오기(`ROUTE_DATA_IMPORT=true`)를 활성화해야 합니다. 커뮤니티 합계 및 소유자 등반 횟수 스냅샷은 백그라운드 가져오기 중에 루트 API에서 가져옵니다(실행당 100개 루트, 요청 속도 조절 및 대기 시간 적용). 합계 및 기타 루트 데이터를 자동으로 최신 상태로 유지하려면 `ROUTE_DATA_IMPORT=true`와 함께 `ROUTE_DATA_REFRESH_DAYS`를 30에서 3650 사이의 정수 일수로 설정하세요(예: `90` 권장, 또는 약 반년을 위해 `180`). 지정된 일수가 지나면 루트가 갱신 대상이 되며 성공적인 로그북 동기화 후에 새로 고쳐집니다. 이 때 신규 루트와 함께 100개 루트 한도를 공유합니다. 새 루트가 먼저 처리된 후 가장 오래된 데이터가 처리됩니다. 대기 물량이 많은 경우 여러 번의 동기화가 걸릴 수 있습니다. 미설정, `0`, 30 미만 또는 3650 초과 설정 시 한 번만 불러오는 동작이 유지됩니다. 설정의 **모두 새로 고침**은 선택적인 수동 재설정 기능으로 남아 있습니다. 수동 표시 및 표시 해제 항목은 안전하게 보호 및 유지됩니다.
 
-In Settings, the route-history check button counts down until the next run is allowed and becomes available automatically. Runs have a one-minute minimum interval; a block or error can require a longer wait. Without JavaScript, reload Settings to update availability.
+설정에서 루트 히스토리 확인 버튼은 다음 실행이 허용될 때까지 카운트다운되며 자동으로 활성화됩니다. 실행 간격은 최소 일 분이며, 차단이나 오류가 발생하면 더 오래 기다려야 할 수 있습니다. JavaScript가 없는 경우 설정을 새로 고쳐 사용 가능 여부를 업데이트하세요.
 
-## When an FA counts, and its date
+## FA 인정 조건 및 날짜 기준
 
-A first ascent is the send, so each one is dated by your **first logged send** of the marked route. Earlier attempts and hang-dogs while you worked it don't count, and neither do later repeats. If you've only logged attempts so far, the route still appears on the card (dated by your earliest ascent), but it doesn't earn badges or a milestone until you log the send.
+초등은 완등을 의미하므로, 각 초등의 날짜는 표시된 루트의 **첫 번째 기록된 완등** 날짜로 지정됩니다. 루트를 공략하는 동안의 이전 시도나 행독 기록은 인정되지 않으며, 이후의 재등 기록도 마찬가지입니다. 지금까지 시도 기록만 기록한 경우 해당 루트가 카드에 표시되지만(가장 빠른 시도 날짜 기준), 완등을 기록할 때까지 배지나 마일스톤을 획득할 수 없습니다.
 
-## Badges and milestones
+## 배지 및 마일스톤
 
-These unlock from owner-marked FAs/FFAs (and your first send of each marked route), not from turning on private notes. The Milestones card and badge catalog use the same thresholds — not one row per route.
+이 항목들은 비공개 노트를 켜는 것이 아니라, 소유자가 표시한 FA/FFA(및 표시된 각 루트의 첫 완등)를 통해 해제됩니다. 마일스톤 카드와 배지 카탈로그는 동일한 기준값을 사용하며, 루트별로 한 행씩 표시하지 않습니다.
 
-- **First Ascent** and **First Free Ascent:** your first send of a route you marked FA, or FFA.
-- **Combined first-ascent counts** (5, 10 / Pioneer, 20, 50, 100): that many different routes marked FA or FFA.
-- **First free ascent counts** (5, 10, 20, 50, 100): FFA marks only.
-- **Style first-ascent counts** (10, 20, 50 for Sport, Trad, and Boulder): FA or FFA marks on that gear style.
-- **Route Setter**, **Route Developer** (5), **Wall Builder** (10), **Crag Architect** (25): route setter credits from cached route history, dated by the earliest setter entry that names your `@login` on each route (not by logbook sends).
-- **Shared Crag** (10), **Crowd Pleaser** (50), **Hundred Hands** (100), **Local Classic** (500): approximate community ascents on routes you put up (FA/FFA or setter), from paired count snapshots. Counts are ascents, not distinct climbers. Incomplete coverage is noted on the badge detail.
-- **Bolted Buzz** (10), **Sport Magnet** (50), **Clip Classic** (100): the same estimate restricted to Sport gear style or bolted routes.
+- **First Ascent** 및 **First Free Ascent:** FA 또는 FFA로 표시한 루트의 첫 완등.
+- **통합 초등 달성 수** (5, 10 / 개척자, 20, 50, 100): FA 또는 FFA로 표시된 서로 다른 루트의 개수입니다.
+- **첫 자유 등반 달성 수** (5, 10, 20, 50, 100): FFA 표시 전용입니다.
+- **스타일별 초등 달성 수** (스포츠, 트래드 및 볼더 대상 10, 20, 50): 해당 등반 스타일에서의 FA 또는 FFA 표시입니다.
+- **루트 세터**, **루트 개발자** (5), **벽 구축자** (10), **암장 건축가** (25): 캐시된 루트 히스토리의 루트 세터 기록으로, 각 루트에서 귀하의 `@login`이 기재된 가장 이른 세터 기록 날짜 기준입니다(로그북 완등 기준이 아님).
+- **공유된 암장** (10), **인기 루트** (50), **백 개의 손** (100), **지역 명품** (500): 귀하가 개척/세팅한 루트(FA/FFA 또는 세터)의 페어링된 카운트 스냅샷 기준 추정 커뮤니티 등반 수입니다. 횟수는 개별 등반자 수가 아닌 총 등반 횟수입니다. 불완전한 데이터 적용 범위는 배지 상세 정보에 표시됩니다.
+- **볼팅의 매력** (10), **스포츠 매그넷** (50), **클립 클래식** (100): 스포츠 장비 스타일 또는 볼팅 루트로 제한된 동일한 추정치입니다.
 
-Each threshold is dated by the first send of the route that crossed it; the detail names that unlocking route.
+각 기준값은 해당 기준을 달성한 루트의 첫 완등 날짜로 기록되며, 세부 정보에는 달성을 해제한 해당 루트 이름이 표시됩니다.
 
-Setter credits with no valid history date still count toward setter badges, but their earned date is left unknown. Community-ascent badges likewise leave the earned date unknown — the totals are cached aggregates, not an event day.
+유효한 히스토리 날짜가 없는 세터 기록도 세터 배지 달성 수에 포함되지만, 획득 날짜는 '알 수 없음'으로 표시됩니다. 커뮤니티 등반 배지 역시 획득 날짜를 알 수 없음으로 처리합니다. 총계는 집계되어 캐시된 데이터이며 특정 이벤트 발생일이 아니기 때문입니다.

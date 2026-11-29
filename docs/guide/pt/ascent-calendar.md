@@ -1,19 +1,19 @@
-# Ascent calendar
+# Calendário de ascensões
 
-The **Ascent calendar** is a year-long heatmap of days you logged climbs. Cells link to `/logbook?day=` for that date.
+O **Calendário de ascensões** é um mapa de calor anual dos dias em que registaste escaladas. As células ligam para `/logbook?day=` para essa data.
 
-## Intensity
+## Intensidade
 
-Colours scale with how many ascents you logged that day (empty → few → many), using the same green heat ramp. Attempts count toward intensity; the tooltip still separates send count.
+As cores variam de acordo com o número de ascensões que registaste nesse dia (vazio → poucas → muitas), utilizando o mesmo degradê verde. As tentativas contam para a intensidade; a tooltip continua a separar a contagem de encadeamentos.
 
-## Grade
+## Grau
 
-Each day is coloured by the **hardest successful send** that day, using the same Beginner → Elite band palette as grade chips elsewhere. Days with only attempts (no send) use a muted “attempt” fill. When one day mixes boulder and route grades, the calendar picks the higher band id — bands are not perfectly comparable across systems.
+Cada dia é colorido pelo **encadeamento mais difícil** desse dia, utilizando a mesma paleta de faixas de Iniciante → Elite que as etiquetas de grau noutros locais. Os dias apenas com tentativas (sem encadeamento) utilizam um preenchimento de “tentativa” suave. Se o mesmo dia incluir graus de boulder e de via, o calendário escolhe a faixa com o identificador mais alto. As faixas de sistemas diferentes não são diretamente comparáveis.
 
-Your Intensity / Grade preference is stored in the browser (`cs_heatmap_mode`).
+A tua preferência de Intensidade / Grau é guardada no navegador (`cs_heatmap_mode`).
 
-## Weather
+## Clima
 
-When the opt-in [weather cache](/docs/weather) has any of your climbing days, a third **Weather** mode appears. Each climbed day is coloured by the conditions at its first outdoor ascent with cached weather: snow, rain, hot (35°C+), freezing, fair (15–25°C and dry) or mild, using the same rules as the badges. Days with no cached weather (gym, no coordinates, not fetched yet) stay a muted grey. Tooltips list the high, low and rain, and a **View weather values** table under the calendar gives the same numbers as text for the selected year.
+Quando o [cache meteorológico](/docs/weather) opcional tem algum dos teus dias de escalada, aparece um terceiro modo de **Clima**. Cada dia escalado é colorido pelas condições da sua primeira ascensão outdoor com meteorologia em cache: neve, chuva, calor (35°C+), congelante, bom tempo (15–25°C e seco) ou ameno, utilizando as mesmas regras que os emblemas. Os dias sem meteorologia em cache (ginásio, sem coordenadas, ainda não obtidos) permanecem num cinzento suave. As tooltips listam as temperaturas máxima, mínima e a chuva, e uma tabela **Ver valores meteorológicos** por baixo do calendário apresenta os mesmos números em formato de texto para o ano selecionado.
 
-Calendar cells keep the logged calendar date in every browser time zone, including across daylight-saving changes. They do not convert climb days into local timestamps.
+As células do calendário mantêm a data de calendário registada em todos os fusos horários do navegador, incluindo em mudanças de horário de verão. Os dias de escalada não são convertidos em marcas temporais locais.

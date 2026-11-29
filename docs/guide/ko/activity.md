@@ -1,53 +1,38 @@
-# Activity
+# 활동
 
-The dashboard **Monthly stats** and **Yearly stats** cards summarise volume at a glance. **Activity** (`/activity`) is the detail page when you want more than the charts: a full per-month table (ascents, sends, height, style mix) and the yearly year-over-year breakdown.
+대시보드의 **월간 통계** 및 **연간 통계** 카드는 등반량을 한눈에 요약해 줍니다. **활동**(`/activity`)은 차트 이상의 상세 정보가 필요할 때 확인하는 페이지로, 월별 전체 표(등반, 완등, 고도, 스타일 비율)와 전년 대비 연간 세부 내역을 제공합니다.
 
-## What counts
+## 집계 기준
 
-- **Ascents** — every logged tick that day/month/year (attempts included).
-- **Sends** — ticks classified as sends (see [Tick types](/docs/tick-types)).
-- **Height** — metres from ascent or route height when present.
-- **Styles** — Sport / Trad / Boulder from gear style; everything else rolls into **Other** on the table.
+- **등반** — 해당 일/월/연도에 기록된 모든 틱입니다(시도 포함).
+- **완등** — 완등으로 분류된 틱입니다([틱 유형](/docs/tick-types) 참고).
+- **고도** — 등반 또는 루트 높이 정보가 있는 경우 미터 단위로 합산됩니다.
+- **스타일** — 장비 스타일에 따른 스포츠 / 트래드 / 볼더 구분이며, 그 외의 모든 스타일은 표의 **기타**로 합산됩니다.
 
-Month links open the logbook for that calendar month. Year links (on the yearly card/table) open `/logbook?year=`.
+월 링크를 클릭하면 해당 월의 로그북이 열립니다. 연도 링크(연간 카드/표)를 클릭하면 `/logbook?year=` 페이지가 열립니다.
 
-## Why a separate page
+## 별도 페이지로 분리된 이유
 
-Repeating the same two charts alone would be sidebar bloat. Activity earns its route by carrying the **monthly breakdown table** and keeping YoY deltas easy to scan — the same bar the issue set for shipping past thin cards.
+똑같은 두 차트만 반복해서 두는 것은 사이드바를 불필요하게 채울 뿐입니다. 활동 페이지는 **월별 세부 표**를 제공하고 전년 대비 증감을 쉽게 훑어볼 수 있게 함으로써, 단순한 카드 이상의 가치를 담아 별도 경로로 제공됩니다.
 
-## Streaks
+## 연속 기록
 
-The Streaks card shows current day, week and month streaks beside your all-time
-**longest** day streak (four metric tiles). The longest run’s start and end dates
-sit under the tiles. When equally long records exist, the earliest range is shown.
-A single climbing day shows one date; an empty history has no record dates.
+연속 기록 카드는 현재 일간, 주간, 월간 연속 기록과 역대 **최장** 일간 연속 기록을 보여 줍니다(지표 타일 네 개). 최장 연속 기록의 시작일과 종료일은 타일 아래에 표시됩니다. 동일한 최장 기간의 기록이 여러 개 있는 경우 가장 이른 기간이 표시됩니다.
+하루만 등반한 경우 날짜가 하나만 표시되며, 기록이 비어 있으면 기록 날짜가 표시되지 않습니다.
 
-The footer also shows your last climbing day, how many whole days have passed
-since then when the current day streak is broken, and lifetime **active days**
-(distinct climbing days). Days come from valid written ascent dates; attempts and
-sends, indoors and outdoors, count equally, and several climbs on one day count
-once. See [Badges](/docs/badges) for the 7-, 10- and 30-day milestones.
+하단에는 마지막 등반일, 현재 일간 연속 기록이 끊어진 경우 그 이후로 지난 만 일수, 그리고 누적 **활동일**(등반한 고유 날짜 수)도 표시됩니다. 활동일은 유효하게 작성된 등반 날짜를 기준으로 산정됩니다. 실내와 야외, 시도와 완등 모두 동일하게 집계되며, 하루에 여러 번 등반해도 하루로 계산됩니다. 7일, 10일, 30일 마일스톤은 [배지](/docs/badges)를 참고하세요.
 
-The current day streak ends today, or yesterday while you have not climbed today.
-Calendar-day comparisons use UTC, so the server time zone and daylight-saving
-changes cannot shift a logged day. Future-dated entries do not extend the current streak.
+현재 일간 연속 기록은 오늘을 기준으로 끝나며, 오늘 아직 등반하지 않았다면 어제까지 이어진 기록을 기준으로 합니다.
+달력 날짜 비교에는 UTC가 사용되므로 서버 시간대나 서머타임 변경으로 인해 기록된 날짜가 바뀌지 않습니다. 미래 날짜로 입력된 기록은 현재 연속 기록을 연장하지 않습니다.
 
-Current week and month streaks follow the same grace rule: count consecutive
-periods ending in the current period, or the immediately preceding one if there
-has been no climb this period yet. After a whole empty week or month, that counter
-is zero. Weeks start on Monday and calendar boundaries use UTC, including across
-ISO week 53 and the new year. Future-dated entries do not count toward these counters.
+현재 주간 및 월간 연속 기록도 동일한 유예 규칙을 따릅니다. 현재 기간을 끝으로 하는 연속 기간을 계산하되, 이번 기간에 아직 등반 기록이 없다면 직전 기간까지 이어진 연속 기록을 계산합니다. 한 주 또는 한 달 전체에 등반 기록이 없으면 해당 카운터는 영으로 돌아갑니다. 주는 월요일에 시작하며, ISO 53주차 및 연도 전환 시점을 포함해 모든 달력 경계는 UTC를 사용합니다. 미래 날짜로 입력된 기록은 이 카운터에 포함되지 않습니다.
 
-## Recent activities
+## 최근 활동
 
-The dashboard lists the newest **climbing day** first. Within each day, the most
-recently **logged** ascent comes first, using the provider’s log creation timestamp.
-The displayed date remains the climbing date: logging an older climb today does
-not move it above climbs from a later climbing day. Logging order is a proxy for
-climbing order when you enter climbs in sequence, not a recorded ascent time.
+대시보드에는 가장 최근의 **등반일**이 먼저 표시됩니다. 같은 날 내에서는 제공업체의 로그 생성 타임스탬프를 기준으로 가장 최근에 **기록된** 등반이 먼저 나옵니다.
+표시되는 날짜는 실제 등반일로 유지되므로, 오늘 과거의 등반을 기록하더라도 더 최근 날짜의 등반 위로 올라가지 않습니다. 기록 순서는 등반을 순서대로 입력할 때 등반 순서를 가늠하는 기준일 뿐, 실제 등반 시각이 기록된 것은 아닙니다.
 
-Entries with missing or invalid log times follow timed entries on the same day.
-Equal or unavailable log times use the stored ascent ID, newest first, to keep the
-order stable. Edit/sync timestamps are not used as log creation times.
+로그 시간이 누락되었거나 유효하지 않은 항목은 같은 날의 시간 정보가 있는 항목 뒤에 표시됩니다.
+로그 시간이 같거나 사용할 수 없는 경우에는 일관된 순서를 유지하기 위해 저장된 등반 ID를 기준으로 최신순으로 정렬합니다. 수정 또는 동기화 타임스탬프는 로그 생성 시간으로 사용되지 않습니다.
 
-Recent activities also show the same climb-style badges as the logbook: route discipline, a different recorded ascent protection style when applicable, and explicit solo variants such as Lead solo or Top-rope solo. Missing partners never imply a solo.
+최근 활동에는 로그북과 동일한 등반 스타일 배지가 표시됩니다. 여기에는 루트 종목, 해당되는 경우 루트와 다른 기록된 등반 확보 방식, 그리고 리드 솔로 또는 톱로프 솔로와 같은 명시적 솔로 유형이 포함됩니다. 파트너 정보가 비어 있다고 해서 솔로 등반으로 간주되지는 않습니다.

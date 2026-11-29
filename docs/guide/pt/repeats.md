@@ -1,43 +1,43 @@
-# Repeats vs new routes
+# Repetições vs novas vias
 
-The **Repeats vs new routes** card shows how much of your climbing goes to routes you've logged before, compared with routes that are new to you. It sits after **Route popularity** by default (half width), and Customize dashboard can move it.
+O cartão **Repetições vs novas vias** mostra quanto da tua escalada é dedicada a vias que já registaste anteriormente, em comparação com vias que são novas para ti. Por predefinição, situa-se após a **Popularidade das vias** (meia largura), e a opção Personalizar painel pode movê-lo.
 
-## What counts
+## O que conta
 
-Every logged ascent counts, sends and attempts alike, as long as it has a valid calendar date and a provider route ID.
+Cada ascensão registada conta, tanto encadeamentos como tentativas, desde que tenha uma data de calendário válida e um ID de via do fornecedor.
 
-- A **first visit** is any ascent on the first day you logged that route. An attempt and a send on that same first day are both first visits.
-- A **repeat** is any ascent on a later day on the same route.
+- Uma **primeira visita** é qualquer ascensão no primeiro dia em que registaste essa via. Uma tentativa e um encadeamento nesse mesmo primeiro dia são ambos considerados primeiras visitas.
+- Uma **repetição** é qualquer ascensão num dia posterior na mesma via.
 
-Routes are matched by their theCrag route ID, never by name, so two different routes called "Arete" stay separate. Days are the written climbing dates in your logbook, without any time-zone shift.
+As vias são correspondidas pelo seu ID de via do theCrag, nunca pelo nome, pelo que duas vias diferentes chamadas "Arete" permanecem separadas. Os dias são as datas de escalada inscritas no teu livro de registos, sem qualquer ajuste de fuso horário.
 
-## Filters
+## Filtros
 
-- **All time** or **Last 12 months**. The short range is the 365 days ending today. Whether an ascent is a repeat always depends on your whole history, so a route you first climbed three years ago counts as a repeat this year.
-- **All**, **Sport**, **Trad**, or **Boulder**. These match the logbook style filters (climbed style **or** route style). Top-rope and other styles appear only under **All**.
+- **Todo o tempo** ou **Últimos 12 meses**. O intervalo curto são os 365 dias que terminam hoje. O facto de uma ascensão ser uma repetição depende sempre de todo o teu histórico, pelo que uma via que escalaste pela primeira vez há três anos conta como uma repetição este ano.
+- **Tudo**, **Desportiva**, **Tradicional** ou **Boulder**. Estes correspondem aos filtros de estilo do livro de registos (estilo escalado **ou** estilo da via). Top-rope e outros estilos aparecem apenas em **Tudo**.
 
-Your choices are saved in this browser (`cs_repeats_range`, `cs_repeats_style`).
+As tuas escolhas são guardadas neste navegador (`cs_repeats_range`, `cs_repeats_style`).
 
-## Labels
+## Rótulos
 
-Once the current view has at least 20 ascents, the card adds a short, descriptive label:
+Assim que a visualização atual tiver pelo menos 20 ascensões, o cartão adiciona um rótulo curto e descritivo:
 
-| Label              | Rule                                     |
-| ------------------ | ---------------------------------------- |
-| **Explorer**       | At least 75% of ascents are first visits |
-| **Repeat climber** | At least 50% of ascents are repeats      |
-| **A bit of both**  | Anything in between                      |
+| Rótulo                      | Regra                                              |
+| --------------------------- | -------------------------------------------------- |
+| **Explorador**              | Pelo menos 75% das ascensões são primeiras visitas |
+| **Escalador de repetições** | Pelo menos 50% das ascensões são repetições        |
+| **Um pouco de ambos**       | Qualquer valor intermédio                          |
 
-The thresholds use exact shares; the percentages on the card are rounded. Neither style is better than the other: projecting, training laps, and favourite circuits all show up as repeats.
+Os limiares utilizam quotas exatas; as percentagens no cartão são arredondadas. Nenhum estilo é melhor do que o outro: projetos, voltas de treino e circuitos favoritos aparecem todos como repetições.
 
-## Most repeated
+## Mais repetidas
 
-Up to five routes you came back to most in the current view, ranked by the number of different days you climbed them, then by ascents, then by the most recent day. Each one links to its logbook entries.
+Até cinco vias às quais voltaste mais na visualização atual, classificadas pelo número de dias diferentes em que as escalaste, depois por ascensões e, por fim, pelo dia mais recente. Cada uma liga às suas entradas no livro de registos.
 
-## When it shows
+## Quando aparece
 
-The card stays hidden until you have at least 20 dated ascents with a route ID.
+O cartão permanece oculto até teres pelo menos 20 ascensões datadas com um ID de via.
 
-## Related badges
+## Distintivos relacionados
 
-**Explorer**, **Wanderer**, **Route Collector**, **Guidebook Explorer**, **Old Faithful**, and **Home Turf** use the same first-visit and repeat rules. See [Badges](/docs/badges).
+**Explorer**, **Wanderer**, **Route Collector**, **Guidebook Explorer**, **Old Faithful** e **Home Turf** utilizam as mesmas regras de primeira visita e repetição. Consulta [Distintivos](/docs/badges).

@@ -1,36 +1,35 @@
-# Rock types
+# 암석 유형
 
-theCrag stores geology on many routes as a structured **Rock type** tag (for example Granite or Sandstone). Crag Stats reads that tag from the synced logbook / route cache — it never scrapes pages or guesses rock from the crag name.
+theCrag은 많은 루트의 지질 정보를 구조화된 **암석 유형** 태그(예: 화강암 또는 사암)로 저장합니다. Crag Stats는 동기화된 로그북 / 루트 캐시에서 해당 태그를 읽어오며, 페이지를 스크래핑하거나 암장 이름으로 암석을 추측하지 않습니다.
 
-## Rock types card
+## 암석 유형 카드
 
-The dashboard **Rock types** card counts ascents whose route has a Rock type tag and shows each name’s share. The dominant type can show a short geology blurb. Each name links to the logbook filtered with `?rock=`.
+대시보드의 **암석 유형** 카드는 암석 유형 태그가 지정된 루트의 등반 수를 집계하고 각 암석 이름의 비중을 보여줍니다. 가장 비중이 높은 암석 유형에는 간단한 지질 관련 설명이 표시될 수 있습니다. 각 암석 이름은 `?rock=`으로 필터링된 로그북으로 링크됩니다.
 
-Routes without a Rock type tag are left out of the chart, so the percentages describe tagged climbs only.
+암석 유형 태그가 없는 루트는 차트에서 제외되므로 백분율은 태그가 지정된 등반에 대해서만 설명합니다.
 
-## Rock & performance card
+## 암석 및 성과 카드
 
-Once **20 or more** climbing days include at least one send or attempt on a Rock-type-tagged route, the **Rock & performance** card compares how those climbs went by rock. Before that it shows how many tagged days you have so far. The card stays hidden while no tagged send or attempt exists, and can be moved or hidden from Settings → Dashboard.
+암석 유형 태그가 지정된 루트에서의 완등이나 시도가 포함된 등반 일이 **20일 이상**이 되면, **암석 및 성과** 카드에서 암석별 등반 성과를 비교합니다. 그 전까지는 지금까지 태그가 지정된 등반 일이 며칠인지 보여줍니다. 태그가 지정된 완등이나 시도가 없는 동안에는 카드가 숨겨진 상태로 유지되며, 설정 → 대시보드에서 위치를 이동하거나 숨길 수 있습니다.
 
-**What is counted.** Sends and attempts (the same tick classification as everywhere else) on routes with a Rock type tag. Untagged climbs are reported only as coverage (“N more … have no rock type tag”).
+**집계 대상.** 암석 유형 태그가 있는 루트에서의 완등 및 시도(다른 곳과 동일한 틱 분류 기준). 태그가 없는 등반은 커버리지로만 보고됩니다(“N개 더… 에 암질 태그가 없음”).
 
-**Measures** (same ideas as [Weather & performance](/docs/weather)):
+**측정 지표**([날씨 및 성과](/docs/weather)와 동일한 개념):
 
-- **Send rate:** sends as a share of sends and attempts on that rock.
-- **Near-limit:** the share of graded sends within 2 grades (1 V-grade on the V-scale) of your hardest send of the **same style and grade scale** in the 365 days before that day. V-scale and route grades are never mixed.
-- **Onsight/flash:** onsights and flashes as a share of sends on that rock.
+- **완등률:** 해당 암석에서의 완등 및 시도 대비 완등의 비중.
+- **한계 기량 근접:** 해당 일자 이전 365일 동안 **동일한 스타일 및 난이도 체계**에서 달성한 최고 완등 난이도와 2단계(V-스케일에서는 1개 V-난이도) 이내인 난이도 유효 완등의 비중. V-스케일과 루트 난이도는 절대 혼용되지 않습니다.
+- **온사이트/플래시:** 해당 암석에서의 완등 대비 온사이트 및 플래시의 비중.
 
-**Reading it honestly.**
+**솔직하게 해석하기.**
 
-- A rock needs at least **10** ascents (for that measure’s denominator) over at least **3** days before it shows a rate.
-- **Higher** / **Lower** uses the same cluster-robust test as weather performance: each rock-and-day group is one unit, so one big session cannot invent a pattern alone.
-- Crag choice, travel and projects confound rock type. Treat differences as correlation, not cause.
-- When you have many distinct rock names, the least frequent fold into **Other** (no logbook link). Named bands link to `/logbook?rock=…` with the same case-insensitive match as the Rock types card.
+- 암질별 비율은 최소 **3**일에 걸쳐 등반을 최소 **10**회(해당 지표의 분모에 포함되는 기록) 기록한 경우에 표시됩니다.
+- **높음** / **낮음**은 날씨 성과와 동일한 군집 강건 검정을 사용합니다. 각 암석-날짜 그룹이 하나의 단위가 되므로, 한 번의 대형 세션이 단독으로 패턴을 왜곡할 수 없습니다.
+- 암장 선택, 여행 및 프로젝트 루트 등은 암석 유형 분석에 혼란 변수로 작용할 수 있습니다. 차이점을 인과 관계가 아닌 상관관계로 해석하세요.
+- 서로 다른 암석 이름이 많은 경우, 빈도가 가장 낮은 암석들은 **기타**(로그북 링크 없음) 항목으로 묶입니다. 이름이 지정된 밴드는 암석 유형 카드와 동일하게 대소문자를 구분하지 않는 일치 조건으로 `/logbook?rock=…`에 링크됩니다.
 
-Viewing the card never triggers a provider request, and private notes are never used.
+카드를 조회해도 제공자 요청이 발생하지 않으며, 비공개 메모는 절대로 사용되지 않습니다.
 
-The near-limit reference includes your same-style, same-scale sends even when
-those reference routes have no rock tag. It uses the hardest climbed-pitch grade
-when available, includes the 365th prior day, and excludes all sends on the day
-being compared. Rock and weather performance share this reference calculation;
-weather additionally restricts its reference sends to outdoor climbs.
+한계 기량 근접 기준에는 해당 참조 루트에 암석 태그가 없더라도
+동일한 스타일과 난이도 체계에서 달성한 완등이 포함됩니다. 가능한 경우 등반한 피치 중 가장 높은 난이도를 사용하며,
+이전 365일째 되는 날을 포함하고 비교 대상이 되는 당일의 모든 완등은 제외합니다. 암석 성과와 날씨 성과는 이 기준 계산방식을 공유하며,
+날씨 성과는 추가로 참조 완등을 야외 등반으로 제한합니다.
