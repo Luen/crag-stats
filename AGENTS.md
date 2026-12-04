@@ -1,5 +1,7 @@
 # AGENTS.md — Crag Stats
 
+- theCrag route and area imports parse JSON error labels before classifying HTML challenges. Permission and quota refusals can arrive as HTTP 400 and must honour `Retry-After` and the block back-off. Verify route or area access separately from logbook access.
+
 - Share images resolve the same locale as the UI, and `/share` pins that locale in every copied SVG URL. Embed responses vary on `Accept-Language` and `Cookie`; pass the locale to both analytics and SVG rendering. Keep translated copy XML-escaped, retain provider route names and grade notation, and check German SVG text bounds in both themes (`e2e/share.spec.ts`).
 
 - AI top-up progress must use `/files/{fileId}/languages/progress`, matching the `fileIds` submitted for pre-translation. Project-wide totals include guides and retained duplicate branches; using them makes a completed UI catalogue retry unrelated work and rotate through unused models.
