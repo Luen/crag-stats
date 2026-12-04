@@ -25,6 +25,8 @@ const tmp = mkdtempSync(join(tmpdir(), 'crag-migrate-'));
 afterAll(() => rmSync(tmp, { recursive: true, force: true }));
 
 const NOW = '2024-01-01T00:00:00.000Z';
+const ROUTE_IMPORT_RETRY = '2024-01-01T02:00:00.000Z';
+const SAFE_ROUTE_IMPORT_ERROR = 'theCrag route API 400 (insufficient-api-permissions)';
 
 /** What an older release left behind: its migrations applied, recorded, plus data. */
 function oldDatabase(path: string, applied: string[]) {
@@ -77,6 +79,16 @@ function oldDatabase(path: string, applied: string[]) {
 		db.prepare(
 			`INSERT INTO first_ascents (provider, route_external_id, kind, created_at) VALUES ('thecrag', 'r1', 'FFA', ?)`
 		).run(NOW);
+	}
+	if (applied.includes('0011_route_history_fetch_once.sql')) {
+		const lastError = applied.includes('0023_clear_legacy_route_import_errors.sql')
+			? SAFE_ROUTE_IMPORT_ERROR
+			: 'theCrag route API 400: {"apiKey":"synthetic-secret"';
+		db.prepare(
+			`INSERT INTO route_history_import_state
+			 (provider, status, last_run_at, last_fetched, last_marked, last_error, consecutive_failures, next_allowed_at, updated_at)
+			 VALUES ('thecrag', 'error', ?, 3, 1, ?, 2, ?, ?)`
+		).run(NOW, lastError, ROUTE_IMPORT_RETRY, NOW);
 	}
 	if (applied.includes('0012_route_info.sql')) {
 		db.prepare('UPDATE routes SET ascent_count = 7').run();
@@ -202,6 +214,24 @@ describe('migrations survive skipped releases', () => {
 						ascent_count: 7,
 						ascent_count_own: k >= FILES.indexOf('0013_route_ascent_snapshot.sql') + 1 ? 2 : null,
 						ascent_count_fetched_at: null
+					});
+				}
+				if (k >= FILES.indexOf('0011_route_history_fetch_once.sql') + 1) {
+					expect(
+						db.prepare("SELECT * FROM route_history_import_state WHERE provider = 'thecrag'").get()
+					).toEqual({
+						provider: 'thecrag',
+						status: 'error',
+						last_run_at: NOW,
+						last_fetched: 3,
+						last_marked: 1,
+						last_error:
+							k >= FILES.indexOf('0023_clear_legacy_route_import_errors.sql') + 1
+								? SAFE_ROUTE_IMPORT_ERROR
+								: null,
+						consecutive_failures: 2,
+						next_allowed_at: ROUTE_IMPORT_RETRY,
+						updated_at: NOW
 					});
 				}
 				// 0021 drops the cookie store left by the removed automatic CSV download.
