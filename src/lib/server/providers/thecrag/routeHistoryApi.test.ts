@@ -91,12 +91,42 @@ describe('readRouteResponse', () => {
 			errorLabel: 'invalid-api-key'
 		});
 		expect(() => readRouteResponse({ status: 400, text }, apiKey)).toThrow(
-			/^theCrag route API 400 \(invalid-api-key\)$/
+			/^theCrag route API 400 \(invalid-api-key\): theCrag rejected the API key\./
 		);
+		expect(() => readRouteResponse({ status: 400, text }, apiKey)).not.toThrow(apiKey);
 		expect(() => readRouteResponse({ status: 500, text: 'oops' })).toThrow(
 			/^theCrag route API 500$/
 		);
 	});
+
+	it.each([
+		[400, 'insufficient-api-permissions', 'denied route or area API access'],
+		[403, 'insufficient-api-permissions', 'denied route or area API access'],
+		[400, 'api-quota-exceeded', 'limited route API usage']
+	])(
+		'reports the reason for a JSON HTTP %s refusal and honours Retry-After',
+		(status, label, advice) => {
+			const apiKey = 'synthetic-secret';
+			const response = {
+				status,
+				headers: { 'retry-after': '120' },
+				text: JSON.stringify({
+					apiKey,
+					errorLabel: label,
+					error: `Private upstream response mentioning Cloudflare and ${apiKey}`
+				})
+			};
+			expect.assertions(4);
+			try {
+				readRouteResponse(response, apiKey);
+			} catch (error) {
+				expect(error).toBeInstanceOf(RouteHistoryBlockedError);
+				expect(error).toMatchObject({ retryAfterSeconds: 120 });
+				expect(String(error)).toContain(`(${label}): theCrag ${advice}`);
+				expect(String(error)).not.toMatch(/synthetic-secret|Private upstream/);
+			}
+		}
+	);
 
 	it('filters errors in successful HTTP responses, including labels that echo the key', () => {
 		const apiKey = 'synthetic-secret';

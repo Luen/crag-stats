@@ -269,30 +269,43 @@ function looksLikeChallengePage(text: string): boolean {
 	);
 }
 
-function routeApiError(message: string, body: unknown, apiKey: string): Error {
+function routeApiError(
+	message: string,
+	body: unknown,
+	apiKey: string,
+	status?: number,
+	retryAfter: number | null = null
+): Error {
 	const label = safeErrorLabel(body, apiKey);
-	return new Error(label ? `${message} (${label})` : message);
+	const summary = label ? `${message} (${label})` : message;
+	if (
+		status === 429 ||
+		(label && /(?:^|-)(?:quota|usage-limit|token-budget|rate-limit|throttled)(?:-|$)/.test(label))
+	) {
+		return new RouteHistoryBlockedError(
+			`${summary}: theCrag limited route API usage. Check the usage shown in theCrag’s API Keys settings and wait for the limit to reset.`,
+			retryAfter
+		);
+	}
+	if (label === 'insufficient-api-permissions') {
+		return new RouteHistoryBlockedError(
+			`${summary}: theCrag denied route or area API access. Ask theCrag whether your key has access to these endpoints.`,
+			retryAfter
+		);
+	}
+	const advice =
+		status === 401 || label === 'invalid-api-key' || label === 'missing-api-key'
+			? ': theCrag rejected the API key. Check that the configured key is active and restart Crag Stats after replacing it.'
+			: '';
+	if (status === 403 || status === 503) {
+		return new RouteHistoryBlockedError(`${summary}${advice}`, retryAfter);
+	}
+	return new Error(`${summary}${advice}`);
 }
 
 /** Interpret one response: blocks and throttling become RouteHistoryBlockedError. */
 export function readRouteResponse(res: ImpersResponse, apiKey = ''): RouteWithHistory[] {
 	const retryAfter = parseRetryAfter(header(res, 'retry-after'));
-	const challenge = looksLikeChallengePage(res.text);
-	// Any 403, plus 429/503, plus other 4xx/5xx that look like CF/HTML — long block backoff.
-	// A bare 403 without the usual challenge copy still means "go away", not a 1 h soft error.
-	if (
-		res.status === 429 ||
-		res.status === 503 ||
-		res.status === 403 ||
-		(res.status >= 400 && challenge)
-	) {
-		throw new RouteHistoryBlockedError(
-			res.status === 429
-				? 'theCrag asked us to slow down (429).'
-				: `theCrag/Cloudflare refused the route API request (${res.status}).`,
-			retryAfter
-		);
-	}
 	const failed = res.status < 200 || res.status >= 300;
 	let json: unknown;
 	try {
@@ -301,11 +314,20 @@ export function readRouteResponse(res: ImpersResponse, apiKey = ''): RouteWithHi
 		if (!failed) {
 			// A successful HTTP response with a non-JSON page is usually a challenge.
 			throw new RouteHistoryBlockedError(
-				'Route API returned a non-JSON page (likely a challenge).'
+				'Route API returned a non-JSON page (likely a challenge).',
+				retryAfter
+			);
+		}
+		if (res.status >= 400 && res.status !== 429 && looksLikeChallengePage(res.text)) {
+			throw new RouteHistoryBlockedError(
+				`theCrag/Cloudflare refused the route API request (${res.status}).`,
+				retryAfter
 			);
 		}
 	}
-	if (failed) throw routeApiError(`theCrag route API ${res.status}`, json, apiKey);
+	if (failed) {
+		throw routeApiError(`theCrag route API ${res.status}`, json, apiKey, res.status, retryAfter);
+	}
 	return parseRoutePayload(json, apiKey);
 }
 

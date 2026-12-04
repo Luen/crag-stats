@@ -12,7 +12,7 @@ Set `ROUTE_DATA_REFRESH_DAYS` to a whole number of days from 30 through 3650 (~1
 
 ## Household / shared supporter key
 
-Route history uses `THECRAG_API_KEY` against `/api/route/ids`. That key is a **supporter** credential. Free accounts do not get a personal logbook/route API key in the browser: a HAR of a logged-in free climber browsing route pages shows no `key=` / supporter API token on `/api/route/ids` (only unrelated map-tile `apiServer.key` scaffolding and cookie-auth HTML/API lookups). So an unpaid partner cannot “use their own route key” for this import.
+Route history uses `THECRAG_API_KEY` against `/api/route/ids`. theCrag documents supporter personal keys for [logbook read access](https://www.thecrag.com/en/article/logbookreadapi). Route and area API access can depend on the credential. If the importer reports `insufficient-api-permissions`, check route and area access with theCrag. Browsing public route pages or completing a logbook sync only verifies access to those separate surfaces.
 
 Set `CSV_INGEST_TOKEN` to accept CSV uploads from a companion sender. That token is also what makes CSV the logbook source: `getTheCragSyncConfiguration().configured` is then false, so no scheduled, boot-time, worker, or `/api/sync` pull runs — the CSV rows are never pruned — and `upsertProfile` never replaces the climber with the key holder. `THECRAG_API_KEY` is still used by `routeHistoryApi` / area lookups.
 
@@ -40,16 +40,16 @@ A read-only live verification confirmed area endpoint access and an area geometr
 
 API request reference: [theCrag API](https://www.thecrag.com/en/article/api) documents area/node ID access and `show=location`. No authenticated upstream calls are made in automated tests.
 
-| Rule                                              | Constant / table                                                                          |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Fetch once by default; optional 30/90-day refresh | `route_history_fetches` (`ok` or `missing`)                                               |
-| At most 100 routes per run                        | `ROUTES_PER_RUN`, sent as 10 requests of 10 (`BATCH_SIZE`)                                |
-| ≥ 1.1 s between any two requests, across runs     | `MIN_REQUEST_GAP_MS` (in-process `lastRequestAt`)                                         |
-| ≥ 1 minute between runs                           | `MIN_RUN_INTERVAL_MS`                                                                     |
-| One `impers` session per run                      | `openRouteHistoryClient()`, closed in `finally`                                           |
-| Stop at the first error, no retries               | the run ends; nothing is retried in a loop                                                |
-| Block: any 403, 429, 503, or HTML/CF error body   | `RouteHistoryBlockedError`: back off 24 h, doubling to 7 days, and at least `Retry-After` |
-| Other errors / `impers` unavailable               | back off 1 h (unavailable: flat 24 h), doubling to 24 h                                   |
+| Rule                                                                          | Constant / table                                                                          |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Fetch once by default; optional 30/90-day refresh                             | `route_history_fetches` (`ok` or `missing`)                                               |
+| At most 100 routes per run                                                    | `ROUTES_PER_RUN`, sent as 10 requests of 10 (`BATCH_SIZE`)                                |
+| ≥ 1.1 s between any two requests, across runs                                 | `MIN_REQUEST_GAP_MS` (in-process `lastRequestAt`)                                         |
+| ≥ 1 minute between runs                                                       | `MIN_RUN_INTERVAL_MS`                                                                     |
+| One `impers` session per run                                                  | `openRouteHistoryClient()`, closed in `finally`                                           |
+| Stop at the first error, no retries                                           | the run ends; nothing is retried in a loop                                                |
+| Block: 403, 429, 503, HTML/CF error body, or JSON permission or quota refusal | `RouteHistoryBlockedError`: back off 24 h, doubling to 7 days, and at least `Retry-After` |
+| Other errors / `impers` unavailable                                           | back off 1 h (unavailable: flat 24 h), doubling to 24 h                                   |
 
 Pacing (`running`, `lastRequestAt`) is **process-local**. The usual Docker deploy is one `app` container; don't run multiple Node processes against the same DB without a DB-backed lease.
 
