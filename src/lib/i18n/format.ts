@@ -3,6 +3,14 @@ import de from './locales/de.json' with { type: 'json' };
 import fr from './locales/fr.json' with { type: 'json' };
 import es from './locales/es.json' with { type: 'json' };
 import it from './locales/it.json' with { type: 'json' };
+import nl from './locales/nl.json' with { type: 'json' };
+import hu from './locales/hu.json' with { type: 'json' };
+import pt from './locales/pt.json' with { type: 'json' };
+import zh from './locales/zh.json' with { type: 'json' };
+import ja from './locales/ja.json' with { type: 'json' };
+import ko from './locales/ko.json' with { type: 'json' };
+import pl from './locales/pl.json' with { type: 'json' };
+import sv from './locales/sv.json' with { type: 'json' };
 import { intlLocale, type SupportedLocale } from './types';
 
 export const LOCALES: Record<SupportedLocale, Record<string, unknown>> = {
@@ -10,7 +18,15 @@ export const LOCALES: Record<SupportedLocale, Record<string, unknown>> = {
 	de,
 	fr,
 	es,
-	it
+	it,
+	nl,
+	hu,
+	pt,
+	zh,
+	ja,
+	ko,
+	pl,
+	sv
 };
 
 type NestedKeyOf<ObjectType extends object> = {
@@ -70,7 +86,7 @@ function parsePluralBranches(branchesStr: string): Record<string, string> {
 
 function selectPluralCategory(locale: SupportedLocale, count: number): string {
 	try {
-		return new Intl.PluralRules(locale).select(count);
+		return new Intl.PluralRules(intlLocale(locale)).select(count);
 	} catch {
 		return count === 1 ? 'one' : 'other';
 	}

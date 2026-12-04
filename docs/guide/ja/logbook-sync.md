@@ -21,10 +21,7 @@ Settings の CSV は Crag Stats から出力されるものであり、theCrag �
 更新済みとして表示されます。スキップされた実行やエラーは独自のメッセージを表示し、成功サマリーは表示しません。
 
 手動 CSV アップロードでも処理済み/新規/更新済みの件数が表示されますが、ファイルに含まれていないエントリーが削除されることは
-ありません。 Route data and weather enrichment are separate background
-imports: when enabled, they start after every successful sync or CSV upload
-(including uploads to `POST /api/logbook/csv`), and are not included in these
-logbook counts. サマリーは完了した
+ありません。ルートデータと天気データは別々にバックグラウンドで取り込まれます。有効にすると、同期やCSVのアップロード（`POST /api/logbook/csv` 経由のアップロードを含む）が成功するたびに開始されます。これらの処理は登攀ログの件数には含まれません。サマリーは完了した
 ボタンアクションの内容を示すものであり、永続的な同期履歴ではありません。
 
 ## API 同期
@@ -57,7 +54,7 @@ Settings に失敗が表示され、最後に成功した同期の日時が保�
 - ネットワークから読み取り可能な場所、共有フォルダ、Nextcloud や Dropbox の共有、新しいエクスポートをアップロードする小型コンテナなどにエクスポートファイルを保存している場合、Crag Stats は代わりに HTTP 経由でそれを受け取ることができます。
 - `THECRAG_USERNAME`: あなたの theCrag ユーザー名。FA/FFA 履歴を照合するために使用されます（CSV エクスポートには含まれません）。
 
-設定はこれで以上です。三つの値のみで、モード切り替えはありません。 `CSV_INGEST_TOKEN` が設定されていない場合、`THECRAG_API_KEY` がログブックを同期し、ルートデータも同じキーを共有します。 Background route and weather imports start after each successful sync or CSV upload, and also follow `IMPORT_CRON` (daily by default) rather than the logbook schedule, so a weekly or monthly `SYNC_CRON` still gets route data daily. Settings → **Import route data** で進捗が表示され、手動で実行を開始できます。
+設定はこれで以上です。三つの値のみで、モード切り替えはありません。 `CSV_INGEST_TOKEN` が設定されていない場合、`THECRAG_API_KEY` がログブックを同期し、ルートデータも同じキーを共有します。ルートデータと天気データのバックグラウンド取り込みは、同期やCSVのアップロードが成功するたびに開始されます。定期実行には登攀ログのスケジュールではなく `IMPORT_CRON`（デフォルトは毎日）を使うため、`SYNC_CRON` が週次や月次でもルートデータは毎日取得されます。 Settings → **Import route data** で進捗が表示され、手動で実行を開始できます。
 
 ## 別のコンテナからの CSV アップロード
 

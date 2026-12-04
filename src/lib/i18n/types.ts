@@ -1,23 +1,22 @@
-export const SUPPORTED_LOCALES = ['en', 'de', 'fr', 'es', 'it'] as const;
-export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
-
-/**
- * Locales the UI actually offers.
- *
- * A locale is *supported* once its catalogue exists and is validated by `i18n.test.ts`; it is
- * *enabled* once that catalogue is translated well enough to ship. Catalogues for the rest stay
- * compiled (and stay validated against English for orphan keys), and Crowdin keeps translating
- * them, so enabling one later only requires updating this list.
- *
- * English, German, French, and Spanish are enabled. Missing translations fall back to English
- * while Crowdin completes the remaining French copy (see docs/dev/TRANSLATIONS.md).
- */
-export const ENABLED_LOCALES = [
+export const SUPPORTED_LOCALES = [
 	'en',
 	'de',
 	'fr',
-	'es'
-] as const satisfies readonly SupportedLocale[];
+	'es',
+	'it',
+	'nl',
+	'hu',
+	'pt',
+	'zh',
+	'ja',
+	'ko',
+	'pl',
+	'sv'
+] as const;
+export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
+
+/** Locales available in the header, Settings, and locale negotiation. */
+export const ENABLED_LOCALES = SUPPORTED_LOCALES;
 export type EnabledLocale = (typeof ENABLED_LOCALES)[number];
 
 export const DEFAULT_LOCALE: SupportedLocale = 'en';
@@ -34,14 +33,22 @@ export const LOCALE_METADATA: Record<SupportedLocale, LocaleMetadata> = {
 	de: { code: 'de', name: 'German', nativeName: 'Deutsch', flag: '🇩🇪' },
 	fr: { code: 'fr', name: 'French', nativeName: 'Français', flag: '🇫🇷' },
 	es: { code: 'es', name: 'Spanish', nativeName: 'Español', flag: '🇪🇸' },
-	it: { code: 'it', name: 'Italian', nativeName: 'Italiano', flag: '🇮🇹' }
+	it: { code: 'it', name: 'Italian', nativeName: 'Italiano', flag: '🇮🇹' },
+	nl: { code: 'nl', name: 'Dutch (Belgium)', nativeName: 'Nederlands (België)', flag: '🇧🇪' },
+	hu: { code: 'hu', name: 'Hungarian', nativeName: 'Magyar', flag: '🇭🇺' },
+	pt: { code: 'pt', name: 'Portuguese (Portugal)', nativeName: 'Português (Portugal)', flag: '🇵🇹' },
+	zh: { code: 'zh', name: 'Chinese (Simplified)', nativeName: '简体中文', flag: '🇨🇳' },
+	ja: { code: 'ja', name: 'Japanese', nativeName: '日本語', flag: '🇯🇵' },
+	ko: { code: 'ko', name: 'Korean', nativeName: '한국어', flag: '🇰🇷' },
+	pl: { code: 'pl', name: 'Polish', nativeName: 'Polski', flag: '🇵🇱' },
+	sv: { code: 'sv', name: 'Swedish', nativeName: 'Svenska', flag: '🇸🇪' }
 };
 
 export function isSupportedLocale(value: unknown): value is SupportedLocale {
 	return typeof value === 'string' && SUPPORTED_LOCALES.includes(value as SupportedLocale);
 }
 
-/** True for a locale the UI offers today. Disabled locales resolve to `DEFAULT_LOCALE`. */
+/** True for a locale offered in the UI. */
 export function isEnabledLocale(value: unknown): value is EnabledLocale {
 	return typeof value === 'string' && (ENABLED_LOCALES as readonly string[]).includes(value);
 }
@@ -68,12 +75,17 @@ export function normalizeLocale(tag: string | null | undefined): SupportedLocale
 	return matchSupportedLocale(tag) ?? DEFAULT_LOCALE;
 }
 
-/**
- * BCP 47 tag for `Intl` number/date formatting. The `en` catalogue is Australian English, so
- * English keeps the `en-AU` conventions the app always used instead of `en-US`.
- */
+const INTL_TAGS: Partial<Record<SupportedLocale, string>> = {
+	en: 'en-AU',
+	es: 'es-ES',
+	nl: 'nl-BE',
+	pt: 'pt-PT',
+	zh: 'zh-Hans'
+};
+
+/** BCP 47 tag for the catalogue's number, date, and plural conventions. */
 export function intlLocale(locale: SupportedLocale): string {
-	return locale === 'en' ? 'en-AU' : locale;
+	return INTL_TAGS[locale] ?? locale;
 }
 
 /**
@@ -132,9 +144,7 @@ export type ResolveLocaleInput = {
  * 5. DISPLAY_LOCALE environment variable (fallback if browser language is unsupported)
  * 6. DEFAULT_LOCALE ('en')
  *
- * Only `ENABLED_LOCALES` are ever returned: a stale `cs_locale=it` cookie, an old
- * `app_settings.locale` row, or an Italian browser header all fall through to the next source rather
- * than serving a catalogue that is still being translated.
+ * Unavailable languages fall through to the next preference source.
  */
 export function resolveLocale(input: ResolveLocaleInput): SupportedLocale {
 	return (

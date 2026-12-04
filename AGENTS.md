@@ -4,9 +4,15 @@
 
 - AI top-up progress must use `/files/{fileId}/languages/progress`, matching the `fileIds` submitted for pre-translation. Project-wide totals include guides and retained duplicate branches; using them makes a completed UI catalogue retry unrelated work and rotate through unused models.
 
+- If explicitly completing a retained Crowdin catalogue, reuse translations from the primary catalogue only when both the key and source text match. Import only untranslated entries. Save the import job ID, wait for file-level coverage, and review QA for the retained file separately.
+
 - Crowdin pre-translation jobs can finish with every string skipped (`languages[].skipped.ai_error`). Check file-scoped coverage and the report. Its `files` list also includes directory roll-ups, so sum only submitted file IDs. File-level counts can lag a finished Markdown job by several minutes. Recheck coverage before reporting a shortfall. Use AI request logs to distinguish minute limits, daily quota, and high-demand 503s. Keep raw provider errors out of logs.
 
 - Korean QA: Crowdin flags standard digit-plus-`월` month labels and dates when the Australian English source spells out the month. Verify each value against the source and approve the exact reviewed translation in Crowdin to clear a false positive. Keep the number check active. Validate proposed edits with `/translations/validate-qa-checks` and verify the selected translation in the export.
+
+- Simplified Chinese QA: Crowdin can flag a numbered Markdown heading's standalone `1.` token or a numeric month such as `12 月`. Preserve heading numbering and verify dates against the source before approving the reviewed translation to clear the flag.
+
+- Hungarian QA: preserve standard lowercase month abbreviations such as `ápr.`, Hungarian quotation marks, and theCrag brand casing. Verify them against the source and approve the exact reviewed suggestion when punctuation or case warnings are false positives.
 
 - Crowdin's `pt-PT` target can still receive Brazilian Portuguese from an AI model. Review fallback output for European Portuguese wording, especially Settings labels, metric units, and protected syntax in guides.
 

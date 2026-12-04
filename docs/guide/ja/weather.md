@@ -4,7 +4,7 @@ Crag Statsは、ルートの座標がある登攀について**日次の屋外�
 
 ## オプトイン
 
-デフォルトではオフです。サーバーの所有者が`.env`内で`WEATHER_IMPORT=true`を設定して再起動します。 After each successful logbook sync or CSV upload, on the background import schedule (`IMPORT_CRON`, daily by default), and from **Settings → Import weather**, Crag Stats fetches up to **50** missing outdoor days per run from [Open-Meteo](https://open-meteo.com/)'s historical weather API, oldest climb days first, with at least **1.1 seconds** between requests. 設定からのアクションはその実行をバックグラウンドで開始するため、ページがバッチ全体の完了を待つことはありません。「ワイプ」を実行するとキャッシュが消去されます。
+デフォルトではオフです。サーバーの所有者が`.env`内で`WEATHER_IMPORT=true`を設定して再起動します。登攀ログの同期やCSVのアップロードが成功するたびに、またバックグラウンドのインポートスケジュール（`IMPORT_CRON`、デフォルトは毎日）や **設定 → 天気のインポート** から実行すると、Crag Stats は [Open-Meteo](https://open-meteo.com/) の過去の天気APIから、データがない屋外登攀日の天気を1回につき最大 **50** 日分取得します。最も古い登攀日から順に、リクエストの間隔を **1.1 秒** 以上空けて取得します。設定からのアクションはその実行をバックグラウンドで開始するため、ページがバッチ全体の完了を待つことはありません。「ワイプ」を実行するとキャッシュが消去されます。
 
 Open-Meteoの無料の非商用ティアは、個人用のセルフホストインストールを想定しています。規約と有料オプションを確認せずに、商用のマルチテナントサービスでこれを有効にしないでください。
 

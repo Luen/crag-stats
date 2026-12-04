@@ -23,10 +23,7 @@ Niezmieniony wykaz przejść pokazuje zatem zero dodanych/usuniętych elementów
 przejść. Pominięte uruchomienia i błędy wyświetlają własne komunikaty, a nie podsumowanie sukcesu.
 
 Ręczne przesłania plików CSV również pokazują liczby przetworzonych/nowych/odświeżonych pozycji, ale nigdy nie usuwają
-brakujących wpisów. Route data and weather enrichment are separate background
-imports: when enabled, they start after every successful sync or CSV upload
-(including uploads to `POST /api/logbook/csv`), and are not included in these
-logbook counts. Podsumowanie opisuje wykonaną
+brakujących wpisów. Dane o drogach i dane pogodowe są importowane osobno w tle: po włączeniu importy uruchamiają się po każdej udanej synchronizacji lub przesłaniu pliku CSV (także przez `POST /api/logbook/csv`) i nie są uwzględniane w tych licznikach dziennika. Podsumowanie opisuje wykonaną
 akcję przycisku; nie stanowi ono trwałej historii synchronizacji.
 
 ## Synchronizacja przez API
@@ -59,7 +56,7 @@ Możesz prowadzić wykaz przejść na podstawie plików CSV i nadal korzystać z
 - `THECRAG_API_KEY`: Twój klucz odczytu wykazu przejść wspierającego, używany teraz wyłącznie do pobierania danych dróg oraz wyszukiwania lokalizacji rejonów/sektorów.
 - `THECRAG_USERNAME`: Twoja nazwa użytkownika w theCrag, dzięki czemu historia FA/FFA będzie dopasowana do Ciebie (pliki eksportu CSV jej nie zawierają).
 
-To cała konfiguracja: trzy wartości, bez przełączania trybów. Bez `CSV_INGEST_TOKEN` parametr `THECRAG_API_KEY` synchronizuje wykaz przejść, a dane dróg korzystają z tego samego klucza. Background route and weather imports start after each successful sync or CSV upload, and also follow `IMPORT_CRON` (daily by default) rather than the logbook schedule, so a weekly or monthly `SYNC_CRON` still gets route data daily. Ustawienia → **Importuj dane dróg** pokazuje postęp i pozwala ręcznie uruchomić ten proces.
+To cała konfiguracja: trzy wartości, bez przełączania trybów. Bez `CSV_INGEST_TOKEN` parametr `THECRAG_API_KEY` synchronizuje wykaz przejść, a dane dróg korzystają z tego samego klucza. Importy danych o drogach i pogodzie w tle uruchamiają się po każdej udanej synchronizacji lub przesłaniu pliku CSV. Działają też zgodnie z `IMPORT_CRON` (domyślnie codziennie), niezależnie od harmonogramu dziennika, więc dane o drogach są pobierane codziennie nawet przy tygodniowym lub miesięcznym `SYNC_CRON`. Ustawienia → **Importuj dane dróg** pokazuje postęp i pozwala ręcznie uruchomić ten proces.
 
 ## Przesyłanie pliku CSV z innego kontenera
 

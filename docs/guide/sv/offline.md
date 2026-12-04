@@ -1,0 +1,23 @@
+# Offlineläge
+
+Om du installerar PWA-appen medan du är ansluten, eller öppnar en installerad app, laddas en offlinekopia ned automatiskt. I en vanlig webbläsarflik öppnar du **Offlinekopia** i sidfoten och väljer **Ladda ned eller uppdatera kopia**. Den här webbläsaren sparar en skrivskyddad sammanfattning av översiktspanelen (bestigningar, lyckade bestigningar och klättrade meter) och upp till de senaste 5 000 loggboksraderna. Sökningen fungerar inom de nedladdade raderna. Sidan anger hur många rader som laddades ned; den laddar inte ned alla diagram på översiktspanelen eller andra app-sidor.
+
+Efter nedladdningen kan den installerade PWA-appen öppnas igen utan internet eller åtkomst till din hemmaserver. Om du öppnar en sida när servern inte är tillgänglig tas du till offline-visaren. Du kan också bokmärka `/offline`. Navigeringen i en app som är öppen för tillfället kan visa ett anslutningsfel; använd dess fotlänk för **Offlinekopia**. Synkronisering, Inställningar, redigering, theCrag-länkar och andra sidor kräver en anslutning. Det finns ingen offlineredigerare för loggboken.
+
+Visaren anger den sparade tiden i UTC och visar alltid att det är en ögonblicksbild. Den installerade appen kontrollerar vid start, återanslutning och när den återgår till förgrunden, samt en gång i minuten när den är synlig. Nedladdningar uppdateras när de är minst en timme gamla; misslyckade automatiska försök väntar i minst fem minuter innan de försöker igen. En ny installation laddar ned omedelbart när den ansluts. Om nätverket är tillgängligt men din hemmaserver inte går att nå behålls den senaste användbara kopian. Offline-visaren uppdaterar också en befintlig kopia när den öppnas eller återansluts.
+
+Där det stöds och tillåts av din webbläsare begär den installerade appen dagliga bakgrundsuppdateringar, även när den är stängd. Webbläsaren avgör när dessa körs baserat på anslutning, batteri och appanvändning; de garanteras inte. Webbläsare utan periodisk bakgrundssynkronisering uppdateras medan den installerade appen är öppen. Låt appen vara ansluten tillräckligt länge för sin första nedladdning innan du går offline.
+
+## Integritet och lagring
+
+Att installera appen aktiverar lokala nedladdningar, så installera eller ladda endast ned på en enhet där du känner dig bekväm med att ha en lokal kopia av offentligt synliga lednamn, datum, grader och kamrater. Privata anteckningar, rå leverantörsdata, inloggningsuppgifter och svar från Inställningar inkluderas aldrig. Vanliga appsidor och deras serverdatasvar sparas aldrig av offline-workern.
+
+Lösenordsskydd för hela appen (`APP_PASSWORD` plus `AUTH_SCOPE=all`) inaktiverar datanedladdningar, även för inloggade ägare. Den tomma offline-visaren förblir tillgänglig. Detta förhindrar att autentiserade loggbokssidor sparas som skulle kunna kringgå inloggningen. Med en extern åtkomstproxy förblir en nedladdning i webbläsaren en lokal kopia: det är ditt ansvar att rensa den innan du delar enheten.
+
+Välj **Rensa offlinekopia** för att ta bort nedladdad data och pausa automatiska nedladdningar, inklusive efter att appen startats om eller uppdaterats. **Ladda ned eller uppdatera kopia** återupptar dem. Utloggning och appändringar som rensning av Inställningar tar också bort den här webbläsarens nedladdning och pausar automatiska nedladdningar, inklusive pågående nedladdningar och andra öppna visarflikar. Andra webbläsare får information om en rensning, ändrad anteckningssynlighet/gradinställningar eller skydd för hela appen nästa gång de når servern. En server kan inte återkalla en kopia på en frånkopplad enhet omedelbart.
+
+Nedladdningar upphör att gälla efter sju dagar (och tas bort när de öppnas/kontrolleras). Nedladdningen är begränsad till 10 MB. Appuppdateringar tar bort kopior sparade av äldre worker-byggen; den installerade appen laddar ned en ersättning när den är ansluten om inte automatiska nedladdningar är pausade. Din webbläsare kan rensa lagringsutrymmet tidigare, särskilt i privat surfläge eller vid brist på lagringsutrymme. Om du rensar webbläsarens webbplatsdata tas alla offline-resurser och pausinställningen också bort.
+
+## Installation och support
+
+Service workers kräver HTTPS eller localhost. En vanlig HTTP LAN-adress kan inte använda offlineläge; konfigurera HTTPS för installationer på mobil/hemnätverk. Lagring måste tillåtas av din webbläsare. Vissa webbläsare, inklusive appar på iOS-hemskärmen, visar bara installationen när den installerade appen öppnas för första gången; öppna den medan du är ansluten för att förbereda dess kopia. Offlineläge fungerar i en webbläsarflik som stöds liksom i en installerad PWA.
