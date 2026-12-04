@@ -8,6 +8,7 @@
  * never retries. Prefer negotiating proper route API access with theCrag.
  */
 import { theCragRouteUrl } from '#lib/thecragUrls';
+import { safeErrorLabel } from './api';
 import { normalizeHistoryEntries, type RouteHistoryEntry } from './routeHistoryParse';
 
 const ROUTE_IDS = 'https://www.thecrag.com/api/route/ids';
@@ -230,13 +231,11 @@ export function parseRouteInfoFields(
 	return Object.keys(info).length ? info : undefined;
 }
 
-export function parseRoutePayload(json: unknown): RouteWithHistory[] {
+export function parseRoutePayload(json: unknown, apiKey = ''): RouteWithHistory[] {
 	if (!json || typeof json !== 'object') return [];
 	const root = json as { data?: unknown; error?: unknown; errorLabel?: unknown };
 	if (root.error || root.errorLabel) {
-		throw new Error(
-			String(root.error ?? root.errorLabel ?? 'theCrag route API error').slice(0, 300)
-		);
+		throw routeApiError('theCrag route API error', root, apiKey);
 	}
 	const data = root.data;
 	const list: unknown[] = Array.isArray(data)
@@ -270,8 +269,13 @@ function looksLikeChallengePage(text: string): boolean {
 	);
 }
 
+function routeApiError(message: string, body: unknown, apiKey: string): Error {
+	const label = safeErrorLabel(body, apiKey);
+	return new Error(label ? `${message} (${label})` : message);
+}
+
 /** Interpret one response: blocks and throttling become RouteHistoryBlockedError. */
-export function readRouteResponse(res: ImpersResponse): RouteWithHistory[] {
+export function readRouteResponse(res: ImpersResponse, apiKey = ''): RouteWithHistory[] {
 	const retryAfter = parseRetryAfter(header(res, 'retry-after'));
 	const challenge = looksLikeChallengePage(res.text);
 	// Any 403, plus 429/503, plus other 4xx/5xx that look like CF/HTML — long block backoff.
@@ -289,19 +293,20 @@ export function readRouteResponse(res: ImpersResponse): RouteWithHistory[] {
 			retryAfter
 		);
 	}
-	if (res.status < 200 || res.status >= 300) {
-		throw new Error(
-			`theCrag route API ${res.status}: ${res.text.replace(/\s+/g, ' ').slice(0, 200)}`
-		);
-	}
+	const failed = res.status < 200 || res.status >= 300;
 	let json: unknown;
 	try {
 		json = JSON.parse(res.text);
 	} catch {
-		// A 200 with HTML is a challenge page in disguise: treat as a block, not a parse bug.
-		throw new RouteHistoryBlockedError('Route API returned a non-JSON page (likely a challenge).');
+		if (!failed) {
+			// A successful HTTP response with a non-JSON page is usually a challenge.
+			throw new RouteHistoryBlockedError(
+				'Route API returned a non-JSON page (likely a challenge).'
+			);
+		}
 	}
-	return parseRoutePayload(json);
+	if (failed) throw routeApiError(`theCrag route API ${res.status}`, json, apiKey);
+	return parseRoutePayload(json, apiKey);
 }
 
 /** Open the run's single impers session. */
@@ -324,6 +329,19 @@ export async function openRouteHistoryClient(apiKey: string): Promise<RouteHisto
 		);
 	}
 
+	async function fetchDetails(url: URL): Promise<RouteWithHistory[]> {
+		let res: ImpersResponse;
+		try {
+			res = await session.get(url.toString(), {
+				headers: { Accept: 'application/json', 'X-CData-Key': `key=${apiKey}` },
+				timeout: 45
+			});
+		} catch {
+			throw new Error('Could not reach theCrag route API.');
+		}
+		return readRouteResponse(res, apiKey);
+	}
+
 	return {
 		async fetchAreas(areaIds) {
 			const ids = [...new Set(areaIds)].filter((id) => /^[1-9]\d*$/.test(id));
@@ -331,11 +349,7 @@ export async function openRouteHistoryClient(apiKey: string): Promise<RouteHisto
 			const url = new URL('https://www.thecrag.com/api/area/ids');
 			url.searchParams.set('id', ids.join(','));
 			url.searchParams.set('show', 'info,location');
-			const res = await session.get(url.toString(), {
-				headers: { Accept: 'application/json', 'X-CData-Key': `key=${apiKey}` },
-				timeout: 45
-			});
-			return readRouteResponse(res);
+			return fetchDetails(url);
 		},
 		async fetchRoutes(routeIds) {
 			const ids = [...new Set(routeIds.map(String).filter(Boolean))];
@@ -343,11 +357,7 @@ export async function openRouteHistoryClient(apiKey: string): Promise<RouteHisto
 			const url = new URL(ROUTE_IDS);
 			url.searchParams.set('id', ids.join(','));
 			url.searchParams.set('show', 'info,ancestors');
-			const res = await session.get(url.toString(), {
-				headers: { Accept: 'application/json', 'X-CData-Key': `key=${apiKey}` },
-				timeout: 45
-			});
-			return readRouteResponse(res);
+			return fetchDetails(url);
 		},
 		async close() {
 			await session.close().catch(() => undefined);
