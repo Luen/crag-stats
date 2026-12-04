@@ -117,7 +117,7 @@ Cursor/`maxEpoch` is still stored for diagnostics; it is **not** used to skip a 
 
 API sync errors must use fixed messages, never upstream response text or transport error details (these can echo API keys). `apiErrorAdvice` names invalid keys, missing logbook access, and usage limits; the only upstream text allowed through is `safeErrorLabel` (lowercase hyphenated `errorLabel` code, ≤60 chars, never containing the key). A failed page keeps earlier upserts but never prunes or advances the successful-sync timestamp; the next scheduled/manual run starts at page 1. `data:0011` removes legacy saved API error bodies on upgrade; existing external logs still need owner cleanup/key rotation.
 
-Route and area imports also use fixed error messages and `safeErrorLabel` with the request key. Keep raw response bodies and transport errors out of import state and startup logs.
+Route and area imports also use fixed error messages and `safeErrorLabel` with the request key. Keep raw response bodies and transport errors out of import state and startup logs. Migration 0023 clears previously saved route and area import errors while preserving run counts and retry times.
 
 ### Automatic CSV mode was removed
 
