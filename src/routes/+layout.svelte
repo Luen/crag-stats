@@ -635,6 +635,10 @@
 		right: 0;
 		z-index: 60;
 		min-width: 10.5rem;
+		max-block-size: calc(100vh - var(--header-h) - 0.5rem);
+		max-block-size: calc(100dvh - var(--header-h) - 0.5rem);
+		overflow-y: auto;
+		overscroll-behavior-y: contain;
 		margin: 0;
 		padding: 0.3rem;
 		display: grid;

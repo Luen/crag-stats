@@ -8,7 +8,7 @@ This document details the architecture, API quirks, quota rotation strategies, a
 
 ## 1. High-Level Architecture
 
-Use GitHub Actions as the only translation PR producer. The separate Crowdin GitHub integration was removed after it created a duplicate `main` source branch and PR. The retained duplicate catalogue has context and QA corrections, but is not an additional sync source. `export_languages` in `crowdin.yml` limits downloads to the registered German, French, Spanish, and Italian catalogues plus the languages being prepared: Japanese, Korean, Polish, Portuguese (`pt-PT`), and Simplified Chinese.
+Use GitHub Actions as the only translation PR producer. The separate Crowdin GitHub integration was removed after it created a duplicate `main` source branch and PR. The retained duplicate catalogue has context and QA corrections, but is not an additional sync source. `export_languages` in `crowdin.yml` lists the target catalogues and guides to download.
 
 ```
 GitHub Repository (main)

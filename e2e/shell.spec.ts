@@ -1,3 +1,4 @@
+import { ENABLED_LOCALES, LOCALE_METADATA } from '../src/lib/i18n/types';
 import { expect, test } from '@playwright/test';
 import { DOC_PAGES } from '../src/lib/docs';
 import { expectAxeClean } from './axe';
@@ -72,12 +73,12 @@ test.describe('app shell', () => {
 		await trigger.click();
 		const menu = page.getByRole('menu');
 		await expect(menu).toBeVisible();
-		// Every enabled locale is one interaction away (#494); Italian remains disabled.
-		await expect(menu.getByRole('menuitemradio')).toHaveCount(4);
-		await expect(menu.getByRole('menuitemradio', { name: 'Deutsch', exact: true })).toBeVisible();
-		await expect(menu.getByRole('menuitemradio', { name: 'Français', exact: true })).toBeVisible();
-		await expect(menu.getByRole('menuitemradio', { name: 'Español', exact: true })).toBeVisible();
-		await expect(menu.getByRole('menuitemradio', { name: 'Italiano', exact: true })).toHaveCount(0);
+		await expect(menu.getByRole('menuitemradio')).toHaveCount(ENABLED_LOCALES.length);
+		for (const locale of ENABLED_LOCALES) {
+			await expect(
+				menu.getByRole('menuitemradio', { name: LOCALE_METADATA[locale].nativeName, exact: true })
+			).toBeVisible();
+		}
 		await expect(menu.getByRole('menuitemradio', { name: 'English', exact: true })).toHaveAttribute(
 			'aria-checked',
 			'true'
@@ -107,20 +108,19 @@ test.describe('app shell', () => {
 		await expect(page.locator('html')).toHaveAttribute('lang', 'de');
 		await expect(page.locator('#side-nav').getByRole('link', { name: 'Übersicht' })).toBeVisible();
 
-		for (const locale of ['fr', 'es']) {
+		for (const locale of ENABLED_LOCALES.filter((locale) => locale !== 'en' && locale !== 'de')) {
 			await page.goto(`/?locale=${locale}`);
 			await expect(page.locator('html')).toHaveAttribute('lang', locale);
 			await page.reload();
 			await expect(page.locator('html')).toHaveAttribute('lang', locale);
 			await page.goto('/settings');
-			await expect(page.locator('select[name="locale"] option[value="fr"]')).toHaveCount(1);
-			await expect(page.locator('select[name="locale"] option[value="es"]')).toHaveCount(1);
+			await expect(page.locator(`select[name="locale"] option[value="${locale}"]`)).toHaveCount(1);
 		}
 
-		// Reset to English, then confirm Italian remains unavailable.
+		// Reset to English, then confirm an unavailable language falls back to English.
 		await page.goto('/?locale=en');
 		await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-		await page.goto('/?locale=it');
+		await page.goto('/?locale=da');
 		await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 		await expect(page.locator('#side-nav').getByRole('link', { name: 'Dashboard' })).toBeVisible();
 
@@ -128,6 +128,25 @@ test.describe('app shell', () => {
 		await page.goto('/');
 		await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 		await expect(page.locator('#side-nav').getByRole('link', { name: 'Dashboard' })).toBeVisible();
+	});
+
+	test('the language menu scrolls to the last option on a short screen', async ({ page }) => {
+		await page.setViewportSize({ width: 568, height: 320 });
+		await page.goto('/');
+		await page.locator('.top-actions .locale').click();
+		const menu = page.getByRole('menu');
+		await expect(menu).toBeInViewport({ ratio: 1 });
+
+		const lastLocale = ENABLED_LOCALES[ENABLED_LOCALES.length - 1];
+		const lastOption = menu.getByRole('menuitemradio', {
+			name: LOCALE_METADATA[lastLocale].nativeName,
+			exact: true
+		});
+		await page.keyboard.press('End');
+		await expect(lastOption).toBeFocused();
+		await expect(lastOption).toBeInViewport({ ratio: 1 });
+		await page.keyboard.press('Enter');
+		await expect(page.locator('html')).toHaveAttribute('lang', lastLocale);
 	});
 
 	test('German pages render translated headings without unresolved message syntax', async ({

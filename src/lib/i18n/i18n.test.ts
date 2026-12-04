@@ -7,6 +7,7 @@ import {
 	ENABLED_LOCALES,
 	LOCALE_METADATA,
 	SUPPORTED_LOCALES,
+	intlLocale,
 	isEnabledLocale,
 	isSupportedLocale,
 	matchAcceptLanguage,
@@ -105,47 +106,55 @@ function lookupKey(catalog: Record<string, unknown>, key: string): unknown {
 }
 
 describe('i18n locales and types', () => {
-	it('defines supported locales including en, de, fr, es, and it', () => {
-		expect(SUPPORTED_LOCALES).toEqual(['en', 'de', 'fr', 'es', 'it']);
+	it('ships the registered catalogues and enables them for the UI', () => {
+		expect(SUPPORTED_LOCALES).toEqual([
+			'en',
+			'de',
+			'fr',
+			'es',
+			'it',
+			'nl',
+			'hu',
+			'pt',
+			'zh',
+			'ja',
+			'ko',
+			'pl',
+			'sv'
+		]);
 		expect(DEFAULT_LOCALE).toBe('en');
-	});
-
-	it('enables a subset of the supported locales while the rest are still translating', () => {
-		// Italian remains compiled and validated without being offered yet.
-		expect(ENABLED_LOCALES).toEqual(['en', 'de', 'fr', 'es']);
+		expect(ENABLED_LOCALES).toEqual(SUPPORTED_LOCALES);
 		for (const locale of ENABLED_LOCALES) {
-			expect(SUPPORTED_LOCALES).toContain(locale);
 			expect(isEnabledLocale(locale)).toBe(true);
 			expect(isSupportedLocale(locale)).toBe(true);
+			expect(Object.keys(LOCALES[locale]).length).toBeGreaterThan(0);
 		}
-		expect(isEnabledLocale('it')).toBe(false);
-		expect(isSupportedLocale('it')).toBe(true);
 		expect(isEnabledLocale(null)).toBe(false);
 	});
 
-	it('never resolves to a locale that is not enabled', () => {
-		// A stale cs_locale=it cookie, an old app_settings row, or an Italian browser header all
-		// fall through to the next source instead of serving a half-translated catalogue.
-		expect(resolveLocale({ query: 'it' })).toBe('en');
-		expect(resolveLocale({ cookie: 'it' })).toBe('en');
-		expect(resolveLocale({ stored: 'it' })).toBe('en');
-		expect(resolveLocale({ acceptLanguage: 'it-IT,it;q=0.9' })).toBe('en');
-		expect(resolveLocale({ displayLocale: 'it-IT' })).toBe('en');
-		// An enabled locale still wins, and a disabled query does not shadow a lower-priority one.
-		expect(resolveLocale({ query: 'de' })).toBe('de');
-		expect(resolveLocale({ query: 'it', stored: 'de' })).toBe('de');
-		expect(resolveLocale({ acceptLanguage: 'it;q=0.9, de;q=0.8' })).toBe('de');
+	it('skips unavailable languages when resolving preferences', () => {
+		expect(resolveLocale({ query: 'da' })).toBe('en');
+		expect(resolveLocale({ cookie: 'da' })).toBe('en');
+		expect(resolveLocale({ stored: 'da' })).toBe('en');
+		expect(resolveLocale({ acceptLanguage: 'da-DK,da;q=0.9' })).toBe('en');
+		expect(resolveLocale({ displayLocale: 'da-DK' })).toBe('en');
+		expect(resolveLocale({ query: 'da', stored: 'de' })).toBe('de');
+		expect(resolveLocale({ acceptLanguage: 'da;q=0.9, de;q=0.8' })).toBe('de');
 	});
 
-	it.each(['fr', 'es'] as const)(
-		'resolves %s through every language preference source',
-		(locale) => {
-			for (const source of ['query', 'cookie', 'stored', 'acceptLanguage', 'displayLocale']) {
-				expect(resolveLocale({ [source]: locale })).toBe(locale);
-			}
-			expect(resolveLocale({ acceptLanguage: `${locale}-CA,en;q=0.8` })).toBe(locale);
+	it('uses the regional conventions of the translated catalogues', () => {
+		expect(intlLocale('nl')).toBe('nl-BE');
+		expect(intlLocale('pt')).toBe('pt-PT');
+		expect(intlLocale('zh')).toBe('zh-Hans');
+		expect(intlLocale('en')).toBe('en-AU');
+	});
+
+	it.each(ENABLED_LOCALES)('resolves %s through every language preference source', (locale) => {
+		for (const source of ['query', 'cookie', 'stored', 'acceptLanguage', 'displayLocale']) {
+			expect(resolveLocale({ [source]: locale })).toBe(locale);
 		}
-	);
+		expect(resolveLocale({ acceptLanguage: `${locale}-CA,en;q=0.8` })).toBe(locale);
+	});
 
 	it('validates supported locales with isSupportedLocale', () => {
 		expect(isSupportedLocale('en')).toBe(true);
@@ -164,7 +173,7 @@ describe('i18n locales and types', () => {
 		expect(matchSupportedLocale('de-DE')).toBe('de');
 		expect(matchSupportedLocale('de;q=0.9')).toBe('de');
 		expect(matchSupportedLocale('fr_FR')).toBe('fr');
-		expect(matchSupportedLocale('zh-CN')).toBeNull();
+		expect(matchSupportedLocale('zh-CN')).toBe('zh');
 		expect(matchSupportedLocale(null)).toBeNull();
 		expect(matchSupportedLocale(undefined)).toBeNull();
 	});
@@ -176,23 +185,21 @@ describe('i18n locales and types', () => {
 		expect(normalizeLocale('fr_FR')).toBe('fr');
 		expect(normalizeLocale('es-ES')).toBe('es');
 		expect(normalizeLocale('it-IT')).toBe('it');
-		expect(normalizeLocale('zh-CN')).toBe('en');
+		expect(normalizeLocale('zh-CN')).toBe('zh');
 		expect(normalizeLocale(null)).toBe('en');
 		expect(normalizeLocale(undefined)).toBe('en');
 	});
 
 	it('parses Accept-Language headers with quality weights and unsupported prefixes', () => {
 		expect(matchAcceptLanguage('de;q=0.9')).toBe('de');
-		expect(matchAcceptLanguage('nl-NL, de-DE;q=0.9, en;q=0.8')).toBe('de');
+		expect(matchAcceptLanguage('nl-BE, de-DE;q=0.9, en;q=0.8')).toBe('nl');
 		expect(matchAcceptLanguage('fr;q=0.7, it-IT;q=0.9, es;q=0.8')).toBe('it');
 		expect(matchAcceptLanguage('en-US, de;q=0.9')).toBe('en');
-		expect(matchAcceptLanguage('zh-CN, ja;q=0.9')).toBeNull();
+		expect(matchAcceptLanguage('zh-CN, ja;q=0.9')).toBe('zh');
 		expect(matchAcceptLanguage(null)).toBeNull();
 	});
 
 	it('resolves locale across the full priority hierarchy', () => {
-		// Enabled locales only: `de` is the one translated target, so the ordering is proved with
-		// it against English rather than with a catalogue that is still being translated.
 		// 1. Query wins over cookie and stored
 		expect(
 			resolveLocale({
@@ -244,7 +251,7 @@ describe('i18n locales and types', () => {
 				cookie: undefined,
 				stored: '',
 				displayLocale: 'de-CH',
-				acceptLanguage: 'zh-CN, ja;q=0.9'
+				acceptLanguage: 'da-DK, fi;q=0.9'
 			})
 		).toBe('de');
 

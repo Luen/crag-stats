@@ -20,22 +20,13 @@ Climbing is a global sport, but initial localisation focuses on communities with
 | `es` | Spanish  | Español     | World-class sport climbing destinations (Siurana, Margalef, Chulilla, Rodellar); Spain and Latin America       |
 | `it` | Italian  | Italiano    | Iconic European climbing hubs (Arco, Dolomites, Sardinia, Finale Ligure, Val di Mello)                         |
 
-**Next wave target languages configured in Crowdin:**
-
-- Korean (`ko`): High gym density and growing outdoor crags (Seoraksan, Bukhansan, and Insubong).
-- Portuguese (`pt-PT` / `pt-BR`): Portugal (Sintra, Cascais, and Arrábida) and Brazil (Rio de Janeiro and Serra do Cipó).
-- Simplified Chinese (`zh-CN`): Vibrant climbing communities across Yangshuo, Getu, and Liming.
-- Japanese (`ja`): Historic climbing hubs and world-class bouldering (Mizugaki, Ogawayama, and Mitake).
-- Polish (`pl`): Rich climbing and alpine heritage (Jura Krakowsko-Częstochowska, High Tatras, and Sokoliki).
+The app also offers Belgian Dutch (`nl`), Hungarian (`hu`), European Portuguese (`pt`), Simplified Chinese (`zh`), Japanese (`ja`), Korean (`ko`), Polish (`pl`), and Swedish (`sv`, exported from Crowdin's `sv-SE`).
 
 ### Adding a locale
 
-A locale is _supported_ once its catalogue exists, and _enabled_ once it is translated well enough to ship. English, German, French, and Spanish are enabled. The owner approved French at approximately 94% completion: missing or empty UI messages fall back to English, and untranslated guide passages retain English. Italian keeps its catalogue and validation but stays out of the header menu, the Settings picker, and locale resolution. Translation review is AI-assisted, not native-speaker sign-off.
-
-1. Finish the target in Crowdin first. Run `crowdin-pretranslate.yml` for one language to top up `en.json`, then run a separate Crowdin pre-translation pass for its guides. Korean and European Portuguese (`pt-PT`) cover the full UI catalogue and all 30 guides in Crowdin and are awaiting app registration. Japanese, Polish, and Simplified Chinese have complete UI catalogues and are also awaiting rollout. Belgian Dutch (`nl-BE`), Hungarian (`hu`), and Swedish (`sv-SE`) are queued in that order. Check AI Studio usage before manually starting a queued target. The workflow checks that the existing targets and earlier queued targets have complete UI and guide translations. Add each target to `export_languages` in `crowdin.yml` when its rollout starts so sync downloads its catalogue and guides. The sync already exports `ja`, `ko`, `pl`, `pt-PT`, and `zh-CN` (`pt-PT` writes `pt.json`, and `zh-CN` writes `zh.json`).
-2. Add the language id to `ENABLED_LOCALES` in `src/lib/i18n/types.ts`. If the catalogue is new, add it to `SUPPORTED_LOCALES`, `LOCALE_METADATA`, and the `LOCALES` map in `format.ts` too.
-3. Nothing else needs touching: the header menu, the Settings picker, `?locale=`, the `cs_locale` cookie, and `Accept-Language` all read `ENABLED_LOCALES`.
-4. Run `pnpm test` and `pnpm test:e2e` — `i18n.test.ts` asserts the enabled subset, and `e2e/shell.spec.ts` asserts the menu lists exactly the enabled locales and that a disabled one stays unreachable.
+1. Finish the target in Crowdin. Run `crowdin-pretranslate.yml` to top up the UI catalogue, then translate the guides in Crowdin. Check AI Studio usage before starting a queued target. Add the target to `export_languages` in `crowdin.yml` when translation starts so GitHub Actions can sync it.
+2. After reviewing the catalogue and guides, register the two-letter code in `SUPPORTED_LOCALES` and `LOCALE_METADATA` in `src/lib/i18n/types.ts`. Import the catalogue in `src/lib/i18n/format.ts` and set the regional tag in `intlLocale` when needed.
+3. Run `pnpm test` and `pnpm test:e2e` to verify the catalogue, header menu, and Settings picker. Missing UI messages and guide files fall back to Australian English.
 
 **Regional variants collide.** `crowdin.yml` writes `%two_letters_code%.json`, so adding `pt-BR` beside `pt-PT` would have both targets overwrite `pt.json`. Before the first such pair, switch the `translation:` pattern to `%locale%.json` and rename the committed catalogues (`es.json` → `es-ES.json`, and so on), updating the imports in `src/lib/i18n/format.ts`.
 
