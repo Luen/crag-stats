@@ -82,10 +82,26 @@ describe('readRouteResponse', () => {
 		).not.toBeNull();
 	});
 
-	it('reports other failures as plain errors', () => {
-		expect(() => readRouteResponse({ status: 500, text: 'oops' })).toThrow('theCrag route API 500');
-		expect(() => readRouteResponse(ok({ error: 'insufficient access' }))).toThrow(
-			'insufficient access'
+	it('reports HTTP errors without exposing the upstream response body', () => {
+		const apiKey = 'synthetic-secret';
+		const text = JSON.stringify({
+			apiKey,
+			args: 'id=123,456',
+			error: `Rejected ${apiKey}`,
+			errorLabel: 'invalid-api-key'
+		});
+		expect(() => readRouteResponse({ status: 400, text }, apiKey)).toThrow(
+			/^theCrag route API 400 \(invalid-api-key\)$/
+		);
+		expect(() => readRouteResponse({ status: 500, text: 'oops' })).toThrow(
+			/^theCrag route API 500$/
+		);
+	});
+
+	it('filters errors in successful HTTP responses, including labels that echo the key', () => {
+		const apiKey = 'synthetic-secret';
+		expect(() => readRouteResponse(ok({ error: apiKey, errorLabel: apiKey }), apiKey)).toThrow(
+			/^theCrag route API error$/
 		);
 	});
 });

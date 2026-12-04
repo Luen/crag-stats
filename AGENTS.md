@@ -111,6 +111,8 @@ Cursor/`maxEpoch` is still stored for diagnostics; it is **not** used to skip a 
 
 API sync errors must use fixed messages, never upstream response text or transport error details (these can echo API keys). `apiErrorAdvice` names invalid keys, missing logbook access, and usage limits; the only upstream text allowed through is `safeErrorLabel` (lowercase hyphenated `errorLabel` code, ≤60 chars, never containing the key). A failed page keeps earlier upserts but never prunes or advances the successful-sync timestamp; the next scheduled/manual run starts at page 1. `data:0011` removes legacy saved API error bodies on upgrade; existing external logs still need owner cleanup/key rotation.
 
+Route and area imports also use fixed error messages and `safeErrorLabel` with the request key. Keep raw response bodies and transport errors out of import state and startup logs.
+
 ### Automatic CSV mode was removed
 
 Earlier releases had `THECRAG_SYNC_MODE=csv`: a saved website login (`THECRAG_USERNAME` / `THECRAG_PASSWORD`, cookies encrypted in `thecrag_web_sessions`) downloaded the CSV export on the sync schedule. theCrag asked us to remove it: daily full exports are costly for them, and their terms require all programmatic access to use the API. Migration 0021 drops the cookie table. `getTheCragSyncConfiguration()` only reports whether an API key is set; the old env vars are ignored (owners delete them). Manual CSV upload (Settings → CSV import, upsert-only) stays, and `POST /api/logbook/csv` runs that same upsert for a companion uploader (`CSV_INGEST_TOKEN`, disabled when unset, capped at 25 MB, no theCrag requests). Wipe still bumps `syncGeneration` so in-flight API syncs cannot write after a wipe.
