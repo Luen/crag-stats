@@ -1,0 +1,13 @@
+# Klätterkarta
+
+Sidan Karta & sektorer visar var i världen du har klättrat. Lysande markörer växer i takt med antalet loggade bestigningar, inklusive upprepade bestigningar, och lyser starkare vid högre antal. Antalen avser inte unika leder; värdetabellen visar båda måtten.
+
+Närliggande platser grupperas i ett projicerat rutnät vid aktuell zoomnivå. Varje plats tillhör ett kluster. Zooma in för att separera dem, eller välj en markör för att se enskilda platser och exakta antal. Anpassa platser ramar in dina filtrerade platser längs den kortaste longitudbågen, även över den internationella datumlinjen. Världskonturen använder en ekvirektangulär projektion, så former förvrängs på höga breddgrader.
+
+Filtrera efter datumintervall, stil och Inomhus/Utomhus/Alla. Datumgränser inkluderar båda änddagarna; ofullständiga datum hoppas över när en datumgräns är angiven. Stil matchar antingen bestigningsstil eller ledstil, precis som i loggboken. Varje plats länkar till en exakt filtrerad loggboksfråga som bevaras vid sortering, sidindelning och formulärskickning. Kluster listar sina ingående platser i stället för att skapa ett vilseledande kombinerat namnfilter.
+
+Stabila områdes-ID:n från leverantören håller ihop omdöpta områden och håller isär klippor med samma namn. Utan ett områdes-ID använder grupperingen leverantör, normaliserat land/namn och avrundade koordinater; namnlösa platser faller tillbaka på ledens identitet. Uppströms uppsamlingsområde med namnet "To be deleted" undantas från kartplatser och klipplistan; dess bestigningar finns kvar i loggboken och räknas som ej kartlagda. Saknade eller ogiltiga koordinater räknas separat och flyttas aldrig till 0,0. En faktisk plats vid 0,0 är fortfarande giltig. Cachade koordinater för klippor kan vara ungefärliga. Reservlösningar för väder bestäms separat från kartkoordinater och flyttar inte dessa markörer; se [Väder](/docs/weather).
+
+Konturen kommer från paketerad data från Natural Earth i public domain. Inga kartrutor, bestigningsdata, anteckningar eller platsförfrågningar skickas till tredjepartstjänster när sidan visas. Befintlig autentisering för hela appen gäller. Den fullständiga värdetabellen samt inbyggda markör- och navigeringsknappar ger åtkomst via tangentbord och skärmläsare. Det finns inga kartanimationer.
+
+Under kartan kan du expandera en klippa för att bläddra bland dess sektorer och öppna deras loggbokslänkar. Den här listan innehåller alla loggade klättringar, oberoende av kartfiltren. Cachade överordnade kedjor ger nästlade sektorer; annars använder leder sin närmaste överordnade sektor. Cachat besöksväder visas när det finns tillgängligt.

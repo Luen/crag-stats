@@ -19,10 +19,7 @@ Al termine di **Sincronizza ora** o **Sincronizzazione completa**, le Impostazio
 Una via condivisa da più salite conta come una nuova via. “Aggiornata” significa che una salita esistente è stata elaborata di nuovo; non significa che il suo contenuto sia cambiato.
 Un logbook invariato mostra quindi zero aggiunte/rimozioni e le salite esistenti aggiornate. Le esecuzioni saltate e gli errori mostrano i propri messaggi, non un riepilogo di successo.
 
-Anche i caricamenti manuali di CSV mostrano i conteggi di elaborati/nuovi/aggiornati, ma non rimuovono mai le voci mancanti. Route data and weather enrichment are separate background
-imports: when enabled, they start after every successful sync or CSV upload
-(including uploads to `POST /api/logbook/csv`), and are not included in these
-logbook counts. Il riepilogo descrive l'azione del pulsante completata; non è una cronologia di sincronizzazione persistente.
+Anche i caricamenti manuali di CSV mostrano i conteggi di elaborati/nuovi/aggiornati, ma non rimuovono mai le voci mancanti. I dati delle vie e quelli meteo vengono importati separatamente in background: se abilitate, le importazioni partono dopo ogni sincronizzazione riuscita o caricamento CSV (compresi i caricamenti tramite `POST /api/logbook/csv`) e non rientrano in questi conteggi del logbook. Il riepilogo descrive l'azione del pulsante completata; non è una cronologia di sincronizzazione persistente.
 
 ## Sincronizzazione API
 
@@ -54,7 +51,7 @@ Puoi mantenere il logbook in CSV e avere comunque i dati delle vie (popolarità,
 - `THECRAG_API_KEY`: la tua chiave di lettura del logbook supporter, ora utilizzata solo per i dati delle vie e la ricerca della posizione di falesie/settori.
 - `THECRAG_USERNAME`: il tuo nome utente theCrag, così la cronologia FA/FFA corrisponde a te (gli export CSV non la includono).
 
-Questa è l'intera configurazione: tre valori, nessun selettore di modalità. Senza `CSV_INGEST_TOKEN`, `THECRAG_API_KEY` sincronizza il logbook e i dati delle vie condividono la stessa chiave. Background route and weather imports start after each successful sync or CSV upload, and also follow `IMPORT_CRON` (daily by default) rather than the logbook schedule, so a weekly or monthly `SYNC_CRON` still gets route data daily. Impostazioni → **Importa dati vie** mostra l'avanzamento e avvia un'esecuzione manuale.
+Questa è l'intera configurazione: tre valori, nessun selettore di modalità. Senza `CSV_INGEST_TOKEN`, `THECRAG_API_KEY` sincronizza il logbook e i dati delle vie condividono la stessa chiave. Le importazioni in background dei dati delle vie e del meteo iniziano dopo ogni sincronizzazione riuscita o caricamento CSV. Seguono anche `IMPORT_CRON` (giornaliero per impostazione predefinita) anziché la pianificazione del logbook, quindi i dati delle vie vengono recuperati ogni giorno anche con un `SYNC_CRON` settimanale o mensile. Impostazioni → **Importa dati vie** mostra l'avanzamento e avvia un'esecuzione manuale.
 
 ## Caricamento di un CSV da un altro container
 

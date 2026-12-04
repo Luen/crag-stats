@@ -4,7 +4,7 @@ Crag Stats może zapisywać w pamięci podręcznej **codzienną pogodę w tereni
 
 ## Dobrowolne włączenie
 
-Domyślnie wyłączone. Właściciel serwera ustawia `WEATHER_IMPORT=true` w pliku `.env` i restartuje usługę. After each successful logbook sync or CSV upload, on the background import schedule (`IMPORT_CRON`, daily by default), and from **Settings → Import weather**, Crag Stats fetches up to **50** missing outdoor days per run from [Open-Meteo](https://open-meteo.com/)'s historical weather API, oldest climb days first, with at least **1.1 seconds** between requests. Akcja w Ustawieniach uruchamia proces w tle, dzięki czemu strona nie musi czekać na zakończenie pobierania całej partii danych. Opcja Wipe czyści pamięć podręczną.
+Domyślnie wyłączone. Właściciel serwera ustawia `WEATHER_IMPORT=true` w pliku `.env` i restartuje usługę. Po każdej udanej synchronizacji dziennika lub przesłaniu pliku CSV, zgodnie z harmonogramem importu w tle (`IMPORT_CRON`, domyślnie codziennie) oraz z opcji **Ustawienia → Importuj pogodę**, Crag Stats pobiera z API danych historycznych [Open-Meteo](https://open-meteo.com/) pogodę dla maksymalnie **50** dni wspinaczki w skałach bez danych na jedno uruchomienie. Zaczyna od najstarszych dni i zachowuje co najmniej **1,1 sekundy** odstępu między zapytaniami. Akcja w Ustawieniach uruchamia proces w tle, dzięki czemu strona nie musi czekać na zakończenie pobierania całej partii danych. Opcja Wipe czyści pamięć podręczną.
 
 Darmowy, niekomercyjny poziom usług Open-Meteo jest przeznaczony dla osobistych instalacji typu self-hosted. Nie włączaj tej opcji dla komercyjnych usług wielodostępowych bez zapoznania się z ich regulaminem i płatnymi opcjami.
 

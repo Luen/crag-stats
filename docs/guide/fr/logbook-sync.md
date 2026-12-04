@@ -23,10 +23,7 @@ Un carnet de croix inchangé affiche donc zéro ajout/suppression et des croix
 existantes actualisées. Les exécutions ignorées et les erreurs affichent leurs propres messages, et non un récapitulatif de succès.
 
 Les imports manuels de CSV affichent aussi le nombre d'entrées traitées/nouvelles/actualisées, mais ne suppriment jamais
-les entrées manquantes. Route data and weather enrichment are separate background
-imports: when enabled, they start after every successful sync or CSV upload
-(including uploads to `POST /api/logbook/csv`), and are not included in these
-logbook counts. Le récapitulatif décrit l'action
+les entrées manquantes. Les données de voie et les données météo font l’objet d’imports distincts en arrière-plan : s’ils sont activés, ils démarrent après chaque synchronisation réussie ou import CSV (y compris les imports via `POST /api/logbook/csv`) et ne sont pas comptabilisés dans ces totaux du carnet de croix. Le récapitulatif décrit l'action
 du bouton qui vient de se terminer ; il ne s'agit pas d'un historique de synchronisation persistant.
 
 ## Synchronisation par API
@@ -59,7 +56,7 @@ Vous pouvez conserver le carnet de croix en CSV tout en bénéficiant des donné
 - `THECRAG_API_KEY` : votre clé de lecture de carnet supporter, désormais utilisée uniquement pour les données de voies et la recherche de localisation des falaises/secteurs.
 - `THECRAG_USERNAME` : votre nom d'utilisateur theCrag, pour que l'historique FA/FFA vous soit attribué (les exports CSV ne l'incluent pas).
 
-C'est l'ensemble de la configuration : trois valeurs, aucun changement de mode. Sans `CSV_INGEST_TOKEN`, `THECRAG_API_KEY` synchronise le carnet de croix et les données de voies partagent la même clé. Background route and weather imports start after each successful sync or CSV upload, and also follow `IMPORT_CRON` (daily by default) rather than the logbook schedule, so a weekly or monthly `SYNC_CRON` still gets route data daily. Paramètres → **Importer les données de voies** affiche la progression et lance une exécution manuellement.
+C'est l'ensemble de la configuration : trois valeurs, aucun changement de mode. Sans `CSV_INGEST_TOKEN`, `THECRAG_API_KEY` synchronise le carnet de croix et les données de voies partagent la même clé. Les imports de voies et de météo en arrière-plan démarrent après chaque synchronisation réussie ou import CSV. Ils suivent aussi `IMPORT_CRON` (tous les jours par défaut) et non la planification du carnet de croix. Les données de voie restent donc actualisées quotidiennement même avec un `SYNC_CRON` hebdomadaire ou mensuel. Paramètres → **Importer les données de voies** affiche la progression et lance une exécution manuellement.
 
 ## Importer un CSV depuis un autre conteneur
 

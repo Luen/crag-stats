@@ -4,7 +4,7 @@ Crag Stats peut mettre en cache la **météo quotidienne en extérieur** pour le
 
 ## Activation volontaire
 
-Désactivé par défaut. Le propriétaire du serveur définit `WEATHER_IMPORT=true` dans `.env` et redémarre. After each successful logbook sync or CSV upload, on the background import schedule (`IMPORT_CRON`, daily by default), and from **Settings → Import weather**, Crag Stats fetches up to **50** missing outdoor days per run from [Open-Meteo](https://open-meteo.com/)'s historical weather API, oldest climb days first, with at least **1.1 seconds** between requests. L'action dans les Paramètres lance cette exécution en arrière-plan afin que la page n'attende pas la fin de tout le lot. L'effacement vide le cache.
+Désactivé par défaut. Le propriétaire du serveur définit `WEATHER_IMPORT=true` dans `.env` et redémarre. Après chaque synchronisation réussie du carnet de croix ou import CSV, selon la planification des imports en arrière-plan (`IMPORT_CRON`, tous les jours par défaut) et depuis **Paramètres → Importer la météo**, Crag Stats récupère par exécution jusqu’à **50** jours de grimpe en extérieur sans données via l’API météo historique d’[Open-Meteo](https://open-meteo.com/). Les jours les plus anciens passent en premier, avec au moins **1,1 seconde** entre les requêtes. L'action dans les Paramètres lance cette exécution en arrière-plan afin que la page n'attende pas la fin de tout le lot. L'effacement vide le cache.
 
 L'offre gratuite non commerciale d'Open-Meteo est destinée aux installations personnelles auto-hébergées. N'activez pas cette option pour un service commercial multi-locataire sans avoir consulté leurs conditions d'utilisation et leurs offres payantes.
 
