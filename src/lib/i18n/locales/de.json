@@ -1116,6 +1116,7 @@
 			"unitSessions": "{count, plural, one {Session} other {Sessions}}"
 		},
 		"worldClimbingMap": {
+			"ariaMapDisplay": "",
 			"ariaMapNavigation": "Kartennavigation",
 			"ariaPanEast": "Nach Osten verschieben",
 			"ariaPanNorth": "Nach Norden verschieben",
@@ -1126,17 +1127,25 @@
 			"ariaZoomIn": "Vergrößern",
 			"ariaZoomOut": "Verkleinern",
 			"buttonFitPlaces": "Orte einpassen",
+			"buttonHeatmap": "",
+			"buttonPlaces": "",
 			"buttonWorld": "Welt",
 			"buttonZoomToThesePlaces": "Auf diese Orte zoomen",
 			"credit": "Umriss: {naturalEarth} (Gemeinfreiheit). Standorte stammen aus deinem gespeicherten Tourenbuch und sind möglicherweise ungefähr.",
+			"gestureCommandZoom": "",
+			"gestureCtrlZoom": "",
+			"gestureTouchPan": "",
 			"labelDateUnknown": "Datum unbekannt",
 			"labelDateUnknownLower": "Datum unbekannt",
 			"labelMarkerCluster": "{places} Orte · {ascents} Begehungen",
 			"labelMarkerSingle": "{place} · {ascents} Begehungen",
 			"legend": "Größere, hellere Punkte bedeuten mehr eingetragene Begehungen. Nahegelegene Orte werden in dieser Zoomstufe zusammengefasst. Wähle eine Markierung für Details.",
+			"legendHeatmap": "",
 			"linkNaturalEarth": "Natural Earth",
 			"linkPlaceAscents": "{name}{country}: {ascents} Begehungen",
-			"metaRoutesAndDates": "{routes} Routen · {first}–{last}"
+			"loading": "",
+			"metaRoutesAndDates": "{routes} Routen · {first}–{last}",
+			"unavailable": ""
 		},
 		"yearlyStats": {
 			"ariaChartMode": "Diagramm-Modus",

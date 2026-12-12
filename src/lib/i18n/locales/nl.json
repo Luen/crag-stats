@@ -1116,6 +1116,7 @@
 			"unitSessions": "{count, plural, one {sessie} other {sessies}}"
 		},
 		"worldClimbingMap": {
+			"ariaMapDisplay": "",
 			"ariaMapNavigation": "Kaartnavigatie",
 			"ariaPanEast": "Naar het oosten verschuiven",
 			"ariaPanNorth": "Naar het noorden verschuiven",
@@ -1126,17 +1127,25 @@
 			"ariaZoomIn": "Inzoomen",
 			"ariaZoomOut": "Uitzoomen",
 			"buttonFitPlaces": "Plaatsen passen",
+			"buttonHeatmap": "",
+			"buttonPlaces": "",
 			"buttonWorld": "Wereld",
 			"buttonZoomToThesePlaces": "Zoom naar deze plaatsen",
 			"credit": "Omtrek: {naturalEarth} (publiek domein). Locaties komen uit je gecachte logboek en kunnen bij benadering zijn.",
+			"gestureCommandZoom": "",
+			"gestureCtrlZoom": "",
+			"gestureTouchPan": "",
 			"labelDateUnknown": "Datum onbekend",
 			"labelDateUnknownLower": "datum onbekend",
 			"labelMarkerCluster": "{places} plaatsen · {ascents} beklimmingen",
 			"labelMarkerSingle": "{place} · {ascents} beklimmingen",
 			"legend": "Grotere, fellere lichtpunten betekenen meer gelogde beklimmingen. Nabijgelegen plaatsen clusteren op dit zoomniveau. Selecteer een markering voor details.",
+			"legendHeatmap": "",
 			"linkNaturalEarth": "Natural Earth",
 			"linkPlaceAscents": "{name}{country}: {ascents} beklimmingen",
-			"metaRoutesAndDates": "{routes} routes · {first}–{last}"
+			"loading": "",
+			"metaRoutesAndDates": "{routes} routes · {first}–{last}",
+			"unavailable": ""
 		},
 		"yearlyStats": {
 			"ariaChartMode": "Grafiekmodus",

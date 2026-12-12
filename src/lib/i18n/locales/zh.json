@@ -1116,6 +1116,7 @@
 			"unitSessions": "{count, plural, other {个攀爬日}}"
 		},
 		"worldClimbingMap": {
+			"ariaMapDisplay": "",
 			"ariaMapNavigation": "地图导航",
 			"ariaPanEast": "向东平移",
 			"ariaPanNorth": "向北平移",
@@ -1126,17 +1127,25 @@
 			"ariaZoomIn": "放大",
 			"ariaZoomOut": "缩小",
 			"buttonFitPlaces": "适配地点",
+			"buttonHeatmap": "",
+			"buttonPlaces": "",
 			"buttonWorld": "全球",
 			"buttonZoomToThesePlaces": "缩放到这些地点",
 			"credit": "轮廓来源：{naturalEarth}（公共领域）。地点数据来自你缓存的攀爬日志，可能为近似位置。",
+			"gestureCommandZoom": "",
+			"gestureCtrlZoom": "",
+			"gestureTouchPan": "",
 			"labelDateUnknown": "日期未知",
 			"labelDateUnknownLower": "日期未知",
 			"labelMarkerCluster": "{places} 个地点 · {ascents} 次攀爬",
 			"labelMarkerSingle": "{place} · {ascents} 次攀爬",
 			"legend": "光晕越大越亮表示已记录的攀爬次数越多。当前缩放层级下附近地点会聚合显示。选择一个标记可查看详情。",
+			"legendHeatmap": "",
 			"linkNaturalEarth": "自然地球",
 			"linkPlaceAscents": "{name}{country}：{ascents} 次攀爬",
-			"metaRoutesAndDates": "{routes} 条线路 · {first}–{last}"
+			"loading": "",
+			"metaRoutesAndDates": "{routes} 条线路 · {first}–{last}",
+			"unavailable": ""
 		},
 		"yearlyStats": {
 			"ariaChartMode": "图表模式",
