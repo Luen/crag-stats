@@ -1,12 +1,5 @@
 import { expect, it } from 'vitest';
-import {
-	clusterMapPlaces,
-	fitMapPlaces,
-	longitudeCentre,
-	mapPlaceKey,
-	validMapCoords,
-	type ClimbingPlace
-} from './climbingMap';
+import { mapPlaceBounds, mapPlaceKey, validMapCoords, type ClimbingPlace } from './climbingMap';
 const place = (key: string, lon: number, count = 1): ClimbingPlace => ({
 	key,
 	name: key,
@@ -19,23 +12,18 @@ const place = (key: string, lon: number, count = 1): ClimbingPlace => ({
 	lastDay: null,
 	href: '/logbook'
 });
-it('keeps dateline places together without averaging them to Greenwich', () => {
-	const p = [place('a', 179), place('b', -179)];
-	const c = longitudeCentre(p);
-	expect(Math.abs(c)).toBe(180);
-	expect(fitMapPlaces(p, c).width).toBe(80);
+it('fits date-line places together on the shortest longitude arc', () => {
+	expect(mapPlaceBounds([place('a', 179), place('b', -179)])).toEqual([-181, 0, -179, 0]);
 });
-it('never counts a place twice while clustering at different zooms', () => {
-	const places = Array.from({ length: 400 }, (_, i) => ({
-		...place(String(i), i / 100, 2),
-		lat: i / 200
-	}));
-	for (const view of [{ x: 0, y: 0, width: 1000, height: 500 }, fitMapPlaces(places, 0)]) {
-		const groups = clusterMapPlaces(places, view, 0);
-		expect(groups.reduce((n, g) => n + g.count, 0)).toBe(800);
-		expect(groups.flatMap((g) => g.places).length).toBe(400);
-		expect(groups.length).toBeLessThan(150);
-	}
+
+it('fits a single place and clamps the poles for Web Mercator', () => {
+	expect(mapPlaceBounds([place('a', 10)])).toEqual([10, 0, 10, 0]);
+	expect(
+		mapPlaceBounds([
+			{ ...place('north', 10), lat: 90 },
+			{ ...place('south', 20), lat: -90 }
+		])
+	).toEqual([10, -85.051129, 20, 85.051129]);
 });
 it('uses provider area identity and rejects invalid coordinates without rejecting zero', () => {
 	const row = {
@@ -56,14 +44,4 @@ it('uses provider area identity and rejects invalid coordinates without rejectin
 		[Infinity, 0]
 	])
 		expect(validMapCoords(lat, lon)).toBe(false);
-});
-it('fits a selection with a small floor without cropping its spread', () => {
-	const sel = [place('a', 10), place('b', 40)].map((p) => ({ ...p, lat: 10 }));
-	const view = fitMapPlaces(sel, 25, 8);
-	for (const p of sel) {
-		const x = 500 + ((p.lon - 25) / 360) * 1000;
-		expect(x).toBeGreaterThanOrEqual(view.x);
-		expect(x).toBeLessThanOrEqual(view.x + view.width);
-	}
-	expect(fitMapPlaces([place('a', 10), place('b', 10.1)], 10, 8).width).toBeLessThan(80);
 });

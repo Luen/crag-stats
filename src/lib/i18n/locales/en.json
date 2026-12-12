@@ -1116,6 +1116,7 @@
 			"unitSessions": "{count, plural, one {session} other {sessions}}"
 		},
 		"worldClimbingMap": {
+			"ariaMapDisplay": "Map display",
 			"ariaMapNavigation": "Map navigation",
 			"ariaPanEast": "Pan east",
 			"ariaPanNorth": "Pan north",
@@ -1127,18 +1128,24 @@
 			"ariaZoomOut": "Zoom out",
 			"buttonFitPlaces": "Fit places",
 			"buttonHeatmap": "Heatmap",
+			"buttonPlaces": "Places",
 			"buttonWorld": "World",
 			"buttonZoomToThesePlaces": "Zoom to these places",
 			"credit": "Outline: {naturalEarth} (public domain). Locations are from your cached logbook and may be approximate.",
+			"gestureCommandZoom": "Use Command + scroll to zoom the map",
+			"gestureCtrlZoom": "Use Ctrl + scroll to zoom the map",
+			"gestureTouchPan": "Use two fingers to move the map",
 			"labelDateUnknown": "Date unknown",
 			"labelDateUnknownLower": "date unknown",
 			"labelMarkerCluster": "{places} places · {ascents} ascents",
 			"labelMarkerSingle": "{place} · {ascents} ascents",
 			"legend": "Larger, brighter glows mean more logged ascents. Nearby places cluster at this zoom. Select a marker for details.",
-			"legendHeatmap": "Warmer colours show where you logged more ascents at this zoom. See the mapped places table for exact counts.",
+			"legendHeatmap": "Warmer colours show where your ascents are concentrated. See the mapped places table for exact counts.",
 			"linkNaturalEarth": "Natural Earth",
 			"linkPlaceAscents": "{name}{country}: {ascents} ascents",
-			"metaRoutesAndDates": "{routes} routes · {first}–{last}"
+			"loading": "Loading map…",
+			"metaRoutesAndDates": "{routes} routes · {first}–{last}",
+			"unavailable": "The interactive map is unavailable. See the mapped places table for locations, counts, and logbook links."
 		},
 		"yearlyStats": {
 			"ariaChartMode": "Chart mode",

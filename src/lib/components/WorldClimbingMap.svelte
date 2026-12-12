@@ -1,14 +1,8 @@
 <script lang="ts">
+	import type { Map as MapLibre } from 'maplibre-gl';
 	import { useI18n } from '#lib/i18n';
-	import land from '#lib/assets/world-land.json';
-	import {
-		clusterMapPlaces,
-		fitMapPlaces,
-		longitudeCentre,
-		projectMapPoint,
-		type ClimbingPlace,
-		type MapView
-	} from '#lib/climbingMap';
+	import type { ClimbingPlace } from '#lib/climbingMap';
+	import type { PlaceMarker } from '#lib/climbingMapRenderer';
 	import {
 		DEFAULT_DATE_DISPLAY,
 		formatCalendarDate,
@@ -16,184 +10,270 @@
 		type DateDisplay
 	} from '#lib/dates';
 	import RichText from './RichText.svelte';
+
 	let {
 		places,
 		dateDisplay = DEFAULT_DATE_DISPLAY
 	}: { places: ClimbingPlace[]; dateDisplay?: DateDisplay } = $props();
 	const legendId = $props.id();
 	const i18n = useI18n();
-	const centre = $derived(longitudeCentre(places));
+	let map: MapLibre | undefined;
+	let renderer: typeof import('#lib/climbingMapRenderer') | undefined;
+	let status = $state<'loading' | 'ready' | 'unavailable'>('loading');
 	let showHeatmap = $state(false);
-	let customView = $state<MapView | null>(null);
-	const view = $derived(customView ?? fitMapPlaces(places, centre));
-	let selectedKey = $state<string | null>(null);
-	const clusters = $derived(clusterMapPlaces(places, view, centre));
-	const selected = $derived(clusters.find((c) => c.key === selectedKey));
-	const max = $derived(Math.max(1, ...clusters.map((c) => c.count)));
-	// Smaller cells retain the shape of nearby hotspots and bound the number of gradients.
-	const hotspots = $derived(showHeatmap ? clusterMapPlaces(places, view, centre, 48) : []);
-	const peakHeat = $derived(Math.log1p(Math.max(1, ...hotspots.map((spot) => spot.count))));
-	const outline = $derived(
-		land
-			.map((ring) => {
-				let prev: number | null = null;
-				return ring
-					.map(([lon, lat]) => {
-						const p = projectMapPoint(lat, lon, centre);
-						const move = prev == null || Math.abs(p.x - prev) > 500;
-						prev = p.x;
-						return `${move ? 'M' : 'L'}${p.x.toFixed(2)},${p.y.toFixed(2)}`;
-					})
-					.join(' ');
-			})
-			.join(' ')
-	);
-	function zoom(factor: number) {
-		const width = Math.min(1000, Math.max(8, view.width * factor));
-		customView = {
-			x: view.x + (view.width - width) / 2,
-			y: Math.max(0, Math.min(500 - width / 2, view.y + (view.height - width / 2) / 2)),
-			width,
-			height: width / 2
-		};
-		selectedKey = null;
+	let markers = $state.raw<PlaceMarker[]>([]);
+	let renderedPlaces: ClimbingPlace[];
+	const placesByKey = $derived(new Map(places.map((place) => [place.key, place])));
+	const max = $derived(Math.max(1, ...markers.map((marker) => marker.count)));
+	let requestedMarker = $state<string | null>(null);
+	let selected = $state.raw<{ marker: PlaceMarker; places: ClimbingPlace[] } | null>(null);
+	let selectionVersion = 0;
+
+	function clearSelection() {
+		selectionVersion += 1;
+		requestedMarker = null;
+		selected = null;
 	}
-	function pan(dx: number, dy: number) {
-		customView = {
-			...view,
-			x: Math.max(-100, Math.min(1100 - view.width, view.x + (dx * view.width) / 4)),
-			y: Math.max(0, Math.min(500 - view.height, view.y + (dy * view.height) / 4))
+
+	function mountMap(container: HTMLDivElement) {
+		let cancelled = false;
+		const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+		const updateColours = () => {
+			if (map && status === 'ready') renderer?.updateClimbingMapColours(map);
 		};
-		selectedKey = null;
-	}
-	const label = (c: (typeof clusters)[number]) => {
-		const ascents = formatNumber(c.count, dateDisplay);
-		return c.places.length === 1
-			? i18n.t('cards.worldClimbingMap.labelMarkerSingle', { place: c.places[0].name, ascents })
-			: i18n.t('cards.worldClimbingMap.labelMarkerCluster', {
-					places: c.places.length,
-					ascents
+		const themeObserver = new MutationObserver(updateColours);
+		themeObserver.observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ['data-theme']
+		});
+		systemTheme.addEventListener('change', updateColours);
+		void import('#lib/climbingMapRenderer')
+			.then((module) => {
+				if (cancelled) return;
+				renderer = module;
+				renderedPlaces = places;
+				const instance = module.createClimbingMap(container, places, {
+					'Map.Title': i18n.t('cards.worldClimbingMap.ariaWorldwideClimbingPlaces'),
+					'CooperativeGesturesHandler.WindowsHelpText': i18n.t(
+						'cards.worldClimbingMap.gestureCtrlZoom'
+					),
+					'CooperativeGesturesHandler.MacHelpText': i18n.t(
+						'cards.worldClimbingMap.gestureCommandZoom'
+					),
+					'CooperativeGesturesHandler.MobileHelpText': i18n.t(
+						'cards.worldClimbingMap.gestureTouchPan'
+					)
 				});
-	};
+				map = instance;
+				instance.on('load', () => {
+					status = 'ready';
+					updateColours();
+				});
+				instance.on('movestart', clearSelection);
+				instance.on('render', () => {
+					if (status === 'ready' && !showHeatmap) markers = module.visiblePlaceMarkers(instance);
+				});
+				instance.on('webglcontextlost', () => {
+					status = 'unavailable';
+					clearSelection();
+				});
+				instance.on('webglcontextrestored', () => {
+					status = 'ready';
+					updateColours();
+				});
+				instance.on('error', () => {
+					if (status === 'loading') status = 'unavailable';
+				});
+			})
+			.catch(() => {
+				if (!cancelled) status = 'unavailable';
+			});
+		return () => {
+			cancelled = true;
+			clearSelection();
+			themeObserver.disconnect();
+			systemTheme.removeEventListener('change', updateColours);
+			map?.remove();
+		};
+	}
+
+	$effect(() => {
+		if (status !== 'ready' || !map || !renderer || renderedPlaces === places) return;
+		clearSelection();
+		markers = [];
+		renderedPlaces = places;
+		renderer.updateClimbingPlaces(map, places);
+	});
+
+	function setMapView(heatmap: boolean) {
+		if (!map || !renderer || heatmap === showHeatmap) return;
+		showHeatmap = heatmap;
+		clearSelection();
+		markers = [];
+		map.setLayoutProperty(renderer.PLACES_LAYER, 'visibility', heatmap ? 'none' : 'visible');
+		map.setLayoutProperty(renderer.HEATMAP_LAYER, 'visibility', heatmap ? 'visible' : 'none');
+	}
+
+	async function selectMarker(marker: PlaceMarker) {
+		const wasSelected = requestedMarker === marker.id;
+		clearSelection();
+		if (wasSelected || !map || !renderer) return;
+		requestedMarker = marker.id;
+		const version = selectionVersion;
+		try {
+			const keys = await renderer.clusterPlaceKeys(map, marker);
+			if (version !== selectionVersion) return;
+			const matches = keys
+				.flatMap((key) => placesByKey.get(key) ?? [])
+				.sort((a, b) => b.count - a.count);
+			if (matches.length) selected = { marker, places: matches };
+			else clearSelection();
+		} catch {
+			if (version === selectionVersion) clearSelection();
+		}
+	}
+
+	function pan(x: number, y: number) {
+		if (map) {
+			const { clientWidth, clientHeight } = map.getContainer();
+			map.panBy([(x * clientWidth) / 4, (y * clientHeight) / 4], { duration: 0 });
+		}
+	}
+
+	function label(marker: PlaceMarker) {
+		const ascents = formatNumber(marker.count, dateDisplay);
+		const place = placesByKey.get(marker.placeKey);
+		return place
+			? i18n.t('cards.worldClimbingMap.labelMarkerSingle', { place: place.name, ascents })
+			: i18n.t('cards.worldClimbingMap.labelMarkerCluster', { places: marker.placeCount, ascents });
+	}
 </script>
 
-<div class="controls">
-	<div role="group" aria-label={i18n.t('cards.worldClimbingMap.ariaMapNavigation')}>
-		<button
-			type="button"
-			onclick={() => zoom(0.6)}
-			aria-label={i18n.t('cards.worldClimbingMap.ariaZoomIn')}
+{#if status !== 'unavailable'}
+	<div class="controls">
+		<div role="group" aria-label={i18n.t('cards.worldClimbingMap.ariaMapNavigation')}>
+			<button
+				type="button"
+				disabled={status !== 'ready'}
+				onclick={() => map?.zoomIn({ duration: 0 })}
+				aria-label={i18n.t('cards.worldClimbingMap.ariaZoomIn')}
+			>
+				+
+			</button>
+			<button
+				type="button"
+				disabled={status !== 'ready'}
+				onclick={() => map?.zoomOut({ duration: 0 })}
+				aria-label={i18n.t('cards.worldClimbingMap.ariaZoomOut')}
+			>
+				−
+			</button>
+			<button
+				type="button"
+				disabled={status !== 'ready'}
+				onclick={() => pan(-1, 0)}
+				aria-label={i18n.t('cards.worldClimbingMap.ariaPanWest')}
+			>
+				←
+			</button>
+			<button
+				type="button"
+				disabled={status !== 'ready'}
+				onclick={() => pan(1, 0)}
+				aria-label={i18n.t('cards.worldClimbingMap.ariaPanEast')}
+			>
+				→
+			</button>
+			<button
+				type="button"
+				disabled={status !== 'ready'}
+				onclick={() => pan(0, -1)}
+				aria-label={i18n.t('cards.worldClimbingMap.ariaPanNorth')}
+			>
+				↑
+			</button>
+			<button
+				type="button"
+				disabled={status !== 'ready'}
+				onclick={() => pan(0, 1)}
+				aria-label={i18n.t('cards.worldClimbingMap.ariaPanSouth')}
+			>
+				↓
+			</button>
+			<button
+				type="button"
+				disabled={status !== 'ready'}
+				onclick={() => map && renderer?.fitClimbingPlaces(map, places)}
+			>
+				{i18n.t('cards.worldClimbingMap.buttonFitPlaces')}
+			</button>
+			<button
+				type="button"
+				disabled={status !== 'ready'}
+				onclick={() => map && renderer?.fitClimbingPlaces(map, [])}
+			>
+				{i18n.t('cards.worldClimbingMap.buttonWorld')}
+			</button>
+		</div>
+		<div
+			class="mode-select"
+			role="group"
+			aria-label={i18n.t('cards.worldClimbingMap.ariaMapDisplay')}
 		>
-			+
-		</button><button
-			type="button"
-			onclick={() => zoom(1 / 0.6)}
-			aria-label={i18n.t('cards.worldClimbingMap.ariaZoomOut')}
-		>
-			−
-		</button>
-		<button
-			type="button"
-			onclick={() => pan(-1, 0)}
-			aria-label={i18n.t('cards.worldClimbingMap.ariaPanWest')}
-		>
-			←
-		</button><button
-			type="button"
-			onclick={() => pan(1, 0)}
-			aria-label={i18n.t('cards.worldClimbingMap.ariaPanEast')}
-		>
-			→
-		</button><button
-			type="button"
-			onclick={() => pan(0, -1)}
-			aria-label={i18n.t('cards.worldClimbingMap.ariaPanNorth')}
-		>
-			↑
-		</button><button
-			type="button"
-			onclick={() => pan(0, 1)}
-			aria-label={i18n.t('cards.worldClimbingMap.ariaPanSouth')}
-		>
-			↓
-		</button>
-		<button
-			type="button"
-			onclick={() => {
-				customView = null;
-				selectedKey = null;
-			}}
-		>
-			{i18n.t('cards.worldClimbingMap.buttonFitPlaces')}
-		</button><button
-			type="button"
-			onclick={() => {
-				customView = { x: 0, y: 0, width: 1000, height: 500 };
-				selectedKey = null;
-			}}
-		>
-			{i18n.t('cards.worldClimbingMap.buttonWorld')}
-		</button>
+			<button
+				type="button"
+				disabled={status !== 'ready'}
+				aria-pressed={!showHeatmap}
+				onclick={() => setMapView(false)}
+			>
+				{i18n.t('cards.worldClimbingMap.buttonPlaces')}
+			</button>
+			<button
+				type="button"
+				disabled={status !== 'ready'}
+				aria-pressed={showHeatmap}
+				onclick={() => setMapView(true)}
+			>
+				{i18n.t('cards.worldClimbingMap.buttonHeatmap')}
+			</button>
+		</div>
 	</div>
-	<button
-		type="button"
-		class="heatmap-toggle"
-		aria-pressed={showHeatmap}
-		onclick={() => {
-			showHeatmap = !showHeatmap;
-			selectedKey = null;
-		}}
-	>
-		{i18n.t('cards.worldClimbingMap.buttonHeatmap')}
-	</button>
-</div>
+{/if}
 <div
 	class="world-map"
+	hidden={status === 'unavailable'}
 	role="group"
 	aria-label={i18n.t('cards.worldClimbingMap.ariaWorldwideClimbingPlaces')}
 	aria-describedby={legendId}
 >
-	<svg
-		viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
-		preserveAspectRatio="none"
-		aria-hidden="true"
-	>
-		<path class="land" d={outline} />
-	</svg>
-	{#if showHeatmap}
-		<div class="heatmap" aria-hidden="true">
-			{#each hotspots as spot (spot.key)}
-				{@const strength = Math.log1p(spot.count) / peakHeat}
-				<span
-					class="hotspot"
-					style:left={`${((spot.x - view.x) / view.width) * 100}%`}
-					style:top={`${((spot.y - view.y) / view.height) * 100}%`}
-					style:--heat={`${strength * 100}%`}
-					style:opacity={0.32 + strength * 0.62}
-				></span>
-			{/each}
-		</div>
-	{:else}{#each clusters as c (c.key)}
-			{@const size = 28 + 24 * Math.sqrt(c.count / max)}
+	<div class="map-canvas" {@attach mountMap}></div>
+	{#if status === 'loading'}
+		<p class="map-loading">{i18n.t('cards.worldClimbingMap.loading')}</p>
+	{:else if !showHeatmap}
+		{#each markers as marker (marker.id)}
+			{@const size = 28 + 24 * Math.sqrt(marker.count / max)}
 			<button
 				type="button"
 				class="marker glow"
-				style:left={`${((c.x - view.x) / view.width) * 100}%`}
-				style:top={`${((c.y - view.y) / view.height) * 100}%`}
-				style:width={`${size}px`}
+				style:left={`${marker.x}px`}
+				style:top={`${marker.y}px`}
+				style:min-width={`${size}px`}
 				style:height={`${size}px`}
-				style:--strength={0.25 + (0.65 * c.count) / max}
-				aria-label={label(c)}
-				aria-pressed={selectedKey === c.key}
-				onclick={() => (selectedKey = selectedKey === c.key ? null : c.key)}
-				title={label(c)}
+				style:--strength={0.25 + (0.65 * marker.count) / max}
+				aria-label={label(marker)}
+				aria-pressed={requestedMarker === marker.id}
+				onclick={() => selectMarker(marker)}
+				title={label(marker)}
 			>
-				{formatNumber(c.count, dateDisplay)}
+				{formatNumber(marker.count, dateDisplay)}
 			</button>
-		{/each}{/if}
+		{/each}
+	{/if}
 </div>
 <p class="legend" id={legendId}>
-	{#if showHeatmap}
+	{#if status === 'unavailable'}
+		{i18n.t('cards.worldClimbingMap.unavailable')}
+	{:else if showHeatmap}
 		{i18n.t('cards.worldClimbingMap.legendHeatmap')}
 	{:else}
 		{i18n.t('cards.worldClimbingMap.legend')}
@@ -205,13 +285,11 @@
 		aria-label={i18n.t('cards.worldClimbingMap.ariaSelectedMapPlaces')}
 		aria-live="polite"
 	>
-		<h2>{label(selected)}</h2>
+		<h2>{label(selected.marker)}</h2>
 		{#if selected.places.length > 1}<button
 				type="button"
 				onclick={() => {
-					// Small floor so close places separate; the spread padding keeps all of them in view.
-					customView = fitMapPlaces(selected.places, centre, 8);
-					selectedKey = null;
+					if (map && renderer && selected) renderer.fitClimbingPlaces(map, selected.places);
 				}}
 			>
 				{i18n.t('cards.worldClimbingMap.buttonZoomToThesePlaces')}
@@ -283,12 +361,26 @@
 		outline: 3px solid var(--accent);
 		outline-offset: 3px;
 	}
-	.heatmap-toggle {
-		min-height: 2.25rem;
+	.mode-select {
+		padding: 0.2rem;
+		border: 1px solid var(--line);
+		border-radius: 0.65rem;
+		background: var(--surface-2);
+	}
+	.mode-select button {
+		min-height: 2rem;
 		font-weight: 700;
 	}
-	.heatmap-toggle:hover {
+	.mode-select button[aria-pressed='false'] {
+		background: transparent;
+		border-color: transparent;
+	}
+	button:hover:not(:disabled) {
 		border-color: var(--accent-2);
+	}
+	button:disabled {
+		cursor: default;
+		opacity: 0.6;
 	}
 	.world-map {
 		position: relative;
@@ -300,35 +392,22 @@
 		border-radius: 1rem;
 		overflow: hidden;
 	}
-	.world-map svg {
-		width: 100%;
-		height: 100%;
+	.map-canvas {
 		position: absolute;
 		inset: 0;
 	}
-	.land {
-		fill: none;
-		stroke: var(--ink-muted);
-		stroke-width: 0.6;
-		vector-effect: non-scaling-stroke;
-		opacity: 0.55;
+	.map-canvas :global(canvas:focus-visible) {
+		outline: 3px solid var(--accent);
+		outline-offset: -3px;
 	}
-	.heatmap {
+	.map-loading {
 		position: absolute;
 		inset: 0;
+		display: grid;
+		place-items: center;
+		margin: 0;
+		color: var(--ink-muted);
 		pointer-events: none;
-	}
-	.hotspot {
-		position: absolute;
-		width: clamp(3.5rem, 12%, 8rem);
-		aspect-ratio: 1;
-		transform: translate(-50%, -50%);
-		background: radial-gradient(
-			circle closest-side,
-			color-mix(in srgb, var(--heat-3) var(--heat), var(--accent-2)),
-			color-mix(in srgb, var(--accent-2) 50%, transparent) 48%,
-			transparent
-		);
 	}
 	.marker {
 		position: absolute;

@@ -197,8 +197,6 @@ Components: `TickTypeIcon.svelte`, `StyleBadge.svelte`. Keep icons SVG-inline so
 
 ## Theme & app shell
 
-- The climbing map's Heatmap view uses the same filtered place counts, projection, and viewport as the default markers. Keep both views self-contained and retain exact logbook drill-downs in the mapped places table. See `e2e/worldMap.spec.ts`.
-
 - Logbook long notes use native details/summary: swap the truncated and full text inside the summary with open-state CSS so expansion shows the comment only once and stays keyboard accessible without JavaScript.
 
 - Mobile logbook (#478): on viewports ≤860px, table rows render as responsive cards styled after Recent activities, with interactive sort pills in the header, rather than horizontal table scroll. Above 860px the 11-column table keeps a horizontally scrollable `.table-wrap` (`overflow-x: auto`) because the sidebar leaves it too narrow on many laptops; without the wrapper fallback the trailing columns are clipped and unreachable.
@@ -542,7 +540,7 @@ _Add a row when you change behaviour agents must know about._
 
 - Accessibility regressions #300–#302: small tinted count/status pills use ink text; interactive crag SVGs use a named group and individually named links. Weather fixtures audit full dashboard/logbook/sectors pages in both themes.
 
-World map (#313): `/map` uses bundled public-domain Natural Earth outlines, server-side ascent/place aggregation, native marker controls and a values table. Glowing markers use ascent counts; glow is the only display style, with no mode toggle. Stable `place` identity and `mapVenue` filters must survive logbook sort/page/form navigation. Shortest longitude arc and circular means prevent dateline splits; no third-party map requests or private notes.
+World map (#313). MapLibre serves a bundled Natural Earth basemap and a same-origin worker. Places is the default. Places clusters sum ascent counts, and the Heatmap layer uses individual places with ascent-count weights. The switch preserves the camera. Fit places unwraps the shortest longitude arc across the date line. Keep the exact logbook links and the mapped places table available without WebGL, and keep both layers free of third-party requests or private notes. See `e2e/worldMap.spec.ts`.
 
 - Weather drill-downs (#307): the Weather conditions card links each condition row and entire daily-high bar to the logbook. Temperature ranges use `weatherHighMin` (inclusive) and `weatherHighMax` (exclusive), in Celsius, and persist through filtering, sorting and pagination. Card counts are outdoor location-days; the logbook shows every matching ascent, so counts can differ. The logbook Weather column shows cached daily high/low and precipitation plus notable condition chips on screens at least 1280px wide; smaller screens hide its header and cells and show the condition chips in the route cell instead. Indoor or uncached rows show a dash. No weather requests are made while viewing pages.
 

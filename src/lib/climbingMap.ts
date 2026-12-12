@@ -73,60 +73,27 @@ export function longitudeCentre(points: { lon: number }[]): number {
 	}
 	return wrapLongitude((start + end) / 2);
 }
-export function projectMapPoint(
-	lat: number,
-	lon: number,
-	centre: number
-): { x: number; y: number } {
-	return { x: 500 + (wrapLongitude(lon - centre) / 360) * 1000, y: ((90 - lat) / 180) * 500 };
+/** Web Mercator stops short of the poles. Keep stored locations untouched. */
+export function mapLatitude(lat: number): number {
+	return Math.max(-85.051129, Math.min(85.051129, lat));
 }
-export type MapView = { x: number; y: number; width: number; height: number };
-export function fitMapPlaces(points: ClimbingPlace[], centre: number, minWidth = 80): MapView {
-	if (!points.length) return { x: 0, y: 0, width: 1000, height: 500 };
-	const coords = points.map((p) => projectMapPoint(p.lat, p.lon, centre));
-	const minX = Math.min(...coords.map((p) => p.x)),
-		maxX = Math.max(...coords.map((p) => p.x)),
-		minY = Math.min(...coords.map((p) => p.y)),
-		maxY = Math.max(...coords.map((p) => p.y));
-	const width = Math.min(1000, Math.max(minWidth, (maxX - minX) * 1.4, (maxY - minY) * 2.8));
-	return {
-		x: (minX + maxX - width) / 2,
-		y: Math.max(0, Math.min(500 - width / 2, (minY + maxY - width / 2) / 2)),
-		width,
-		height: width / 2
-	};
-}
-/** Bin by a fixed projected grid at the current zoom; each place belongs to one cluster. */
-export function clusterMapPlaces(
-	points: ClimbingPlace[],
-	view: MapView,
-	centre: number,
-	columns = 12
-) {
-	const cell = view.width / columns;
-	const groups = new Map<
-		string,
-		{ x: number; y: number; count: number; places: ClimbingPlace[] }
-	>();
-	for (const place of points) {
-		const p = projectMapPoint(place.lat, place.lon, centre);
-		if (p.x < view.x || p.x > view.x + view.width || p.y < view.y || p.y > view.y + view.height)
-			continue;
-		const key = `${Math.floor(p.x / cell)}:${Math.floor(p.y / cell)}`;
-		const group = groups.get(key) ?? { x: 0, y: 0, count: 0, places: [] };
-		group.x += p.x * place.count;
-		group.y += p.y * place.count;
-		group.count += place.count;
-		group.places.push(place);
-		groups.set(key, group);
+
+/** Unwrap longitude around the shortest arc so fitBounds works across the date line. */
+export function mapPlaceBounds(places: ClimbingPlace[]): [number, number, number, number] {
+	const centre = longitudeCentre(places);
+	let west = Infinity,
+		south = Infinity,
+		east = -Infinity,
+		north = -Infinity;
+	for (const place of places) {
+		const lon = centre + wrapLongitude(place.lon - centre);
+		const lat = mapLatitude(place.lat);
+		west = Math.min(west, lon);
+		south = Math.min(south, lat);
+		east = Math.max(east, lon);
+		north = Math.max(north, lat);
 	}
-	return [...groups].map(([key, g]) => ({
-		key,
-		x: g.x / g.count,
-		y: g.y / g.count,
-		count: g.count,
-		places: g.places
-	}));
+	return [west, south, east, north];
 }
 
 /** Upstream holding area, not a climbing destination. Keep its logbook data. */
