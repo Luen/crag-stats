@@ -197,6 +197,8 @@ Components: `TickTypeIcon.svelte`, `StyleBadge.svelte`. Keep icons SVG-inline so
 
 ## Theme & app shell
 
+- The climbing map's Heatmap view uses the same filtered place counts, projection, and viewport as the default markers. Keep both views self-contained and retain exact logbook drill-downs in the mapped places table. See `e2e/worldMap.spec.ts`.
+
 - Logbook long notes use native details/summary: swap the truncated and full text inside the summary with open-state CSS so expansion shows the comment only once and stays keyboard accessible without JavaScript.
 
 - Mobile logbook (#478): on viewports ≤860px, table rows render as responsive cards styled after Recent activities, with interactive sort pills in the header, rather than horizontal table scroll. Above 860px the 11-column table keeps a horizontally scrollable `.table-wrap` (`overflow-x: auto`) because the sidebar leaves it too narrow on many laptops; without the wrapper fallback the trailing columns are clipped and unreachable.

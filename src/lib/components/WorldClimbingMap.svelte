@@ -20,14 +20,19 @@
 		places,
 		dateDisplay = DEFAULT_DATE_DISPLAY
 	}: { places: ClimbingPlace[]; dateDisplay?: DateDisplay } = $props();
+	const legendId = $props.id();
 	const i18n = useI18n();
 	const centre = $derived(longitudeCentre(places));
+	let showHeatmap = $state(false);
 	let customView = $state<MapView | null>(null);
 	const view = $derived(customView ?? fitMapPlaces(places, centre));
 	let selectedKey = $state<string | null>(null);
 	const clusters = $derived(clusterMapPlaces(places, view, centre));
 	const selected = $derived(clusters.find((c) => c.key === selectedKey));
 	const max = $derived(Math.max(1, ...clusters.map((c) => c.count)));
+	// Smaller cells retain the shape of nearby hotspots and bound the number of gradients.
+	const hotspots = $derived(showHeatmap ? clusterMapPlaces(places, view, centre, 48) : []);
+	const peakHeat = $derived(Math.log1p(Math.max(1, ...hotspots.map((spot) => spot.count))));
 	const outline = $derived(
 		land
 			.map((ring) => {
@@ -130,11 +135,23 @@
 			{i18n.t('cards.worldClimbingMap.buttonWorld')}
 		</button>
 	</div>
+	<button
+		type="button"
+		class="heatmap-toggle"
+		aria-pressed={showHeatmap}
+		onclick={() => {
+			showHeatmap = !showHeatmap;
+			selectedKey = null;
+		}}
+	>
+		{i18n.t('cards.worldClimbingMap.buttonHeatmap')}
+	</button>
 </div>
 <div
 	class="world-map"
 	role="group"
 	aria-label={i18n.t('cards.worldClimbingMap.ariaWorldwideClimbingPlaces')}
+	aria-describedby={legendId}
 >
 	<svg
 		viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
@@ -143,27 +160,44 @@
 	>
 		<path class="land" d={outline} />
 	</svg>
-	{#each clusters as c (c.key)}
-		{@const size = 28 + 24 * Math.sqrt(c.count / max)}
-		<button
-			type="button"
-			class="marker glow"
-			style:left={`${((c.x - view.x) / view.width) * 100}%`}
-			style:top={`${((c.y - view.y) / view.height) * 100}%`}
-			style:width={`${size}px`}
-			style:height={`${size}px`}
-			style:--strength={0.25 + (0.65 * c.count) / max}
-			aria-label={label(c)}
-			aria-pressed={selectedKey === c.key}
-			onclick={() => (selectedKey = selectedKey === c.key ? null : c.key)}
-			title={label(c)}
-		>
-			{formatNumber(c.count, dateDisplay)}
-		</button>
-	{/each}
+	{#if showHeatmap}
+		<div class="heatmap" aria-hidden="true">
+			{#each hotspots as spot (spot.key)}
+				{@const strength = Math.log1p(spot.count) / peakHeat}
+				<span
+					class="hotspot"
+					style:left={`${((spot.x - view.x) / view.width) * 100}%`}
+					style:top={`${((spot.y - view.y) / view.height) * 100}%`}
+					style:--heat={`${strength * 100}%`}
+					style:opacity={0.32 + strength * 0.62}
+				></span>
+			{/each}
+		</div>
+	{:else}{#each clusters as c (c.key)}
+			{@const size = 28 + 24 * Math.sqrt(c.count / max)}
+			<button
+				type="button"
+				class="marker glow"
+				style:left={`${((c.x - view.x) / view.width) * 100}%`}
+				style:top={`${((c.y - view.y) / view.height) * 100}%`}
+				style:width={`${size}px`}
+				style:height={`${size}px`}
+				style:--strength={0.25 + (0.65 * c.count) / max}
+				aria-label={label(c)}
+				aria-pressed={selectedKey === c.key}
+				onclick={() => (selectedKey = selectedKey === c.key ? null : c.key)}
+				title={label(c)}
+			>
+				{formatNumber(c.count, dateDisplay)}
+			</button>
+		{/each}{/if}
 </div>
-<p class="legend">
-	{i18n.t('cards.worldClimbingMap.legend')}
+<p class="legend" id={legendId}>
+	{#if showHeatmap}
+		{i18n.t('cards.worldClimbingMap.legendHeatmap')}
+	{:else}
+		{i18n.t('cards.worldClimbingMap.legend')}
+	{/if}
 </p>
 {#if selected}
 	<section
@@ -249,6 +283,13 @@
 		outline: 3px solid var(--accent);
 		outline-offset: 3px;
 	}
+	.heatmap-toggle {
+		min-height: 2.25rem;
+		font-weight: 700;
+	}
+	.heatmap-toggle:hover {
+		border-color: var(--accent-2);
+	}
 	.world-map {
 		position: relative;
 		width: 100%;
@@ -271,6 +312,23 @@
 		stroke-width: 0.6;
 		vector-effect: non-scaling-stroke;
 		opacity: 0.55;
+	}
+	.heatmap {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+	.hotspot {
+		position: absolute;
+		width: clamp(3.5rem, 12%, 8rem);
+		aspect-ratio: 1;
+		transform: translate(-50%, -50%);
+		background: radial-gradient(
+			circle closest-side,
+			color-mix(in srgb, var(--heat-3) var(--heat), var(--accent-2)),
+			color-mix(in srgb, var(--accent-2) 50%, transparent) 48%,
+			transparent
+		);
 	}
 	.marker {
 		position: absolute;

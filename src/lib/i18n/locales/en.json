@@ -1126,6 +1126,7 @@
 			"ariaZoomIn": "Zoom in",
 			"ariaZoomOut": "Zoom out",
 			"buttonFitPlaces": "Fit places",
+			"buttonHeatmap": "Heatmap",
 			"buttonWorld": "World",
 			"buttonZoomToThesePlaces": "Zoom to these places",
 			"credit": "Outline: {naturalEarth} (public domain). Locations are from your cached logbook and may be approximate.",
@@ -1134,6 +1135,7 @@
 			"labelMarkerCluster": "{places} places · {ascents} ascents",
 			"labelMarkerSingle": "{place} · {ascents} ascents",
 			"legend": "Larger, brighter glows mean more logged ascents. Nearby places cluster at this zoom. Select a marker for details.",
+			"legendHeatmap": "Warmer colours show where you logged more ascents at this zoom. See the mapped places table for exact counts.",
 			"linkNaturalEarth": "Natural Earth",
 			"linkPlaceAscents": "{name}{country}: {ascents} ascents",
 			"metaRoutesAndDates": "{routes} routes · {first}–{last}"

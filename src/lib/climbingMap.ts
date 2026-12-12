@@ -97,8 +97,13 @@ export function fitMapPlaces(points: ClimbingPlace[], centre: number, minWidth =
 	};
 }
 /** Bin by a fixed projected grid at the current zoom; each place belongs to one cluster. */
-export function clusterMapPlaces(points: ClimbingPlace[], view: MapView, centre: number) {
-	const cell = view.width / 12;
+export function clusterMapPlaces(
+	points: ClimbingPlace[],
+	view: MapView,
+	centre: number,
+	columns = 12
+) {
+	const cell = view.width / columns;
 	const groups = new Map<
 		string,
 		{ x: number; y: number; count: number; places: ClimbingPlace[] }
