@@ -1116,6 +1116,7 @@
 			"unitSessions": "{count, plural, one {séance} other {séances}}"
 		},
 		"worldClimbingMap": {
+			"ariaMapDisplay": "",
 			"ariaMapNavigation": "Navigation sur la carte",
 			"ariaPanEast": "Panner vers l'est",
 			"ariaPanNorth": "Panner vers le nord",
@@ -1126,17 +1127,25 @@
 			"ariaZoomIn": "Zoom avant",
 			"ariaZoomOut": "Zoom arrière",
 			"buttonFitPlaces": "Ajuster aux lieux",
+			"buttonHeatmap": "",
+			"buttonPlaces": "",
 			"buttonWorld": "Monde",
 			"buttonZoomToThesePlaces": "Zoomer sur ces lieux",
 			"credit": "Contour : {naturalEarth} (domaine public). Les emplacements proviennent de votre carnet de croix en cache et peuvent être approximatifs.",
+			"gestureCommandZoom": "",
+			"gestureCtrlZoom": "",
+			"gestureTouchPan": "",
 			"labelDateUnknown": "Date inconnue",
 			"labelDateUnknownLower": "date inconnue",
 			"labelMarkerCluster": "{places} lieux · {ascents} ascensions",
 			"labelMarkerSingle": "{place} · {ascents} ascensions",
 			"legend": "Un halo plus grand et plus lumineux indique davantage d'ascensions enregistrées. Les lieux proches sont regroupés à ce niveau de zoom. Sélectionnez un repère pour voir les détails.",
+			"legendHeatmap": "",
 			"linkNaturalEarth": "Natural Earth",
 			"linkPlaceAscents": "{name}{country} : {ascents} ascensions",
-			"metaRoutesAndDates": "{routes} voies · {first}–{last}"
+			"loading": "",
+			"metaRoutesAndDates": "{routes} voies · {first}–{last}",
+			"unavailable": ""
 		},
 		"yearlyStats": {
 			"ariaChartMode": "Mode de graphique",

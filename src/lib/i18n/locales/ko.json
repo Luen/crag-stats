@@ -1116,6 +1116,7 @@
 			"unitSessions": "{count, plural, other {세션}}"
 		},
 		"worldClimbingMap": {
+			"ariaMapDisplay": "",
 			"ariaMapNavigation": "지도 탐색",
 			"ariaPanEast": "동쪽으로 이동",
 			"ariaPanNorth": "북쪽으로 이동",
@@ -1126,17 +1127,25 @@
 			"ariaZoomIn": "확대",
 			"ariaZoomOut": "축소",
 			"buttonFitPlaces": "장소에 맞춤",
+			"buttonHeatmap": "",
+			"buttonPlaces": "",
 			"buttonWorld": "전 세계",
 			"buttonZoomToThesePlaces": "이 장소들로 확대",
 			"credit": "윤곽선: {naturalEarth} (퍼블릭 도메인). 위치는 캐시된 로그북 기준이며 대략적일 수 있습니다.",
+			"gestureCommandZoom": "",
+			"gestureCtrlZoom": "",
+			"gestureTouchPan": "",
 			"labelDateUnknown": "날짜 미상",
 			"labelDateUnknownLower": "날짜 미상",
 			"labelMarkerCluster": "{places}개 장소 · {ascents}회 등반",
 			"labelMarkerSingle": "{place} · {ascents}회 등반",
 			"legend": "빛이 크고 밝을수록 기록된 등반이 많습니다. 현재 확대 수준에서는 가까운 장소들이 묶여 표시됩니다. 자세한 정보를 보려면 마커를 선택하세요.",
+			"legendHeatmap": "",
 			"linkNaturalEarth": "Natural Earth",
 			"linkPlaceAscents": "{name}{country}: {ascents}회 등반",
-			"metaRoutesAndDates": "{routes}개 루트 · {first}–{last}"
+			"loading": "",
+			"metaRoutesAndDates": "{routes}개 루트 · {first}–{last}",
+			"unavailable": ""
 		},
 		"yearlyStats": {
 			"ariaChartMode": "차트 모드",

@@ -1116,6 +1116,7 @@
 			"unitSessions": "{count, plural, one {sessione} other {sessioni}}"
 		},
 		"worldClimbingMap": {
+			"ariaMapDisplay": "",
 			"ariaMapNavigation": "Navigazione mappa",
 			"ariaPanEast": "Sposta a est",
 			"ariaPanNorth": "Sposta a nord",
@@ -1126,17 +1127,25 @@
 			"ariaZoomIn": "Ingrandisci",
 			"ariaZoomOut": "Riduci",
 			"buttonFitPlaces": "Adatta luoghi",
+			"buttonHeatmap": "",
+			"buttonPlaces": "",
 			"buttonWorld": "Mondo",
 			"buttonZoomToThesePlaces": "Ingrandisci su questi luoghi",
 			"credit": "Contorno: {naturalEarth} (dominio pubblico). Le posizioni provengono dal tuo registro memorizzato in cache e potrebbero essere approssimative.",
+			"gestureCommandZoom": "",
+			"gestureCtrlZoom": "",
+			"gestureTouchPan": "",
 			"labelDateUnknown": "Data sconosciuta",
 			"labelDateUnknownLower": "data sconosciuta",
 			"labelMarkerCluster": "{places} luoghi · {ascents} salite",
 			"labelMarkerSingle": "{place} · {ascents} salite",
 			"legend": "Bagliori più grandi e luminosi indicano più salite registrate. I luoghi vicini si raggruppano a questo livello di zoom. Seleziona un segnaposto per i dettagli.",
+			"legendHeatmap": "",
 			"linkNaturalEarth": "Natural Earth",
 			"linkPlaceAscents": "{name}{country}: {ascents} salite",
-			"metaRoutesAndDates": "{routes} vie · {first}–{last}"
+			"loading": "",
+			"metaRoutesAndDates": "{routes} vie · {first}–{last}",
+			"unavailable": ""
 		},
 		"yearlyStats": {
 			"ariaChartMode": "Modalità grafico",
