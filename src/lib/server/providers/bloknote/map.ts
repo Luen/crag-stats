@@ -1,0 +1,240 @@
+/**
+ * Bloknote `org.bloknote.logbook.tick` → canonical ascent (#529).
+ *
+ * Lexicon pinned at ecstrema/bloknote@017890c (13 December 2026). `knownValues` are open
+ * sets, so unknown strings are tolerated rather than rejected.
+ */
+import { createHash } from 'node:crypto';
+import { detectAndParseGrade } from '#lib/grades';
+import type { GradeSystem } from '#lib/grades/conversions';
+import { classifyTick, type CanonicalAscent, type CanonicalRoute } from '../types';
+import type { AtprotoRecord } from './atproto';
+import { isOsmElementRef, osmKey, type OsmElementRef, type OsmRouteInfo } from './osm';
+
+export const BLOKNOTE_PROVIDER = 'bloknote';
+
+export type BloknoteTick = {
+	subject?: OsmElementRef;
+	outcome?: string;
+	sendStyle?: string;
+	attemptStyle?: string;
+	hangs?: number;
+	ascentInfo?: string[];
+	comment?: string;
+	name?: string;
+	grade?: string;
+	locationHint?: string[];
+	climbedAt?: string;
+	createdAt?: string;
+};
+
+const str = (v: unknown, max: number): string | undefined =>
+	typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : undefined;
+
+/** Pure: keep only well-typed lexicon fields; never throws on malformed records. */
+export function readTick(value: unknown): BloknoteTick | null {
+	if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+	const v = value as Record<string, unknown>;
+	if (v.$type !== undefined && v.$type !== 'org.bloknote.logbook.tick') return null;
+	return {
+		subject: isOsmElementRef(v.subject)
+			? {
+					type: v.subject.type,
+					id: v.subject.id,
+					version:
+						typeof (v.subject as { version?: unknown }).version === 'number'
+							? ((v.subject as { version: number }).version ?? null)
+							: null
+				}
+			: undefined,
+		outcome: str(v.outcome, 40),
+		sendStyle: str(v.sendStyle, 40),
+		attemptStyle: str(v.attemptStyle, 40),
+		hangs: typeof v.hangs === 'number' && Number.isInteger(v.hangs) ? v.hangs : undefined,
+		ascentInfo: Array.isArray(v.ascentInfo)
+			? v.ascentInfo.filter((s): s is string => typeof s === 'string').map((s) => s.toLowerCase())
+			: undefined,
+		comment: str(v.comment, 3000),
+		name: str(v.name, 300),
+		grade: str(v.grade, 40),
+		locationHint: Array.isArray(v.locationHint)
+			? v.locationHint
+					.filter((s): s is string => typeof s === 'string' && s.trim() !== '')
+					.map((s) => s.trim().slice(0, 300))
+					.slice(0, 50)
+			: undefined,
+		climbedAt: str(v.climbedAt, 64),
+		createdAt: str(v.createdAt, 64)
+	};
+}
+
+/**
+ * Pure: Bloknote outcome/style → one of our tick keys. Returns null for a minimal tick
+ * (no outcome), which is stored but counts as neither a send nor an attempt.
+ */
+export function tickTypeFor(tick: BloknoteTick): string | null {
+	const info = new Set(tick.ascentInfo ?? []);
+	const outcome = tick.outcome?.toLowerCase();
+	if (outcome === 'send') {
+		if (info.has('solo')) return info.has('toprope') ? 'roped solo' : 'solo';
+		if (info.has('toprope')) return 'top rope';
+		if (info.has('dab')) return 'dab';
+		switch (tick.sendStyle?.toLowerCase()) {
+			case 'onsight':
+				return 'onsight';
+			case 'flash':
+				return 'flash';
+			case 'pinkpoint':
+				return 'pink point';
+			default:
+				// Lexicon: redpoint is the default send style.
+				return 'red point';
+		}
+	}
+	if (outcome === 'attempt') {
+		if (tick.attemptStyle?.toLowerCase() === 'bailed') return 'retreat';
+		// "to top" (and the hangdog the lexicon description names) → working the route.
+		return 'hang dog';
+	}
+	return null;
+}
+
+/** Written calendar day only; never shift through the server time zone. */
+export function ascentDay(iso: string | undefined): string | null {
+	const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? '');
+	if (!m) return null;
+	const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+	return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3]
+		? `${m[1]}-${m[2]}-${m[3]}`
+		: null;
+}
+
+const OSM_SCALE: Record<string, { expect: GradeSystem; system?: string; boulder?: boolean }> = {
+	french: { expect: 'french' },
+	yds_class: { expect: 'yds' },
+	ewbank: { expect: 'ewbank', system: 'AU' },
+	font: { expect: 'font', system: 'FB', boulder: true },
+	hueco: { expect: 'v_scale', system: 'V', boulder: true }
+};
+
+const EWBANK_COUNTRIES = new Set(['australia', 'new zealand', 'south africa']);
+
+type GradeFields = Pick<CanonicalRoute, 'gradeRaw' | 'gradeScore' | 'gradeBand' | 'gradeSystem'>;
+
+function unscored(text: string | null): GradeFields {
+	return { gradeRaw: text, gradeScore: null, gradeBand: null, gradeSystem: 'unknown' };
+}
+
+/**
+ * Pure: score a grade only when its scale is known and the parser agrees with it. Grade
+ * honesty: a bare "7" may be UIAA, Ewbank or V, so unknown scales keep raw text only.
+ */
+export function gradeFields(
+	text: string | null | undefined,
+	opts: { scale?: string | null; gearStyle?: string | null; country?: string | null }
+): GradeFields {
+	const raw = text?.trim() || null;
+	if (!raw) return unscored(null);
+	let expect: GradeSystem | null = null;
+	let system: string | undefined;
+	let gearStyle = opts.gearStyle ?? null;
+	if (opts.scale) {
+		const known = OSM_SCALE[opts.scale];
+		if (!known) return unscored(raw);
+		expect = known.expect;
+		system = known.system;
+		if (known.boulder) gearStyle = 'Boulder';
+	}
+	const parsed = detectAndParseGrade(raw, { gearStyle, gradeSystem: system });
+	if (parsed.score == null) return unscored(raw);
+	if (expect && parsed.system !== expect) return unscored(raw);
+	if (!expect && parsed.system === 'ewbank' && /^\d{1,2}$/.test(raw)) {
+		// Free-text grade with no scale: bare digits are Ewbank only where Ewbank is used.
+		if (!EWBANK_COUNTRIES.has((opts.country ?? '').trim().toLowerCase())) return unscored(raw);
+	}
+	return {
+		gradeRaw: raw,
+		gradeScore: parsed.score,
+		gradeBand: parsed.band?.id ?? null,
+		gradeSystem: parsed.system
+	};
+}
+
+/** Stable id for a route that is not on OSM: survives re-sync, so FA marks and overrides stick. */
+export function unmappedRouteId(tick: BloknoteTick): string {
+	const norm = (s: string | undefined) => (s ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+	const key = [norm(tick.name), norm(tick.grade), ...(tick.locationHint ?? []).map(norm)].join(
+		'\u001f'
+	);
+	return `name:${createHash('sha256').update(key).digest('hex').slice(0, 20)}`;
+}
+
+export type MapResult =
+	| { ok: true; ascent: CanonicalAscent }
+	| { ok: false; reason: 'invalid' | 'osm-missing' | 'no-route' };
+
+/**
+ * Pure: one listRecords entry → canonical ascent. `osm` holds looked-up OSM elements;
+ * a subject tick whose element is missing is skipped (`osm-missing`), never stored nameless.
+ */
+export function mapBloknoteTick(record: AtprotoRecord, osm: Map<string, OsmRouteInfo>): MapResult {
+	const tick = readTick(record.value);
+	if (!tick) return { ok: false, reason: 'invalid' };
+
+	let route: CanonicalRoute;
+	if (tick.subject) {
+		const info = osm.get(osmKey(tick.subject));
+		if (!info) return { ok: false, reason: 'osm-missing' };
+		const { type, id } = tick.subject;
+		route = {
+			provider: BLOKNOTE_PROVIDER,
+			externalId: `osm:${type}/${id}`,
+			name: info.name ?? tick.name ?? `OSM ${type} ${id}`,
+			...gradeFields(info.grade?.text, { scale: info.grade?.scale, gearStyle: info.gearStyle }),
+			gearStyle: info.gearStyle,
+			heightM: info.heightM,
+			bolts: info.bolts,
+			url: `https://www.openstreetmap.org/${type}/${id}`,
+			lat: info.lat,
+			lon: info.lon
+		};
+	} else {
+		if (!tick.name) return { ok: false, reason: 'no-route' };
+		const path = tick.locationHint ?? [];
+		route = {
+			provider: BLOKNOTE_PROVIDER,
+			externalId: unmappedRouteId(tick),
+			name: tick.name,
+			...gradeFields(tick.grade, { country: path[0] }),
+			country: path[0] ?? null,
+			cragName: path.at(-1) ?? null,
+			cragPath: path.length ? path.join(' > ') : null
+		};
+	}
+
+	const tickType = tickTypeFor(tick);
+	const { isSend, isAttempt } = classifyTick(tickType);
+	const ascentGearStyle = new Set(tick.ascentInfo ?? []).has('toprope') ? 'Top rope' : null;
+	return {
+		ok: true,
+		ascent: {
+			provider: BLOKNOTE_PROVIDER,
+			externalId: record.uri,
+			route,
+			ascentDate: ascentDay(tick.climbedAt),
+			logDate: tick.createdAt ?? null,
+			tickType,
+			tickLabel: tickType,
+			ascentGearStyle,
+			ascentGradeRaw: route.gradeRaw ?? null,
+			effectiveGradeRaw: route.gradeRaw ?? null,
+			effectiveGradeScore: route.gradeScore ?? null,
+			effectiveGradeBand: route.gradeBand ?? null,
+			// Public upstream, but stored as an owner-only note like every other comment.
+			comment: tick.comment ?? null,
+			isSend,
+			isAttempt,
+			rawJson: JSON.stringify(record.value)
+		}
+	};
+}
