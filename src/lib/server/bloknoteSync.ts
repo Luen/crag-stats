@@ -1,10 +1,10 @@
 /**
- * Read-only Bloknote sync (#529, draft). Bloknote stays the source of truth for its ticks:
- * every run pulls all public `org.bloknote.logbook.tick` records, upserts them, then prunes
- * local `bloknote` ascents that no longer exist upstream. Not wired into the scheduler or
- * Settings yet; see docs/dev/BLOKNOTE.md.
+ * Read-only Bloknote sync (#529). Bloknote stays the source of truth for its ticks: every
+ * run pulls all public `org.bloknote.logbook.tick` records, upserts them, then prunes local
+ * `bloknote` ascents that no longer exist upstream. `BLOKNOTE_HANDLE` makes this the logbook
+ * sync (see `logbookSync.ts`); docs/dev/BLOKNOTE.md has the details.
  */
-import { env } from './env';
+import { bloknoteHandle } from './env';
 import {
 	getOrCreateSyncState,
 	reconcileProviderAscents,
@@ -15,12 +15,9 @@ import { AtprotoError, BLOKNOTE_PROVIDER, pullBloknoteLogbook } from './provider
 import type { FetchLike, TxtResolver } from './providers/bloknote/atproto';
 import { refreshProjects } from './projects';
 import { syncIsCurrent } from './syncGeneration';
+import { triggerWeatherImport } from './weatherImport';
 
 let syncing = false;
-
-export function getBloknoteHandle(): string | null {
-	return env('BLOKNOTE_HANDLE').trim() || null;
-}
 
 export async function runBloknoteSync(deps?: {
 	fetch?: FetchLike;
@@ -28,7 +25,7 @@ export async function runBloknoteSync(deps?: {
 	sleep?: (ms: number) => Promise<void>;
 	handle?: string;
 }) {
-	const handle = deps?.handle ?? getBloknoteHandle();
+	const handle = deps?.handle ?? bloknoteHandle();
 	if (!handle) throw new Error('BLOKNOTE_HANDLE is not set');
 	if (syncing) return { skipped: true as const, reason: 'Sync already in progress' };
 
@@ -65,6 +62,8 @@ export async function runBloknoteSync(deps?: {
 			lastSuccessAt: new Date().toISOString(),
 			lastError: null
 		});
+		// Opt-in (WEATHER_IMPORT): OSM routes carry coordinates, so outdoor days can be cached.
+		triggerWeatherImport('after sync');
 		return {
 			skipped: false as const,
 			count: pull.ascents.length,

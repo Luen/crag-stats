@@ -92,9 +92,12 @@ export function tickTypeFor(tick: BloknoteTick): string | null {
 		}
 	}
 	if (outcome === 'attempt') {
-		if (tick.attemptStyle?.toLowerCase() === 'bailed') return 'retreat';
-		// "to top" (and the hangdog the lexicon description names) → working the route.
-		return 'hang dog';
+		const style = tick.attemptStyle?.toLowerCase();
+		if (style === 'bailed') return 'retreat';
+		// Reached the top with rests. Bloknote's "hangdog" only means "not known whether they
+		// topped out" (ecstrema/bloknote#543), so an attempt with no style stays generic.
+		if (style === 'to top') return 'hang dog';
+		return 'attempt';
 	}
 	return null;
 }

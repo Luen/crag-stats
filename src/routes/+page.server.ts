@@ -7,7 +7,7 @@ import { listActiveGoals } from '#lib/server/goals';
 import { listDashboardProjects } from '#lib/server/projects';
 import { loadProjectProgressRows } from '#lib/server/projectDetails';
 import { projectProgress } from '#lib/server/projectProgress';
-import { getSyncStatus } from '#lib/server/sync';
+import { getLogbookSyncStatus } from '#lib/server/logbookSync';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ cookies, url, parent, locals }) => {
@@ -44,7 +44,7 @@ export const load: PageServerLoad = async ({ cookies, url, parent, locals }) => 
 				stats.blurb.paragraphs[0] ??
 				'Self-hosted climbing analytics for a theCrag logbook: grade pyramids, CPR, projects and goals.'
 		},
-		sync: getSyncStatus(),
+		sync: getLogbookSyncStatus(),
 		gradeSystems,
 		displayUnits: units,
 		pyramidMode,

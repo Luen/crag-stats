@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { canTriggerSync } from '#lib/server/auth';
-import { runTheCragSync } from '#lib/server/sync';
+import { runLogbookSync } from '#lib/server/logbookSync';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request, url, locals }) => {
@@ -13,7 +13,7 @@ export const POST: RequestHandler = async ({ request, url, locals }) => {
 
 	const full = url.searchParams.get('full') === '1';
 	try {
-		const result = await runTheCragSync({ full });
+		const result = await runLogbookSync({ full });
 		return json({ ok: true, result });
 	} catch (err) {
 		return json(

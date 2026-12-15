@@ -90,6 +90,17 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST https://cragstats.example.com/a
 
 An empty file, a login page saved by mistake, or anything over 25 MB is rejected rather than imported. This endpoint does the same upsert-only import as the Settings form, so it never removes ascents that are missing from the file. It makes no request to theCrag: the export still has to come from your own browser or another tool you control.
 
+## Bloknote logbook
+
+[Bloknote](https://ecstrema.github.io/bloknote) keeps your ticks in your own AT Protocol account and links routes to OpenStreetMap. If Bloknote is where you log, set `BLOKNOTE_HANDLE` to your handle (for example `climber.example.com`) and restart. Bloknote then becomes your logbook source:
+
+- Sync reads your public Bloknote ticks on the `SYNC_CRON` schedule and from Settings → **Sync now**. No sign-in is needed.
+- Ticks you edit or delete in Bloknote are updated or removed here on the next sync.
+- The theCrag logbook sync is off. Bloknote can import your theCrag logbook, so syncing both would count every climb twice.
+- Routes linked to OpenStreetMap take their name, grade, discipline, and location from OpenStreetMap. Looking them up can take a few minutes for a large logbook.
+- A grade is only scored when its grading system is known. Other grades are shown as written but don't count towards grade charts.
+- Comments on your ticks stay private here, like every other note.
+
 ## Why there are no automatic CSV downloads
 
 Crag Stats never signs in to the theCrag website or downloads exports for you. theCrag's [terms](https://www.thecrag.com/terms#ownership-and-licenses) require all programmatic access to go through the API, and every export is a full logbook dump that is costly for their servers. Exporting and uploading the CSV yourself is fine.

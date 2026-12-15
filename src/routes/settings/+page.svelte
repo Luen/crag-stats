@@ -638,6 +638,14 @@
 		{#if data.sync.lastError}
 			<p class="err">{data.sync.lastError}</p>
 		{/if}
+		{#if data.syncConfiguration.mode === 'bloknote'}
+			<p class="hint">
+				<RichText
+					message={i18n.t('pages.settings.hintBloknoteLogbook')}
+					tokens={{ handle: { kind: 'code', text: 'BLOKNOTE_HANDLE' } }}
+				/>
+			</p>
+		{/if}
 		{#if data.syncConfiguration.configured}
 			<div class="actions">
 				<form method="POST" action="?/sync">

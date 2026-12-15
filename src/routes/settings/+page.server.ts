@@ -34,7 +34,7 @@ import {
 import {
 	env,
 	hasTheCragApiKey,
-	getTheCragSyncConfiguration,
+	getLogbookSyncConfiguration,
 	getRouteDataConfiguration
 } from '#lib/server/env';
 import { ingestLogbookCsv } from '#lib/server/csvIngest';
@@ -46,7 +46,7 @@ import {
 	refreshAllRouteHistory,
 	runRouteHistoryImport
 } from '#lib/server/routeHistoryImport';
-import { getSyncStatus, runTheCragSync } from '#lib/server/sync';
+import { getLogbookSyncStatus, runLogbookSync } from '#lib/server/logbookSync';
 import {
 	getWeatherImportStatus,
 	isWeatherImportEnabled,
@@ -59,9 +59,9 @@ export const load: PageServerLoad = async ({ cookies }) => {
 	const storedLocale = getAppSetting('locale');
 	return {
 		serverNow: Date.now(),
-		sync: getSyncStatus(),
+		sync: getLogbookSyncStatus(),
 		hasApiKey: hasTheCragApiKey(),
-		syncConfiguration: getTheCragSyncConfiguration(),
+		syncConfiguration: getLogbookSyncConfiguration(),
 		routeDataConfiguration: getRouteDataConfiguration(),
 		// Only an enabled language is a real default; anything else (Auto, a disabled or stale
 		// tag) falls back to Auto.
@@ -194,7 +194,7 @@ export const actions: Actions = {
 	sync: async ({ locals }) => {
 		if (!locals.authed) return fail(403);
 		try {
-			const result = await runTheCragSync();
+			const result = await runLogbookSync();
 			return { ok: true, result };
 		} catch (err) {
 			return fail(400, {
@@ -206,7 +206,7 @@ export const actions: Actions = {
 	fullSync: async ({ locals }) => {
 		if (!locals.authed) return fail(403);
 		try {
-			const result = await runTheCragSync({ full: true });
+			const result = await runLogbookSync({ full: true });
 			return { ok: true, result };
 		} catch (err) {
 			return fail(400, {

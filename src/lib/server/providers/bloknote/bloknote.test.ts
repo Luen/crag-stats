@@ -10,7 +10,7 @@ import {
 	type FetchLike
 } from './atproto';
 import { ascentDay, gradeFields, mapBloknoteTick, tickTypeFor, unmappedRouteId } from './map';
-import { overpassQuery, parseOsmClimbingTags, parseOverpassResponse } from './osm';
+import { lookupOsmRoutes, overpassQuery, parseOsmClimbingTags, parseOverpassResponse } from './osm';
 
 const DID = 'did:plc:aaaaaaaaaaaaaaaaaaaaaaaa';
 const osm = parseOverpassResponse(fixture.overpass);
@@ -140,7 +140,24 @@ describe('OSM tags', () => {
 				{ type: 'node', id: 2 },
 				{ type: 'way', id: 3 }
 			])
-		).toBe('[out:json][timeout:60];(node(id:1,2);way(id:3););out tags center;');
+		).toBe('[out:json][timeout:180];(node(id:1,2);way(id:3););out tags center;');
+	});
+
+	it('batches 1,000 elements per request and waits a minute between requests', async () => {
+		const refs = Array.from({ length: 1001 }, (_, i) => ({ type: 'node' as const, id: i + 1 }));
+		const waits: number[] = [];
+		let requests = 0;
+		await lookupOsmRoutes(refs, {
+			fetch: async () => {
+				requests++;
+				return json({ elements: [] });
+			},
+			sleep: async (ms) => {
+				waits.push(ms);
+			}
+		});
+		expect(requests).toBe(2);
+		expect(waits).toEqual([60_000]);
 	});
 
 	it('uses way centres as coordinates', () => {
@@ -178,6 +195,8 @@ describe('ticks', () => {
 		expect(tickTypeFor({ outcome: 'send', ascentInfo: ['solo'] })).toBe('solo');
 		expect(tickTypeFor({ outcome: 'attempt', attemptStyle: 'to top' })).toBe('hang dog');
 		expect(tickTypeFor({ outcome: 'attempt', attemptStyle: 'bailed' })).toBe('retreat');
+		expect(tickTypeFor({ outcome: 'attempt' })).toBe('attempt');
+		expect(tickTypeFor({ outcome: 'attempt', attemptStyle: 'hangdog' })).toBe('attempt');
 		expect(tickTypeFor({ outcome: 'something-new' })).toBeNull();
 		expect(tickTypeFor({})).toBeNull();
 	});

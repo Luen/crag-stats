@@ -26,8 +26,10 @@ export type OsmRouteInfo = {
 };
 
 export const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
-const CHUNK = 200;
-const MIN_GAP_MS = 1100;
+/** ~1,000 elements covers most logbooks in one request (Bloknote author's guidance, #529). */
+const CHUNK = 1000;
+/** A full minute between requests, as the public Overpass instances ask of bulk users. */
+const MIN_GAP_MS = 60_000;
 
 /**
  * Scale preference when an element carries several grades. Scales our parser reads
@@ -110,7 +112,7 @@ export function overpassQuery(refs: OsmElementRef[]): string {
 	const parts = (Object.keys(byType) as OsmElementType[])
 		.filter((t) => byType[t].length > 0)
 		.map((t) => `${t}(id:${byType[t].join(',')});`);
-	return `[out:json][timeout:60];(${parts.join('')});out tags center;`;
+	return `[out:json][timeout:180];(${parts.join('')});out tags center;`;
 }
 
 type OverpassElement = {

@@ -1,7 +1,7 @@
 import cron from 'node-cron';
-import { env, getTheCragSyncConfiguration } from './env';
+import { env, getLogbookSyncConfiguration } from './env';
 import { isRouteHistoryImportEnabled, triggerRouteHistoryImport } from './routeHistoryImport';
-import { getSyncStatus, runTheCragSync } from './sync';
+import { getLogbookSyncStatus, runLogbookSync } from './logbookSync';
 import { isWeatherImportEnabled, triggerWeatherImport } from './weatherImport';
 
 let started = false;
@@ -10,7 +10,7 @@ export function startScheduler() {
 	if (started) return;
 	if (typeof process === 'undefined') return;
 
-	const logbookConfigured = getTheCragSyncConfiguration().configured;
+	const logbookConfigured = getLogbookSyncConfiguration().configured;
 	// Route data and weather can run without a logbook sync: when CSV uploads are the
 	// logbook source, the API sync is suppressed but THECRAG_API_KEY still authorises
 	// route lookups, so the scheduler has to start for the imports alone.
@@ -42,7 +42,7 @@ function startLogbookSync() {
 	}
 
 	cron.schedule(expr, () => {
-		runTheCragSync().catch((err) => {
+		runLogbookSync().catch((err) => {
 			console.error(
 				'[crag-stats] scheduled sync failed:',
 				err instanceof Error ? err.message : err
@@ -80,13 +80,13 @@ function scheduleImportRuns() {
  * is retried on the next boot.
  */
 function runInitialSyncIfNeeded() {
-	const state = getSyncStatus();
+	const state = getLogbookSyncStatus();
 	if (state.lastSuccessAt) {
 		resumePendingImports();
 		return;
 	}
 	console.log('[crag-stats] no successful sync yet, starting initial sync');
-	runTheCragSync()
+	runLogbookSync()
 		.then((result) => {
 			if (!result.skipped) console.log(`[crag-stats] initial sync done (${result.count} ascents)`);
 		})

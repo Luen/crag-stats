@@ -55,7 +55,7 @@ export const variables = defineEnvVars({
 	},
 	BLOKNOTE_HANDLE: {
 		description:
-			'Draft (#529): Bloknote/AT Protocol handle or DID whose public ticks to read. Read-only; not yet scheduled',
+			'Bloknote (AT Protocol) handle or DID whose public ticks are the logbook (#529). Read-only; replaces the theCrag logbook sync, while THECRAG_API_KEY still backs route data',
 		schema: optionalString
 	},
 	CSV_INGEST_TOKEN: {
