@@ -4,13 +4,20 @@ import fixture from './providers/bloknote/fixtures/ticks.synthetic.json';
 import type { FetchLike } from './providers/bloknote/atproto';
 import { runBloknoteSync } from './bloknoteSync';
 import { db } from './db';
-import { ascents, routes } from './db/schema';
+import { ascents, osmElementCache, routes } from './db/schema';
 import { wipeAllData } from './wipe';
 
 const DID = 'did:plc:aaaaaaaaaaaaaaaaaaaaaaaa';
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
-function fakeNetwork(opts: { records: unknown[]; overpass?: unknown; pdsStatus?: number }) {
+const overpassCalls = { n: 0 };
+
+function fakeNetwork(opts: {
+	records: unknown[];
+	overpass?: unknown;
+	pdsStatus?: number;
+	now?: number;
+}) {
 	const fetchImpl: FetchLike = async (url) => {
 		if (url.startsWith('https://plc.directory/')) {
 			return json({
@@ -28,15 +35,22 @@ function fakeNetwork(opts: { records: unknown[]; overpass?: unknown; pdsStatus?:
 		if (url.startsWith('https://pds.example.com/')) {
 			return json({ records: opts.records }, opts.pdsStatus ?? 200);
 		}
+		overpassCalls.n++;
 		return json(opts.overpass ?? fixture.overpass);
 	};
-	return { fetch: fetchImpl, handle: DID, sleep: async () => {} };
+	return {
+		fetch: fetchImpl,
+		handle: DID,
+		sleep: async () => {},
+		now: () => opts.now ?? Date.parse('2026-12-15T00:00:00.000Z')
+	};
 }
 
 const bloknoteRows = () => db.select().from(ascents).where(eq(ascents.provider, 'bloknote')).all();
 
 beforeEach(() => {
 	wipeAllData();
+	overpassCalls.n = 0;
 });
 
 it('upserts every public tick, then prunes ticks deleted upstream', async () => {
@@ -53,8 +67,40 @@ it('upserts every public tick, then prunes ticks deleted upstream', async () => 
 	);
 });
 
+it('reuses cached OSM routes for a week, then refreshes them', async () => {
+	await runBloknoteSync(fakeNetwork({ records: fixture.records }));
+	expect(overpassCalls.n).toBe(1);
+	await runBloknoteSync(
+		fakeNetwork({ records: fixture.records, now: Date.parse('2026-12-21T00:00:00.000Z') })
+	);
+	expect(overpassCalls.n).toBe(1);
+	expect(bloknoteRows()).toHaveLength(3);
+	await runBloknoteSync(
+		fakeNetwork({ records: fixture.records, now: Date.parse('2026-12-23T00:00:00.000Z') })
+	);
+	expect(overpassCalls.n).toBe(2);
+});
+
+it('wipe clears the OSM cache', async () => {
+	await runBloknoteSync(fakeNetwork({ records: fixture.records }));
+	wipeAllData();
+	expect(db.select().from(osmElementCache).all()).toHaveLength(0);
+});
+
 it('keeps existing rows for ticks whose OSM element is missing from the lookup', async () => {
 	await runBloknoteSync(fakeNetwork({ records: fixture.records }));
+	const result = await runBloknoteSync(
+		fakeNetwork({ records: fixture.records.slice(0, 2), overpass: { elements: [] } })
+	);
+	// node/1001 is cached and fresh, so it still maps; nothing new was unseen.
+	expect(result).toMatchObject({ count: 2 });
+	expect(bloknoteRows()).toHaveLength(2);
+});
+
+it('keeps rows for unseen OSM elements that Overpass does not return', async () => {
+	await runBloknoteSync(fakeNetwork({ records: fixture.records }));
+	// Forget the lookups so both OSM elements are unseen again.
+	db.delete(osmElementCache).run();
 	const result = await runBloknoteSync(
 		fakeNetwork({ records: fixture.records, overpass: { elements: [] } })
 	);

@@ -27,7 +27,7 @@ export type OsmRouteInfo = {
 
 export const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
 /** ~1,000 elements covers most logbooks in one request (Bloknote author's guidance, #529). */
-const CHUNK = 1000;
+export const OVERPASS_BATCH = 1000;
 /** A full minute between requests, as the public Overpass instances ask of bulk users. */
 const MIN_GAP_MS = 60_000;
 
@@ -162,9 +162,9 @@ export async function lookupOsmRoutes(
 	const unique = [...new Map(refs.map((r) => [osmKey(r), r])).values()];
 	const sleep = deps.sleep ?? ((ms: number) => new Promise((r) => setTimeout(r, ms)));
 	const result = new Map<string, OsmRouteInfo>();
-	for (let i = 0; i < unique.length; i += CHUNK) {
+	for (let i = 0; i < unique.length; i += OVERPASS_BATCH) {
 		if (i > 0) await sleep(MIN_GAP_MS);
-		const chunk = unique.slice(i, i + CHUNK);
+		const chunk = unique.slice(i, i + OVERPASS_BATCH);
 		let res: Response;
 		try {
 			res = await deps.fetch(deps.url ?? OVERPASS_URL, {

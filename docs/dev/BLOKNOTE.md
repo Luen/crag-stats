@@ -18,6 +18,18 @@ Code: `src/lib/server/providers/bloknote/` (client, OSM lookup, mapper), `src/li
 
 `logbookMode()` returns `bloknote` whenever `BLOKNOTE_HANDLE` is set, ahead of `csv` and `api`. In that mode `getTheCragSyncConfiguration().configured` is false, so the theCrag API sync (and its prune) never runs, while `THECRAG_API_KEY` still backs route data for cached theCrag routes. This is deliberate: Bloknote users import theCrag and other logbooks into their AT Protocol account once and keep logging there, and the Bloknote author does not want imported ticks to keep a link to their source (#529). Running both syncs would count every imported climb twice, with no reliable way to match them.
 
+## OSM lookup cache
+
+`osm_element_cache` (migration 0024) stores each Overpass answer by element type and ID, including "not returned" (`info_json` null). The policy lives in `providers/bloknote/osmCache.ts` (pure, unit-tested) and the SQLite store in `src/lib/server/osmElementCache.ts`.
+
+- An answer with route info is fresh for 7 days, as the Bloknote author suggested; "not returned" is retried after a day, because mirrors can lag a new element.
+- Elements never looked up are always fetched. Stale ones refresh oldest first, capped so a sync sends at most one request (1,000 elements) unless it has more than that many unseen elements. A daily sync therefore usually sends no request and never waits out the 60 s gap; only a first sync of a large logbook does.
+- A failed or partial refresh keeps the cached answer. A failed lookup of an unseen element throws before reconcile.
+- Records don't pin an OSM version, so freshness is age-based only.
+- Wipe clears the table. It holds public OSM tags only, never logbook data.
+
+The Bloknote author also offered the `download.json` their build pipeline produces, a dump of every OSM climbing feature (a few MB, under 1 MB gzipped). Using it would avoid Overpass entirely but would tie this provider to Bloknote's build output, format, and hosting, so it's not used yet.
+
 ## Rules the mapper keeps
 
 - **IDs:** ascent `externalId` is the record's `at://` URI. OSM routes are `osm:<type>/<id>`. Unmapped routes are `name:<hash>` of the normalised name, grade, and location path, so FA marks and project overrides survive re-syncs.
@@ -30,6 +42,5 @@ Code: `src/lib/server/providers/bloknote/` (client, OSM lookup, mapper), `src/li
 
 ## Not done yet
 
-- A cache for OSM lookups (a migration), keyed by element and version. Records don't pin a version, so the cache still needs a periodic refresh to see OSM edits.
 - A grade scale for unmapped ticks, once Bloknote records one (ecstrema/bloknote#542).
 - Ticks moving into non-public AT Protocol spaces would need OAuth sign-in; the Bloknote author has no plans for that.

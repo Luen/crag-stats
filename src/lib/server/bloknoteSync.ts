@@ -13,6 +13,7 @@ import {
 } from './ingest';
 import { AtprotoError, BLOKNOTE_PROVIDER, pullBloknoteLogbook } from './providers/bloknote';
 import type { FetchLike, TxtResolver } from './providers/bloknote/atproto';
+import { dbOsmCache } from './osmElementCache';
 import { refreshProjects } from './projects';
 import { syncIsCurrent } from './syncGeneration';
 import { triggerWeatherImport } from './weatherImport';
@@ -23,6 +24,7 @@ export async function runBloknoteSync(deps?: {
 	fetch?: FetchLike;
 	resolveTxt?: TxtResolver;
 	sleep?: (ms: number) => Promise<void>;
+	now?: () => number;
 	handle?: string;
 }) {
 	const handle = deps?.handle ?? bloknoteHandle();
@@ -42,7 +44,9 @@ export async function runBloknoteSync(deps?: {
 		const pull = await pullBloknoteLogbook(handle, {
 			fetch: deps?.fetch ?? fetch,
 			resolveTxt: deps?.resolveTxt,
-			sleep: deps?.sleep
+			sleep: deps?.sleep,
+			now: deps?.now,
+			osmCache: dbOsmCache
 		});
 		if (!stillCurrent()) throw new Error('Sync cancelled because local data was cleared.');
 

@@ -8,7 +8,8 @@ import {
 	type TxtResolver
 } from './atproto';
 import { mapBloknoteTick, readTick } from './map';
-import { lookupOsmRoutes, type OsmElementRef } from './osm';
+import { type OsmElementRef } from './osm';
+import { memoryOsmCache, resolveOsmRoutes, type OsmCacheStore } from './osmCache';
 
 export type BloknotePull = {
 	identity: AtprotoIdentity;
@@ -29,7 +30,14 @@ export type BloknotePull = {
  */
 export async function pullBloknoteLogbook(
 	actor: string,
-	deps: { fetch: FetchLike; resolveTxt?: TxtResolver; sleep?: (ms: number) => Promise<void> }
+	deps: {
+		fetch: FetchLike;
+		resolveTxt?: TxtResolver;
+		sleep?: (ms: number) => Promise<void>;
+		/** OSM lookup cache; defaults to a per-call memory cache (every element fetched). */
+		osmCache?: OsmCacheStore;
+		now?: () => number;
+	}
 ): Promise<BloknotePull> {
 	const identity = await resolveIdentity(actor, deps);
 	const records = await listAllRecords(identity, TICK_COLLECTION, deps);
@@ -39,7 +47,12 @@ export async function pullBloknoteLogbook(
 		const subject = readTick(r.value)?.subject;
 		if (subject) refs.push(subject);
 	}
-	const osm = refs.length ? await lookupOsmRoutes(refs, deps) : new Map();
+	const osm = await resolveOsmRoutes(refs, {
+		fetch: deps.fetch,
+		sleep: deps.sleep,
+		now: deps.now,
+		cache: deps.osmCache ?? memoryOsmCache()
+	});
 
 	const ascents: CanonicalAscent[] = [];
 	const skipped = { invalid: 0, osmMissing: 0, noRoute: 0 };
