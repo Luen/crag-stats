@@ -262,6 +262,9 @@ export function getOrCreateSyncState(provider: string) {
 	return db.select().from(syncState).where(eq(syncState.provider, provider)).get()!;
 }
 
+/** Providers whose sync can be the install's first import (First Moves badge, #206). */
+const LOGBOOK_SYNC_PROVIDERS = new Set(['thecrag', 'bloknote']);
+
 export function updateSyncState(
 	provider: string,
 	patch: Partial<{
@@ -273,7 +276,7 @@ export function updateSyncState(
 	}>
 ) {
 	ensureSchema();
-	if (provider === 'thecrag' && patch.status === 'running') {
+	if (LOGBOOK_SYNC_PROVIDERS.has(provider) && patch.status === 'running') {
 		firstImportTokens.set(provider, beginFirstImport());
 	}
 	getOrCreateSyncState(provider);

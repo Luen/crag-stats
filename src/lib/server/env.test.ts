@@ -6,7 +6,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
  * name, so inferring from it would silently stop their API sync). These tests load the real
  * module rather than a mock, so the inference itself is covered.
  */
-const KEYS = ['THECRAG_API_KEY', 'THECRAG_USERNAME', 'CSV_INGEST_TOKEN'] as const;
+const KEYS = [
+	'THECRAG_API_KEY',
+	'THECRAG_USERNAME',
+	'CSV_INGEST_TOKEN',
+	'BLOKNOTE_HANDLE'
+] as const;
 
 async function loadEnv(vars: Partial<Record<(typeof KEYS)[number], string>>) {
 	for (const key of KEYS) delete process.env[key];
@@ -38,6 +43,27 @@ describe('logbook source (#504)', () => {
 		const env = await loadEnv({ THECRAG_API_KEY: 'key', THECRAG_USERNAME: 'sample-climber' });
 		expect(env.logbookMode()).toBe('api');
 		expect(env.getTheCragSyncConfiguration()).toEqual({ configured: true, mode: 'api' });
+	});
+
+	it('makes Bloknote the logbook and turns off the theCrag sync (#529)', async () => {
+		const env = await loadEnv({ THECRAG_API_KEY: 'key', BLOKNOTE_HANDLE: ' climber.example.com ' });
+		expect(env.logbookMode()).toBe('bloknote');
+		expect(env.bloknoteHandle()).toBe('climber.example.com');
+		expect(env.getTheCragSyncConfiguration()).toEqual({ configured: false, mode: 'bloknote' });
+		expect(env.getLogbookSyncConfiguration()).toEqual({ configured: true, mode: 'bloknote' });
+		// The key still backs route data for any theCrag routes already cached.
+		expect(env.hasTheCragApiKey()).toBe(true);
+	});
+
+	it('prefers Bloknote over an upload token, and ignores a blank handle', async () => {
+		expect(
+			(
+				await loadEnv({ CSV_INGEST_TOKEN: 'upload-token', BLOKNOTE_HANDLE: 'a.example.com' })
+			).logbookMode()
+		).toBe('bloknote');
+		expect((await loadEnv({ THECRAG_API_KEY: 'key', BLOKNOTE_HANDLE: '  ' })).logbookMode()).toBe(
+			'api'
+		);
 	});
 
 	it('treats a blank upload token as unset', async () => {
