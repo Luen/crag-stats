@@ -32,6 +32,8 @@ const server = (name: keyof typeof PORTS, env: Record<string, string>) => ({
 		THECRAG_API_KEY: '',
 		// Never sync with theCrag from tests, even when a placeholder API key is set.
 		SYNC_CRON: 'off',
+		// Keep browser runs offline: no GitHub release check from the sidebar.
+		UPDATE_CHECK: 'off',
 		TZ: 'Australia/Brisbane',
 		APP_PASSWORD: '',
 		...env
