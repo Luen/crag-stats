@@ -1241,6 +1241,8 @@
 		"githubRepo": "GitHub repository",
 		"goals": "Goals",
 		"installedVersion": "Installed app version",
+		"latestVersion": "latest {version}",
+		"updateAvailable": "Installed {current} — latest {latest} available",
 		"logbook": "Logbook",
 		"map": "Map & sectors",
 		"milestones": "Milestones",

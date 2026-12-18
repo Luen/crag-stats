@@ -1241,6 +1241,8 @@
 		"githubRepo": "GitHub-Repository",
 		"goals": "Ziele",
 		"installedVersion": "Installierte Version",
+		"latestVersion": "aktuell {version}",
+		"updateAvailable": "Installiert {current} — aktuell {latest} verfügbar",
 		"logbook": "Tourenbuch",
 		"map": "Karte & Sektoren",
 		"milestones": "Meilensteine",

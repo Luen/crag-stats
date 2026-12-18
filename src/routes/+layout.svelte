@@ -521,9 +521,16 @@
 				href="{data.githubUrl}/releases"
 				target="_blank"
 				rel="noreferrer"
-				title={t('nav.installedVersion')}
+				title={data.latestVersion
+					? t('nav.updateAvailable', {
+							current: data.appVersion,
+							latest: data.latestVersion
+						})
+					: t('nav.installedVersion')}
 			>
-				{data.appVersion}
+				{data.appVersion}{#if data.latestVersion}<span class="ver-latest">
+						({t('nav.latestVersion', { version: data.latestVersion })})
+					</span>{/if}
 			</a>
 		</div>
 	</aside>
@@ -775,6 +782,7 @@
 		border-radius: 0.4rem;
 		padding: 0.15rem 0.55rem;
 		font-variant-numeric: tabular-nums;
+		text-align: center;
 	}
 	.ver:hover {
 		color: var(--ink);
@@ -807,6 +815,9 @@
 		:global(html[data-sidebar='mini']) .ver {
 			font-size: 0.65rem;
 			padding: 0.1rem 0.35rem;
+		}
+		:global(html[data-sidebar='mini']) .ver-latest {
+			display: none;
 		}
 		:global(html[data-sidebar='mini']) .side nav a:hover .tip,
 		:global(html[data-sidebar='mini']) .side nav a:focus-visible .tip {
