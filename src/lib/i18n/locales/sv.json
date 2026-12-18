@@ -1241,6 +1241,8 @@
 		"githubRepo": "GitHub-arkiv",
 		"goals": "Mål",
 		"installedVersion": "Installerad appversion",
+		"latestVersion": "",
+		"updateAvailable": "",
 		"logbook": "Loggbok",
 		"map": "Karta & sektorer",
 		"milestones": "Milstolpar",
