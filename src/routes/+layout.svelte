@@ -21,10 +21,12 @@
 	const i18n = initI18n(() => data.locale);
 	const t = i18n.t;
 
+	const queryLocale = $derived(
+		matchSupportedLocale(page.url.searchParams.get('locale'), ENABLED_LOCALES)
+	);
 	let lastDataLocale: string | undefined;
 	let lastQueryLocale: string | null | undefined;
 	$effect(() => {
-		const queryLocale = matchSupportedLocale(page.url.searchParams.get('locale'), ENABLED_LOCALES);
 		if (data.locale !== lastDataLocale || queryLocale !== lastQueryLocale) {
 			lastDataLocale = data.locale;
 			lastQueryLocale = queryLocale;
@@ -40,9 +42,9 @@
 	 * of locales, cycling makes the last one several clicks away and hides the rest (#494).
 	 */
 	let localeMenuOpen = $state(false);
-	let localeWrap = $state<HTMLDivElement>();
-	let localeTrigger = $state<HTMLButtonElement>();
-	let localeItems = $state<HTMLButtonElement[]>([]);
+	let localeWrap: HTMLDivElement | undefined;
+	let localeTrigger: HTMLButtonElement | undefined;
+	const localeItems: (HTMLButtonElement | undefined)[] = [];
 	let localeFocusIndex = $state(0);
 
 	async function openLocaleMenu() {
@@ -406,7 +408,15 @@
 			>
 				<NavIcon name={THEME_ICON[theme]} />
 			</button>
-			<div class="locale-wrap" bind:this={localeWrap}>
+			<div
+				class="locale-wrap"
+				{@attach (node) => {
+					localeWrap = node;
+					return () => {
+						localeWrap = undefined;
+					};
+				}}
+			>
 				<button
 					type="button"
 					class="icon-btn locale"
@@ -415,7 +425,12 @@
 					aria-controls="header-locale-menu"
 					aria-label={t('language.triggerLabel', { current: currentLocaleName })}
 					title={t('language.triggerLabel', { current: currentLocaleName })}
-					bind:this={localeTrigger}
+					{@attach (node) => {
+						localeTrigger = node;
+						return () => {
+							localeTrigger = undefined;
+						};
+					}}
 					onclick={() => {
 						if (localeMenuOpen) closeLocaleMenu();
 						else void openLocaleMenu();
@@ -440,7 +455,12 @@
 								role="menuitemradio"
 								aria-checked={locale === currentLocale}
 								tabindex={index === localeFocusIndex ? 0 : -1}
-								bind:this={localeItems[index]}
+								{@attach (node) => {
+									localeItems[index] = node;
+									return () => {
+										localeItems[index] = undefined;
+									};
+								}}
 								onfocus={() => (localeFocusIndex = index)}
 								onclick={() => void chooseLocale(locale)}
 							>
@@ -521,9 +541,16 @@
 				href="{data.githubUrl}/releases"
 				target="_blank"
 				rel="noreferrer"
-				title={t('nav.installedVersion')}
+				title={data.latestVersion
+					? t('nav.updateAvailable', {
+							current: data.appVersion,
+							latest: data.latestVersion
+						})
+					: t('nav.installedVersion')}
 			>
-				{data.appVersion}
+				{data.appVersion}{#if data.latestVersion}<span class="ver-latest">
+						({t('nav.latestVersion', { version: data.latestVersion })})
+					</span>{/if}
 			</a>
 		</div>
 	</aside>
@@ -775,6 +802,7 @@
 		border-radius: 0.4rem;
 		padding: 0.15rem 0.55rem;
 		font-variant-numeric: tabular-nums;
+		text-align: center;
 	}
 	.ver:hover {
 		color: var(--ink);
@@ -807,6 +835,9 @@
 		:global(html[data-sidebar='mini']) .ver {
 			font-size: 0.65rem;
 			padding: 0.1rem 0.35rem;
+		}
+		:global(html[data-sidebar='mini']) .ver-latest {
+			display: none;
 		}
 		:global(html[data-sidebar='mini']) .side nav a:hover .tip,
 		:global(html[data-sidebar='mini']) .side nav a:focus-visible .tip {
