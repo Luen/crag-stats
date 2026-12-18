@@ -1241,6 +1241,8 @@
 		"githubRepo": "Repozytorium GitHub",
 		"goals": "Cele",
 		"installedVersion": "Zainstalowana wersja aplikacji",
+		"latestVersion": "",
+		"updateAvailable": "",
 		"logbook": "Wykaz przejść",
 		"map": "Mapa i sektory",
 		"milestones": "Kamienie milowe",

@@ -1241,6 +1241,8 @@
 		"githubRepo": "Repositório GitHub",
 		"goals": "Objetivos",
 		"installedVersion": "Versão da aplicação instalada",
+		"latestVersion": "",
+		"updateAvailable": "",
 		"logbook": "Livro de vias",
 		"map": "Mapa e setores",
 		"milestones": "Marcos",

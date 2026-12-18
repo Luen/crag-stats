@@ -1241,6 +1241,8 @@
 		"githubRepo": "GitHub 仓库",
 		"goals": "目标",
 		"installedVersion": "已安装应用版本",
+		"latestVersion": "",
+		"updateAvailable": "",
 		"logbook": "攀登日志",
 		"map": "地图与岩区",
 		"milestones": "里程碑",
