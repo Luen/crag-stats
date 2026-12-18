@@ -1,3 +1,5 @@
+import { env } from './env';
+
 const GITHUB_LATEST_RELEASE_URL = 'https://api.github.com/repos/Luen/crag-stats/releases/latest';
 const SUCCESS_TTL_MS = 6 * 60 * 60 * 1000;
 const ERROR_TTL_MS = 60 * 60 * 1000;
@@ -78,18 +80,35 @@ export async function refreshLatestVersion(
 	return inFlight;
 }
 
+const DISABLED_VALUES = new Set(['0', 'false', 'no', 'off']);
+
+/** Parse an `UPDATE_CHECK` value: on unless it is `off`, `false`, `no`, or `0`. */
+export function parseUpdateCheck(value: string | null | undefined): boolean {
+	return !DISABLED_VALUES.has((value ?? '').trim().toLowerCase());
+}
+
+/**
+ * Whether the GitHub release check may run, so owners who want no outbound request beyond
+ * their opted-in providers can turn it off with `UPDATE_CHECK=off`.
+ */
+export function updateCheckEnabled(): boolean {
+	return parseUpdateCheck(env('UPDATE_CHECK'));
+}
+
 /**
  * Return the latest GitHub release tag (`vX.Y.Z`) if it is strictly newer than `currentVersion`.
  * Never blocks SSR: stale/cold caches trigger a background refresh and return the last known value.
+ * When the check is disabled it returns null and never calls `fetch`.
  */
 export function getLatestVersion(
 	currentVersion: string,
-	options?: { fetchImpl?: typeof fetch; now?: () => number }
+	options?: { enabled?: boolean; fetchImpl?: typeof fetch; now?: () => number }
 ): string | null {
+	if (!(options?.enabled ?? updateCheckEnabled())) return null;
 	if (!parseSemver(currentVersion)) return null;
 
 	const now = options?.now ?? (() => Date.now());
-	if (now() >= expiresAt && !inFlight && !process.env.VITEST) {
+	if (now() >= expiresAt && !inFlight) {
 		void refreshLatestVersion(options?.fetchImpl ?? fetch, now);
 	}
 

@@ -18,7 +18,8 @@ export default defineConfig({
 		include: ['src/**/*.{test,spec}.ts'],
 		// Each test file gets its own in-memory SQLite (#lib/server/db opens DATABASE_PATH on
 		// import). Parallel workers sharing one WAL file failed with "disk I/O error" (#57).
-		env: { DATABASE_PATH: ':memory:' },
+		// UPDATE_CHECK=off keeps layout loads from calling the GitHub releases API.
+		env: { DATABASE_PATH: ':memory:', UPDATE_CHECK: 'off' },
 		reporters: ['default']
 	}
 });

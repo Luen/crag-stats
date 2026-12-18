@@ -39,6 +39,10 @@ Why: SvelteKit rejects form posts whose `Origin` doesn't match the server's idea
 
 Owner-facing setup, private-notes limits, and CSV vs API trade-offs live in the in-app guide (`/docs/logbook-sync` once the container is up; same Markdown as [`docs/guide/logbook-sync.md`](guide/logbook-sync.md)). Route-history / `impers` pacing stays in [`docs/dev/ROUTE_HISTORY.md`](dev/ROUTE_HISTORY.md).
 
+## Outbound requests
+
+Apart from theCrag (logbook sync, plus the opt-in route data import) and Open-Meteo (opt-in weather import), the app asks the GitHub releases API for the latest Crag Stats version so the sidebar can show when an update is available. It asks at most every six hours, or hourly after a failed check, and never blocks a page. Set `UPDATE_CHECK=off` to skip the request; the sidebar then shows only the installed version.
+
 ## Upgrade path
 
 1. `docker compose -f docker-compose.ghcr.yml pull`

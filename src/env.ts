@@ -58,6 +58,11 @@ export const variables = defineEnvVars({
 			'Opt-in: bearer token for POST /api/logbook/csv, so a companion uploader can submit a CSV export (unset disables the endpoint). Setting it makes CSV uploads the logbook source: THECRAG_API_KEY is then used only for route data and area lookups',
 		schema: optionalString
 	},
+	UPDATE_CHECK: {
+		description:
+			'Sidebar release check against the GitHub releases API (default on; off, false, no, or 0 disables)',
+		schema: optionalString
+	},
 	DISPLAY_LOCALE: {
 		description: 'Locale for dates/numbers (BCP 47, default en-AU)',
 		schema: optionalString

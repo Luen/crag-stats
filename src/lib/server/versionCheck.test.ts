@@ -5,8 +5,10 @@ import {
 	isNewerVersion,
 	normalizeVersionTag,
 	parseSemver,
+	parseUpdateCheck,
 	refreshLatestVersion,
-	resetVersionCheckCache
+	resetVersionCheckCache,
+	updateCheckEnabled
 } from './versionCheck';
 
 describe('versionCheck semver helpers', () => {
@@ -62,10 +64,12 @@ describe('refreshLatestVersion & getLatestVersion', () => {
 
 		const tag = await refreshLatestVersion(mockFetch, () => 1000);
 		expect(tag).toBe('v1.1.4');
-		expect(getLatestVersion('v1.1.3', { now: () => 2000 })).toBe('v1.1.4');
-		expect(getLatestVersion('v1.1.4', { now: () => 2000 })).toBeNull();
-		expect(getLatestVersion('v1.2.0', { now: () => 2000 })).toBeNull();
-		expect(getLatestVersion('dev', { now: () => 2000 })).toBeNull();
+		const opts = { enabled: true, fetchImpl: mockFetch, now: () => 2000 };
+		expect(getLatestVersion('v1.1.3', opts)).toBe('v1.1.4');
+		expect(getLatestVersion('v1.1.4', opts)).toBeNull();
+		expect(getLatestVersion('v1.2.0', opts)).toBeNull();
+		expect(getLatestVersion('dev', opts)).toBeNull();
+		expect(mockFetch).toHaveBeenCalledTimes(1);
 	});
 
 	it('handles non-OK responses and network errors without throwing', async () => {
@@ -84,6 +88,57 @@ describe('refreshLatestVersion & getLatestVersion', () => {
 
 		const failFetch = vi.fn<typeof fetch>().mockRejectedValue(new Error('timeout'));
 		expect(await refreshLatestVersion(failFetch, () => 2000)).toBe('v1.1.4');
-		expect(getLatestVersion('v1.1.3', { now: () => 3000 })).toBe('v1.1.4');
+		expect(
+			getLatestVersion('v1.1.3', { enabled: true, fetchImpl: failFetch, now: () => 3000 })
+		).toBe('v1.1.4');
+	});
+});
+
+describe('UPDATE_CHECK opt-out', () => {
+	beforeEach(() => {
+		resetVersionCheckCache();
+	});
+	it('is on by default and off for off, false, no, or 0', () => {
+		for (const value of [undefined, null, '', 'on', 'true', '1']) {
+			expect(parseUpdateCheck(value)).toBe(true);
+		}
+		for (const value of ['off', 'false', 'no', '0', ' OFF ']) {
+			expect(parseUpdateCheck(value)).toBe(false);
+		}
+	});
+
+	it('reads UPDATE_CHECK from the environment (off for the unit test run)', () => {
+		expect(updateCheckEnabled()).toBe(false);
+	});
+
+	it('never fetches and shows only the installed version when disabled', async () => {
+		const okFetch = vi
+			.fn<typeof fetch>()
+			.mockResolvedValue(new Response(JSON.stringify({ tag_name: 'v1.1.4' }), { status: 200 }));
+		await refreshLatestVersion(okFetch, () => 1000);
+		okFetch.mockClear();
+
+		expect(
+			getLatestVersion('v1.1.3', { enabled: false, fetchImpl: okFetch, now: () => 1e12 })
+		).toBeNull();
+		// No `enabled` override: falls back to UPDATE_CHECK, which vitest.config.ts sets to off.
+		expect(getLatestVersion('v1.1.3', { fetchImpl: okFetch, now: () => 1e12 })).toBeNull();
+		expect(okFetch).not.toHaveBeenCalled();
+	});
+
+	it('starts a background refresh when enabled and the cache is cold', async () => {
+		const okFetch = vi
+			.fn<typeof fetch>()
+			.mockResolvedValue(new Response(JSON.stringify({ tag_name: 'v1.1.4' }), { status: 200 }));
+		expect(
+			getLatestVersion('v1.1.3', { enabled: true, fetchImpl: okFetch, now: () => 1000 })
+		).toBeNull();
+		expect(okFetch).toHaveBeenCalledTimes(1);
+		await vi.waitFor(() =>
+			expect(
+				getLatestVersion('v1.1.3', { enabled: true, fetchImpl: okFetch, now: () => 1000 })
+			).toBe('v1.1.4')
+		);
+		expect(okFetch).toHaveBeenCalledTimes(1);
 	});
 });
