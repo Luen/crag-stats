@@ -6,8 +6,29 @@ export { verifySharedSecret };
 
 const COOKIE = 'crag_stats_session';
 
-function secret() {
-	return env('SESSION_SECRET', 'dev-insecure-session-secret');
+const INSECURE_SESSION_SECRETS = new Set([
+	'dev-insecure-session-secret',
+	'change-me-to-a-long-random-string',
+	'replace-with-a-long-random-secret'
+]);
+
+/** Decode pathname the same way SvelteKit matches routes (preserving %25); null if malformed. */
+export function decodePathname(pathname: string): string | null {
+	try {
+		return pathname.split('%25').map(decodeURI).join('%25');
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * Configured session signing secret, or null when unset, blank, or a known template placeholder.
+ * Callers must fail closed instead of falling back to a hardcoded secret.
+ */
+export function configuredSessionSecret(): string | null {
+	const raw = env('SESSION_SECRET').trim();
+	if (!raw || INSECURE_SESSION_SECRETS.has(raw)) return null;
+	return raw;
 }
 
 export type AuthScope = 'settings' | 'all';
@@ -26,9 +47,11 @@ export function authScope(): AuthScope {
 export function isProtectedPath(pathname: string): boolean {
 	if (!isAuthEnabled()) return false;
 	if (authScope() === 'all') return true;
-	if (pathname === '/settings' || pathname.startsWith('/settings/')) return true;
+	const decoded = decodePathname(pathname);
+	if (decoded === null) return true;
+	if (decoded === '/settings' || decoded.startsWith('/settings/')) return true;
 	// Browser-triggered sync should not be anonymous when a password is set
-	if (pathname === '/api/sync') return true;
+	if (decoded === '/api/sync' || decoded.startsWith('/api/sync/')) return true;
 	return false;
 }
 
@@ -50,20 +73,28 @@ export { safeRedirectPath } from './safeRedirect';
  * session proves nothing there; only the secret may start a sync (#505).
  */
 export function canTriggerSync(provided: string | null, sessionAuthed: boolean) {
-	if (verifySharedSecret(provided, env('SESSION_SECRET'))) return true;
+	const key = configuredSessionSecret();
+	if (key && verifySharedSecret(provided, key)) return true;
 	return isAuthEnabled() && sessionAuthed;
 }
 
 export function createSessionToken() {
+	const key = configuredSessionSecret();
+	if (!key) {
+		throw new Error(
+			'SESSION_SECRET must be set to a random value (not a template placeholder) when APP_PASSWORD is enabled.'
+		);
+	}
 	const exp = Date.now() + 1000 * 60 * 60 * 24 * 30; // 30 days
 	const payload = `ok.${exp}`;
-	const sig = createHmac('sha256', secret()).update(payload).digest('hex');
+	const sig = createHmac('sha256', key).update(payload).digest('hex');
 	return `${payload}.${sig}`;
 }
 
 export function verifySessionToken(token: string | undefined | null): boolean {
 	if (!isAuthEnabled()) return true;
-	if (!token) return false;
+	const key = configuredSessionSecret();
+	if (!key || !token) return false;
 	const parts = token.split('.');
 	if (parts.length !== 3) return false;
 	const [ok, expStr, sig] = parts;
@@ -71,7 +102,7 @@ export function verifySessionToken(token: string | undefined | null): boolean {
 	const exp = Number(expStr);
 	if (!exp || Date.now() > exp) return false;
 	const payload = `${ok}.${expStr}`;
-	const expected = createHmac('sha256', secret()).update(payload).digest('hex');
+	const expected = createHmac('sha256', key).update(payload).digest('hex');
 	try {
 		return timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
 	} catch {

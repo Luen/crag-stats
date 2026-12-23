@@ -1,4 +1,4 @@
-import { fail } from '@sveltejs/kit';
+import { error, fail } from '@sveltejs/kit';
 import {
 	DASH_LAYOUT_COOKIE,
 	defaultLayout,
@@ -54,7 +54,8 @@ import {
 } from '#lib/server/weatherImport';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ cookies }) => {
+export const load: PageServerLoad = async ({ cookies, locals }) => {
+	if (!locals.authed) throw error(403, 'Forbidden');
 	// Only a real language is a default; anything else (Auto, a stale tag) falls back to Auto.
 	const storedLocale = getAppSetting('locale');
 	return {
