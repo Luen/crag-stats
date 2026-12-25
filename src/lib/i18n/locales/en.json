@@ -1957,6 +1957,7 @@
 			"hintColumnProjectsGoals": "Out of totals",
 			"hintCountedTickTypes": "Configure which tick types count in dashboard and page totals, projects, and goals. The logbook always lists every logged ascent.",
 			"hintCsvImport": "For everyone without supporter API access. Export from theCrag: {action}, then upload the file here whenever you want to refresh. CSV import upserts rows but does **not** remove missing entries. API sync reconciles deletions. {syncOptions}",
+			"hintBloknoteLogbook": "Your logbook comes from Bloknote because {handle} is set. Sync reads your public Bloknote ticks and removes ones you deleted there; the theCrag logbook sync is off.",
 			"hintCsvLogbook": "CSV uploads are your logbook source because {token} is set, so no API sync runs and uploaded ascents are never pruned. Use **CSV import** above whenever you want to refresh.",
 			"hintCsvOnlyRouteData": "{key} is still used for route data and area lookups. The key holder's logbook is never synced over your uploads.",
 			"hintDateFormat": "Controls date layout across the logbook, heatmaps, and charts.",

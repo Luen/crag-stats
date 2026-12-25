@@ -53,6 +53,11 @@ export const variables = defineEnvVars({
 			'Opt-in: fetch daily outdoor weather from Open-Meteo for badge enrichment (default false; non-commercial self-host OK)',
 		schema: optionalString
 	},
+	BLOKNOTE_HANDLE: {
+		description:
+			'Bloknote (AT Protocol) handle or DID whose public ticks are the logbook (#529). Read-only; replaces the theCrag logbook sync, while THECRAG_API_KEY still backs route data',
+		schema: optionalString
+	},
 	CSV_INGEST_TOKEN: {
 		description:
 			'Opt-in: bearer token for POST /api/logbook/csv, so a companion uploader can submit a CSV export (unset disables the endpoint). Setting it makes CSV uploads the logbook source: THECRAG_API_KEY is then used only for route data and area lookups',

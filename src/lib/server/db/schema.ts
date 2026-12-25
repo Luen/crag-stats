@@ -343,6 +343,17 @@ export const weatherAreaCache = sqliteTable(
 	},
 	(t) => [primaryKey({ columns: [t.provider, t.areaExternalId] })]
 );
+/** Overpass answers for Bloknote's OSM-linked routes; null info = element not returned (#529). */
+export const osmElementCache = sqliteTable(
+	'osm_element_cache',
+	{
+		elementType: text('element_type').notNull(),
+		elementId: integer('element_id').notNull(),
+		infoJson: text('info_json'),
+		fetchedAt: text('fetched_at').notNull()
+	},
+	(t) => [primaryKey({ columns: [t.elementType, t.elementId] })]
+);
 export const weatherPlaceOverrides = sqliteTable('weather_place_overrides', {
 	areaKey: text('area_key').primaryKey().notNull(),
 	locationJson: text('location_json').notNull(),
