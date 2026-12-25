@@ -1,7 +1,15 @@
+import { createHmac } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { timingSafeEqualString, verifySharedSecret } from './cryptoCompare';
 import { safeRedirectPath } from './safeRedirect';
-import { canTriggerSync } from './auth';
+import {
+	canTriggerSync,
+	configuredSessionSecret,
+	createSessionToken,
+	decodePathname,
+	isProtectedPath,
+	verifySessionToken
+} from './auth';
 import {
 	_resetLoginRateLimitForTests,
 	checkLoginAllowed,
@@ -88,6 +96,86 @@ describe('canTriggerSync', () => {
 	it('fails closed when no secret is configured', () => {
 		process.env.SESSION_SECRET = '';
 		expect(canTriggerSync('anything', false)).toBe(false);
+	});
+
+	it('rejects template placeholders and the legacy fallback secret', () => {
+		for (const bad of [
+			'',
+			'   ',
+			'dev-insecure-session-secret',
+			'change-me-to-a-long-random-string',
+			'replace-with-a-long-random-secret'
+		]) {
+			process.env.SESSION_SECRET = bad;
+			expect(canTriggerSync(bad, false)).toBe(false);
+			expect(configuredSessionSecret()).toBeNull();
+		}
+	});
+});
+
+describe('decodePathname and isProtectedPath', () => {
+	const original = { password: process.env.APP_PASSWORD, scope: process.env.AUTH_SCOPE };
+
+	beforeEach(() => {
+		process.env.APP_PASSWORD = 'owner-password';
+		process.env.AUTH_SCOPE = 'settings';
+	});
+
+	afterEach(() => {
+		process.env.APP_PASSWORD = original.password ?? '';
+		process.env.AUTH_SCOPE = original.scope ?? '';
+	});
+
+	it('decodes percent-encoded segments while preserving %25 and rejecting malformed encoding', () => {
+		expect(decodePathname('/%73ettings/export')).toBe('/settings/export');
+		expect(decodePathname('/foo%252Fbar')).toBe('/foo%252Fbar');
+		expect(decodePathname('/%ZZettings')).toBeNull();
+	});
+
+	it('protects encoded and malformed paths under AUTH_SCOPE=settings', () => {
+		for (const p of [
+			'/settings',
+			'/settings/export',
+			'/%73ettings',
+			'/%73ettings/export',
+			'/%73ettings/import-status',
+			'/%61pi/sync',
+			'/%ZZettings'
+		]) {
+			expect(isProtectedPath(p), p).toBe(true);
+		}
+		expect(isProtectedPath('/logbook')).toBe(false);
+	});
+});
+
+describe('session tokens', () => {
+	const original = { secret: process.env.SESSION_SECRET, password: process.env.APP_PASSWORD };
+
+	beforeEach(() => {
+		process.env.APP_PASSWORD = 'owner-password';
+	});
+
+	afterEach(() => {
+		process.env.SESSION_SECRET = original.secret ?? '';
+		process.env.APP_PASSWORD = original.password ?? '';
+	});
+
+	it('creates and verifies tokens with a random secret', () => {
+		process.env.SESSION_SECRET = 'a-strong-random-session-secret-for-tests';
+		const token = createSessionToken();
+		expect(verifySessionToken(token)).toBe(true);
+	});
+
+	it('refuses creation and rejects forged tokens when SESSION_SECRET is unset or placeholder', () => {
+		const forge = (key: string) => {
+			const payload = `ok.${Date.now() + 60_000}`;
+			return `${payload}.${createHmac('sha256', key).update(payload).digest('hex')}`;
+		};
+		for (const bad of ['', 'dev-insecure-session-secret', 'change-me-to-a-long-random-string']) {
+			process.env.SESSION_SECRET = bad;
+			expect(() => createSessionToken()).toThrow();
+			expect(verifySessionToken(forge(bad || 'dev-insecure-session-secret'))).toBe(false);
+		}
 	});
 });
 
