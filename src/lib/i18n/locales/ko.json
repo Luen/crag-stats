@@ -1241,6 +1241,8 @@
 		"githubRepo": "GitHub 저장소",
 		"goals": "목표",
 		"installedVersion": "설치된 앱 버전",
+		"latestVersion": "최신 {version}",
+		"updateAvailable": "{current} 설치됨 — 최신 {latest} 사용 가능",
 		"logbook": "등반 일지",
 		"map": "지도 및 섹터",
 		"milestones": "마일스톤",

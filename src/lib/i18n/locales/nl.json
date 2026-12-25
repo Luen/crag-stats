@@ -1241,6 +1241,8 @@
 		"githubRepo": "GitHub-repository",
 		"goals": "Doelen",
 		"installedVersion": "Geïnstalleerde app-versie",
+		"latestVersion": "",
+		"updateAvailable": "",
 		"logbook": "Logboek",
 		"map": "Kaart & sectoren",
 		"milestones": "Mijlpalen",
