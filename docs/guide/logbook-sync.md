@@ -98,6 +98,7 @@ An empty file, a login page saved by mistake, or anything over 25 MB is rejected
 - Ticks you edit or delete in Bloknote are updated or removed here on the next sync.
 - The theCrag logbook sync is off. Bloknote can import your theCrag logbook, so syncing both would count every climb twice.
 - Routes linked to OpenStreetMap take their name, grade, discipline, and location from OpenStreetMap. Crag Stats remembers them and checks for changes about once a week, so the first sync of a large logbook is the only slow one.
+- The country, crag, and sector of those routes come from bloknote.org. If it can't be reached, your ticks still sync and the missing places are filled in later. Routes outside a named climbing area show a country only.
 - A grade is only scored when its grading system is known. Other grades are shown as written but don't count towards grade charts.
 - Comments on your ticks stay private here, like every other note.
 

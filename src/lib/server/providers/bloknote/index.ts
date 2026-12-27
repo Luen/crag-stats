@@ -8,7 +8,8 @@ import {
 	type TxtResolver
 } from './atproto';
 import { mapBloknoteTick, readTick } from './map';
-import { type OsmElementRef } from './osm';
+import { memoryLocationCache, resolveLocations, type LocationCacheStore } from './location';
+import { osmKey, type OsmElementRef } from './osm';
 import { memoryOsmCache, resolveOsmRoutes, type OsmCacheStore } from './osmCache';
 
 export type BloknotePull = {
@@ -36,6 +37,8 @@ export async function pullBloknoteLogbook(
 		sleep?: (ms: number) => Promise<void>;
 		/** OSM lookup cache; defaults to a per-call memory cache (every element fetched). */
 		osmCache?: OsmCacheStore;
+		/** Country and crag cache; defaults to a per-call memory cache. */
+		locationCache?: LocationCacheStore;
 		now?: () => number;
 	}
 ): Promise<BloknotePull> {
@@ -54,11 +57,16 @@ export async function pullBloknoteLogbook(
 		cache: deps.osmCache ?? memoryOsmCache()
 	});
 
+	const locations = await resolveLocations(
+		refs.filter((r) => osm.has(osmKey(r))),
+		{ fetch: deps.fetch, now: deps.now, cache: deps.locationCache ?? memoryLocationCache() }
+	);
+
 	const ascents: CanonicalAscent[] = [];
 	const skipped = { invalid: 0, osmMissing: 0, noRoute: 0 };
 	const retainedIds: string[] = [];
 	for (const r of records) {
-		const mapped = mapBloknoteTick(r, osm);
+		const mapped = mapBloknoteTick(r, osm, locations);
 		if (mapped.ok) ascents.push(mapped.ascent);
 		else if (mapped.reason === 'osm-missing') {
 			skipped.osmMissing++;

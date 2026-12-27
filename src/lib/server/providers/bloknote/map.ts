@@ -9,6 +9,7 @@ import { detectAndParseGrade } from '#lib/grades';
 import type { GradeSystem } from '#lib/grades/conversions';
 import { classifyTick, type CanonicalAscent, type CanonicalRoute } from '../types';
 import type { AtprotoRecord } from './atproto';
+import { countryFromName, type RouteLocation } from './location';
 import { isOsmElementRef, osmKey, type OsmElementRef, type OsmRouteInfo } from './osm';
 
 export const BLOKNOTE_PROVIDER = 'bloknote';
@@ -179,8 +180,13 @@ export type MapResult =
 /**
  * Pure: one listRecords entry → canonical ascent. `osm` holds looked-up OSM elements;
  * a subject tick whose element is missing is skipped (`osm-missing`), never stored nameless.
+ * `locations` is optional detail: a route without one keeps a null country and crag.
  */
-export function mapBloknoteTick(record: AtprotoRecord, osm: Map<string, OsmRouteInfo>): MapResult {
+export function mapBloknoteTick(
+	record: AtprotoRecord,
+	osm: Map<string, OsmRouteInfo>,
+	locations: Map<string, RouteLocation> = new Map()
+): MapResult {
 	const tick = readTick(record.value);
 	if (!tick) return { ok: false, reason: 'invalid' };
 
@@ -189,6 +195,8 @@ export function mapBloknoteTick(record: AtprotoRecord, osm: Map<string, OsmRoute
 		const info = osm.get(osmKey(tick.subject));
 		if (!info) return { ok: false, reason: 'osm-missing' };
 		const { type, id } = tick.subject;
+		const place = locations.get(osmKey(tick.subject));
+		const areas = place?.areas ?? [];
 		route = {
 			provider: BLOKNOTE_PROVIDER,
 			externalId: `osm:${type}/${id}`,
@@ -198,19 +206,26 @@ export function mapBloknoteTick(record: AtprotoRecord, osm: Map<string, OsmRoute
 			heightM: info.heightM,
 			bolts: info.bolts,
 			url: `https://www.openstreetmap.org/${type}/${id}`,
+			country: place?.country ?? null,
+			cragName: areas[0] ?? null,
+			cragPath: areas.length ? [place?.country, ...areas].filter(Boolean).join(' > ') : null,
+			parentName: areas.length > 1 ? areas[areas.length - 1] : null,
 			lat: info.lat,
 			lon: info.lon
 		};
 	} else {
 		if (!tick.name) return { ok: false, reason: 'no-route' };
 		const path = tick.locationHint ?? [];
+		const country = countryFromName(path[0]);
+		// A hint that is only a country names no crag.
+		const crag = country && path.length === 1 ? null : (path.at(-1) ?? null);
 		route = {
 			provider: BLOKNOTE_PROVIDER,
 			externalId: unmappedRouteId(tick),
 			name: tick.name,
-			...gradeFields(tick.grade, { country: path[0] }),
-			country: path[0] ?? null,
-			cragName: path.at(-1) ?? null,
+			...gradeFields(tick.grade, { country }),
+			country,
+			cragName: crag,
 			cragPath: path.length ? path.join(' > ') : null
 		};
 	}

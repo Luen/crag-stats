@@ -4,7 +4,7 @@
  * A tick that references an OSM element stores only `{type, id, version}`. Name, grade,
  * discipline and coordinates live in the element's OSM tags, so we read them back in one
  * batched Overpass request per chunk (`out tags center`), paced like our other importers.
- * Results are not cached yet; see docs/dev/BLOKNOTE.md for the planned cache.
+ * Answers are cached by `osmCache.ts`; country and crag come from `location.ts`.
  */
 import type { FetchLike } from './atproto';
 import { AtprotoError } from './atproto';

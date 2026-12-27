@@ -13,7 +13,7 @@ import {
 } from './ingest';
 import { AtprotoError, BLOKNOTE_PROVIDER, pullBloknoteLogbook } from './providers/bloknote';
 import type { FetchLike, TxtResolver } from './providers/bloknote/atproto';
-import { dbOsmCache } from './osmElementCache';
+import { dbLocationCache, dbOsmCache } from './osmElementCache';
 import { refreshProjects } from './projects';
 import { syncIsCurrent } from './syncGeneration';
 import { triggerWeatherImport } from './weatherImport';
@@ -46,7 +46,16 @@ export async function runBloknoteSync(deps?: {
 			resolveTxt: deps?.resolveTxt,
 			sleep: deps?.sleep,
 			now: deps?.now,
-			osmCache: dbOsmCache
+			// A wipe during a long lookup must not be followed by late cache writes.
+			osmCache: {
+				...dbOsmCache,
+				write: (...args) => void (stillCurrent() && dbOsmCache.write(...args))
+			},
+			locationCache: {
+				...dbLocationCache,
+				writeLocations: (...args) =>
+					void (stillCurrent() && dbLocationCache.writeLocations(...args))
+			}
 		});
 		if (!stillCurrent()) throw new Error('Sync cancelled because local data was cleared.');
 

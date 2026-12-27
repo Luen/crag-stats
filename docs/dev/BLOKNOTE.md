@@ -10,9 +10,10 @@ Lexicons are pinned at `ecstrema/bloknote@017890c` (13 December 2026). The schem
 2. DID → DID document (`plc.directory` for `did:plc`, `/.well-known/did.json` for `did:web`). The `#atproto_pds` service must be HTTPS. A handle must round-trip through `alsoKnownAs`.
 3. `com.atproto.repo.listRecords` for the tick collection, 100 per page, every page. No sign-in.
 4. Ticks with a `subject` look up their OSM element with batched Overpass requests (`out tags center`, 1,000 ids per request, 60 s apart, as the Bloknote author suggested). Name, `climbing:grade:*`, discipline, length, bolts, and coordinates come from the tags.
-5. `upsertAscents`, then `reconcileProviderAscents('bloknote', …)`.
+5. Country, crag, and sector for those routes come from Bloknote's place files (see below).
+6. `upsertAscents`, then `reconcileProviderAscents('bloknote', …)`.
 
-Code: `src/lib/server/providers/bloknote/` (client, OSM lookup, mapper), `src/lib/server/bloknoteSync.ts` (`runBloknoteSync`), and `src/lib/server/logbookSync.ts`, which the scheduler, Settings, `/api/sync`, and the dashboard use to run and report whichever logbook source is active.
+Code: `src/lib/server/providers/bloknote/` (client, OSM lookup, place lookup, mapper), `src/lib/server/bloknoteSync.ts` (`runBloknoteSync`), and `src/lib/server/logbookSync.ts`, which the scheduler, Settings, `/api/sync`, and the dashboard use to run and report whichever logbook source is active.
 
 ## Logbook source
 
@@ -28,7 +29,22 @@ Code: `src/lib/server/providers/bloknote/` (client, OSM lookup, mapper), `src/li
 - Records don't pin an OSM version, so freshness is age-based only.
 - Wipe clears the table. It holds public OSM tags only, never logbook data.
 
-The Bloknote author also offered the `download.json` their build pipeline produces, a dump of every OSM climbing feature (a few MB, under 1 MB gzipped). Using it would avoid Overpass entirely but would tie this provider to Bloknote's build output, format, and hosting, so it's not used yet.
+## Country, crag, and sector
+
+OSM route tags don't say where a route is, so `providers/bloknote/location.ts` reads it from the static place files Bloknote publishes under `https://bloknote.org/api/`:
+
+1. `osm-index/<type>-<id % 1024>.json` (a few KB each) maps an OSM ID to a slug such as `europe/france/auvergne-rhone-alpes/ain/neuville-sur-ain/beru/a-toute-vapeur`.
+2. The country is the second segment, or the third under `americas`, which has a subregion first.
+3. The slug doesn't show where regions end and climbing areas begin, so the ancestors are read from `world/<slug>/data.json` (down to four segments) and the `subtree.json` beside the fourth (everything deeper).
+
+The crag is the **outermost** named climbing area and the sector (`parent_name`) is the nearest one, when they differ. OSM's `climbing=crag` tag isn't used to choose, because it is often a sector or a single boulder. A large area can therefore be one crag (Frankenjura, for example). Routes outside any named area get a country only. OSM area IDs aren't stored in `area_external_id`.
+
+- **Optional detail:** a failure never fails a sync or affects pruning. The first outage, 429, or malformed file stops lookups for that sync, answered routes are kept, and the rest are retried next sync. A 404 is an answer ("not listed").
+- **Caching:** `location_json` and `location_fetched_at` sit on the same `osm_element_cache` row, apart from `info_json`, so an Overpass refresh can't erase them. Known locations are fresh for 30 days, with at most 200 rechecked per sync; "not listed" is retried after 7 days. A known location is never replaced by "not listed".
+- **Load:** each file is read once per sync, four at a time. A live check on 27 December 2026 resolved 68 routes in 147 requests and 6 seconds.
+- **Unmapped ticks:** the first `locationHint` segment is a country only when it names one (`countryFromName`), because Bloknote's importer can store a lone crag name. Both kinds of tick use the same country spelling.
+
+The Bloknote author also offered `download.json`, a dump of every OSM climbing feature. It isn't used: on 23 December 2026 it was 48 MB, 6.7 MB gzipped, and it is only as fresh as Bloknote's last deploy.
 
 ## Rules the mapper keeps
 

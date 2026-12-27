@@ -11,11 +11,28 @@ const DID = 'did:plc:aaaaaaaaaaaaaaaaaaaaaaaa';
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
 const overpassCalls = { n: 0 };
+const placeCalls = { n: 0 };
+
+/** Synthetic copies of Bloknote's place files: one area, one sector, and two routes. */
+const places: Record<string, unknown> = {
+	'osm-index/node-1001.json': { '1001': 'europe/france/paca/hautes-alpes/crag/sector/diedre' },
+	'osm-index/way-978.json': { '2002': 'oceania/australia/new-south-wales/crack' },
+	'world/europe/france/data.json': { type: 'geographic', name: 'france' },
+	'world/europe/france/paca/data.json': { type: 'geographic', name: 'paca' },
+	'world/europe/france/paca/hautes-alpes/data.json': { type: 'geographic', name: 'hautes-alpes' },
+	'world/europe/france/paca/hautes-alpes/subtree.json': {
+		crag: { type: 'relation', tags: { climbing: 'area', name: 'Synthetic Crag' } },
+		'crag/sector': { type: 'relation', tags: { climbing: 'crag', name: 'Synthetic Sector' } }
+	},
+	'world/oceania/australia/data.json': { type: 'geographic', name: 'australia' },
+	'world/oceania/australia/new-south-wales/data.json': { type: 'geographic', name: 'nsw' }
+};
 
 function fakeNetwork(opts: {
 	records: unknown[];
 	overpass?: unknown;
 	pdsStatus?: number;
+	placesDown?: boolean;
 	now?: number;
 }) {
 	const fetchImpl: FetchLike = async (url) => {
@@ -35,6 +52,12 @@ function fakeNetwork(opts: {
 		if (url.startsWith('https://pds.example.com/')) {
 			return json({ records: opts.records }, opts.pdsStatus ?? 200);
 		}
+		if (url.startsWith('https://bloknote.org/api/')) {
+			placeCalls.n++;
+			if (opts.placesDown) return json({}, 503);
+			const file = places[url.slice('https://bloknote.org/api/'.length)];
+			return file ? json(file) : new Response('<!doctype html>', { status: 404 });
+		}
 		overpassCalls.n++;
 		return json(opts.overpass ?? fixture.overpass);
 	};
@@ -51,6 +74,7 @@ const bloknoteRows = () => db.select().from(ascents).where(eq(ascents.provider, 
 beforeEach(() => {
 	wipeAllData();
 	overpassCalls.n = 0;
+	placeCalls.n = 0;
 });
 
 it('upserts every public tick, then prunes ticks deleted upstream', async () => {
@@ -128,4 +152,59 @@ it('prunes everything only when the account really lists no ticks', async () => 
 	await runBloknoteSync(fakeNetwork({ records: fixture.records }));
 	await runBloknoteSync(fakeNetwork({ records: [] }));
 	expect(bloknoteRows()).toHaveLength(0);
+});
+
+const routePlace = (externalId: string) =>
+	db
+		.select({
+			country: routes.country,
+			crag: routes.cragName,
+			path: routes.cragPath,
+			sector: routes.parentName
+		})
+		.from(routes)
+		.where(eq(routes.externalId, externalId))
+		.get();
+const diedre = {
+	country: 'France',
+	crag: 'Synthetic Crag',
+	path: 'France > Synthetic Crag > Synthetic Sector',
+	sector: 'Synthetic Sector'
+};
+
+it('files OSM routes under their country, crag, and sector, then reuses the answer', async () => {
+	await runBloknoteSync(fakeNetwork({ records: fixture.records }));
+	expect(routePlace('osm:node/1001')).toEqual(diedre);
+	expect(routePlace('osm:way/2002')).toEqual({
+		country: 'Australia',
+		crag: null,
+		path: null,
+		sector: null
+	});
+	const calls = placeCalls.n;
+	await runBloknoteSync(fakeNetwork({ records: fixture.records }));
+	expect(placeCalls.n).toBe(calls);
+});
+
+it('syncs without places while Bloknote is down, then fills them in', async () => {
+	const down = await runBloknoteSync(fakeNetwork({ records: fixture.records, placesDown: true }));
+	expect(down).toMatchObject({ skipped: false, count: 3 });
+	expect(routePlace('osm:node/1001')).toMatchObject({ country: null, crag: null });
+	await runBloknoteSync(fakeNetwork({ records: fixture.records }));
+	expect(routePlace('osm:node/1001')).toEqual(diedre);
+});
+
+it('keeps known places through an OSM refresh and a later Bloknote outage', async () => {
+	await runBloknoteSync(fakeNetwork({ records: fixture.records }));
+	const before = placeCalls.n;
+	await runBloknoteSync(
+		fakeNetwork({
+			records: fixture.records,
+			placesDown: true,
+			now: Date.parse('2027-02-15T00:00:00.000Z')
+		})
+	);
+	expect(overpassCalls.n).toBe(2);
+	expect(placeCalls.n).toBeGreaterThan(before);
+	expect(routePlace('osm:node/1001')).toEqual(diedre);
 });

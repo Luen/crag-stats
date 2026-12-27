@@ -350,7 +350,10 @@ export const osmElementCache = sqliteTable(
 		elementType: text('element_type').notNull(),
 		elementId: integer('element_id').notNull(),
 		infoJson: text('info_json'),
-		fetchedAt: text('fetched_at').notNull()
+		fetchedAt: text('fetched_at').notNull(),
+		/** Country and crag from Bloknote's place files; null with a date = not listed there. */
+		locationJson: text('location_json'),
+		locationFetchedAt: text('location_fetched_at')
 	},
 	(t) => [primaryKey({ columns: [t.elementType, t.elementId] })]
 );
