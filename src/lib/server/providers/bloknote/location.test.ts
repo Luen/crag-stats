@@ -125,6 +125,23 @@ describe('resolveLocations', () => {
 		expect(cache.readLocations(refs).size).toBe(0);
 	});
 
+	it('keeps a known crag, and caches nothing, while place files are out of step', async () => {
+		const cache = memoryLocationCache();
+		const known = { country: 'Laos', areas: ['Thakhek'] };
+		cache.writeLocations([{ ref: node(1), location: known }], ago(LOCATION_FRESH_MS));
+		const net = site({
+			'osm-index/node-1.json': { '1': 'asia/laos/renamed/r1', '1025': 'asia/laos/renamed/r2' },
+			'world/asia/laos/data.json': { type: 'geographic', name: 'laos' }
+		});
+		const refs = [node(1), node(1025)];
+		const out = await resolveLocations(refs, { fetch: net.fetch, cache, now: () => NOW });
+		expect(out.get('node/1')).toEqual(known);
+		expect(out.get('node/1025')).toEqual({ country: 'Laos', areas: [] });
+		const cached = cache.readLocations(refs);
+		expect(cached.get('node/1')?.fetchedAt).toBe(ago(LOCATION_FRESH_MS));
+		expect(cached.has('node/1025')).toBe(false);
+	});
+
 	it('spreads out rechecks of old locations', async () => {
 		const cache = memoryLocationCache();
 		const refs = Array.from({ length: LOCATION_STALE_BATCH + 50 }, (_, i) => node(i + 1));

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { wallClock } from '#lib/calendarDay';
 import fixture from './fixtures/ticks.synthetic.json';
 import {
 	AtprotoError,
@@ -9,8 +10,21 @@ import {
 	resolveIdentity,
 	type FetchLike
 } from './atproto';
-import { ascentDay, gradeFields, mapBloknoteTick, tickTypeFor, unmappedRouteId } from './map';
-import { lookupOsmRoutes, overpassQuery, parseOsmClimbingTags, parseOverpassResponse } from './osm';
+import {
+	ascentDay,
+	frenchScore,
+	gradeFields,
+	mapBloknoteTick,
+	tickTypeFor,
+	unmappedRouteId
+} from './map';
+import {
+	lookupOsmRoutes,
+	overpassQuery,
+	parseOsmClimbingTags,
+	parseOsmLength,
+	parseOverpassResponse
+} from './osm';
 
 const DID = 'did:plc:aaaaaaaaaaaaaaaaaaaaaaaa';
 const osm = parseOverpassResponse(fixture.overpass);
@@ -133,6 +147,45 @@ describe('OSM tags', () => {
 		expect(info.bolts).toBe(12);
 	});
 
+	it('reads every grade tag Bloknote reads, and never scores an unnamed scale', () => {
+		const grade = (tag: string, text: string) => parseOsmClimbingTags({ [tag]: text }).grade;
+		for (const tag of ['fb', 'font', 'fontainebleau']) {
+			expect(grade(`climbing:grade:${tag}`, '6A')).toEqual({ scale: 'font', text: '6A' });
+		}
+		expect(grade('climbing:grade:vscale', 'V4')).toEqual({ scale: 'hueco', text: 'V4' });
+		expect(grade('climbing:grade:yds', '5.9')).toEqual({ scale: 'yds_class', text: '5.9' });
+		expect(grade('climbing:grade:french_british', '6a')?.scale).toBe('french');
+		const plain = grade('climbing:grade', '7')!;
+		expect(gradeFields(plain.text, plain)).toMatchObject({ gradeRaw: '7', gradeScore: null });
+	});
+
+	it('scores the boulder grade of a boulder that also has a French grade', () => {
+		const tags = { 'climbing:grade:french': '6a', 'climbing:grade:fb': '6A' };
+		const boulder = parseOsmClimbingTags({ ...tags, climbing: 'boulder' });
+		expect(boulder.grade).toEqual({ scale: 'font', text: '6A' });
+		expect(
+			gradeFields(boulder.grade!.text, { scale: 'font', gearStyle: boulder.gearStyle })
+		).toMatchObject({ gradeSystem: 'font', gradeScore: 3.12 });
+		expect(parseOsmClimbingTags({ ...tags, 'climbing:sport': 'yes' }).grade?.scale).toBe('french');
+	});
+
+	it('reads lengths in metres or feet and ignores anything else', () => {
+		expect(parseOsmLength('25')).toBe(25);
+		expect(parseOsmLength('7,5 m')).toBe(7.5);
+		expect(parseOsmLength('100 ft')).toBe(30.48);
+		expect(parseOsmLength("80'")).toBe(24.38);
+		for (const bad of ['12-20', 'long', '0', '', undefined]) expect(parseOsmLength(bad)).toBeNull();
+	});
+
+	it('treats an Overpass remark or a body without elements as a failed lookup', async () => {
+		const refs = [{ type: 'node' as const, id: 1 }];
+		for (const body of [{ elements: [], remark: 'runtime error: Query timed out' }, {}, null]) {
+			await expect(lookupOsmRoutes(refs, { fetch: async () => json(body) })).rejects.toThrow(
+				'Could not look up OpenStreetMap routes'
+			);
+		}
+	});
+
 	it('batches ids by element type', () => {
 		expect(
 			overpassQuery([
@@ -180,6 +233,34 @@ describe('grades', () => {
 		});
 	});
 
+	it('scores French bare numbers and split grades', () => {
+		expect(frenchScore('5')).toBe(frenchScore('5b'));
+		expect(frenchScore('5+')).toBe(frenchScore('5c'));
+		expect(frenchScore('5-')).toBe(frenchScore('5a'));
+		const between = (text: string, low: string, high: string) => {
+			expect(frenchScore(text)).toBeGreaterThan(frenchScore(low)!);
+			expect(frenchScore(text)).toBeLessThan(frenchScore(high)!);
+		};
+		between('6a/6a+', '6a', '6a+');
+		between('6a/+', '6a', '6a+');
+		between('6a+/b', '6a+', '6b');
+		between('6c+/7a', '6c+', '7a');
+		between('5/6', '5c+', '6a');
+		for (const bad of ['6', '7', '4a-7a', '6b/6a', 'V3', 'VII', '6a/']) {
+			expect(frenchScore(bad)).toBeNull();
+		}
+		expect(gradeFields('5+', { scale: 'french' })).toMatchObject({
+			gradeRaw: '5+',
+			gradeSystem: 'french'
+		});
+	});
+
+	it('leaves capital-letter free text unscored, because it may be a Font boulder', () => {
+		expect(gradeFields('6A', { country: 'France' }).gradeScore).toBeNull();
+		expect(gradeFields('7C+', {}).gradeScore).toBeNull();
+		expect(gradeFields('6a', {}).gradeSystem).toBe('french');
+	});
+
 	it('never treats a bare number from an unknown scale as Ewbank outside Ewbank countries', () => {
 		expect(gradeFields('7', { country: 'Germany' }).gradeScore).toBeNull();
 		expect(gradeFields('21', { country: 'Australia' }).gradeScore).toBe(21);
@@ -193,6 +274,9 @@ describe('ticks', () => {
 		expect(tickTypeFor({ outcome: 'send', sendStyle: 'pinkpoint' })).toBe('pink point');
 		expect(tickTypeFor({ outcome: 'send', ascentInfo: ['toprope'] })).toBe('top rope');
 		expect(tickTypeFor({ outcome: 'send', ascentInfo: ['solo'] })).toBe('solo');
+		expect(tickTypeFor({ outcome: 'send', ascentInfo: ['second'] })).toBe('second');
+		expect(tickTypeFor({ outcome: 'send', ascentInfo: ['aid'] })).toBe('aid');
+		expect(tickTypeFor({ outcome: 'send', ascentInfo: ['solo', 'aid'] })).toBe('aid solo');
 		expect(tickTypeFor({ outcome: 'attempt', attemptStyle: 'to top' })).toBe('hang dog');
 		expect(tickTypeFor({ outcome: 'attempt', attemptStyle: 'bailed' })).toBe('retreat');
 		expect(tickTypeFor({ outcome: 'attempt' })).toBe('attempt');
@@ -205,6 +289,28 @@ describe('ticks', () => {
 		expect(ascentDay('2026-05-02T23:30:00-10:00')).toBe('2026-05-02');
 		expect(ascentDay('2025-02-29T00:00:00Z')).toBeNull();
 		expect(ascentDay(undefined)).toBeNull();
+	});
+
+	it('moves an app timestamp to the local day but keeps date-only values', () => {
+		const inZone = (timeZone: string) => (instant: Date) =>
+			wallClock(timeZone, instant).toISOString().slice(0, 10);
+		const brisbane = inZone('Australia/Brisbane');
+		// 8 am on Saturday 2 May in Brisbane.
+		expect(ascentDay('2026-05-01T22:00:00.000Z', brisbane)).toBe('2026-05-02');
+		expect(ascentDay('2026-05-03T02:30:00.123Z', inZone('America/Denver'))).toBe('2026-05-02');
+		for (const zone of ['Pacific/Kiritimati', 'America/Denver']) {
+			expect(ascentDay('2026-05-02T12:00:00.000Z', inZone(zone))).toBe('2026-05-02');
+			expect(ascentDay('2026-05-02T00:00:00.000Z', inZone(zone))).toBe('2026-05-02');
+		}
+		expect(ascentDay('2026-05-02', brisbane)).toBe('2026-05-02');
+	});
+
+	it('does not count an aided ascent as a free send', () => {
+		const result = mapBloknoteTick(
+			{ uri: 'at://x', value: { name: 'R', outcome: 'send', ascentInfo: ['aid'] } },
+			osm
+		);
+		expect(result.ok && result.ascent).toMatchObject({ isSend: false, ascentGearStyle: 'Aid' });
 	});
 
 	it('maps an OSM-referenced send', () => {

@@ -15,7 +15,7 @@ export type OsmElementRef = { type: OsmElementType; id: number; version?: number
 
 export type OsmRouteInfo = {
 	name: string | null;
-	/** Grade text plus the OSM scale it came from (`climbing:grade:<scale>`). */
+	/** Grade text plus the scale its OSM tag names (`climbing:grade:<scale>`). */
 	grade: { scale: string; text: string } | null;
 	gearStyle: 'Sport' | 'Trad' | 'Boulder' | null;
 	heightM: number | null;
@@ -36,18 +36,30 @@ const MIN_GAP_MS = 60_000;
  * reliably come first; UIAA and the rest are kept as raw text, never scored (bare
  * UIAA "7" must not become Ewbank 7).
  */
-const GRADE_SCALES = [
-	'french',
-	'yds_class',
-	'ewbank',
-	'font',
-	'hueco',
-	'uiaa',
-	'saxon',
-	'british_adjectival',
-	'norwegian',
-	'polish'
-] as const;
+const ROUTE_GRADE_TAGS: readonly (readonly [tag: string, scale: string])[] = [
+	['climbing:grade:french', 'french'],
+	['climbing:grade:french_british', 'french'],
+	['climbing:grade:yds_class', 'yds_class'],
+	['climbing:grade:yds', 'yds_class'],
+	['climbing:grade:ewbank', 'ewbank']
+];
+/** Bloknote writes Font grades as `fb`; the other spellings are also in use on OSM. */
+const BOULDER_GRADE_TAGS: typeof ROUTE_GRADE_TAGS = [
+	['climbing:grade:fb', 'font'],
+	['climbing:grade:font', 'font'],
+	['climbing:grade:fontainebleau', 'font'],
+	['climbing:grade:hueco', 'hueco'],
+	['climbing:grade:vscale', 'hueco']
+];
+const UNSCORED_GRADE_TAGS: typeof ROUTE_GRADE_TAGS = [
+	['climbing:grade:uiaa', 'uiaa'],
+	['climbing:grade:saxon', 'saxon'],
+	['climbing:grade:british_adjectival', 'british_adjectival'],
+	['climbing:grade:norwegian', 'norwegian'],
+	['climbing:grade:polish', 'polish'],
+	// No scale named, so the text is shown but never scored.
+	['climbing:grade', 'unknown']
+];
 
 export function osmKey(ref: OsmElementRef): string {
 	return `${ref.type}/${ref.id}`;
@@ -70,19 +82,21 @@ function numberTag(raw: string | undefined): number | null {
 	return Number.isFinite(n) && n > 0 ? n : null;
 }
 
+/** Pure: `climbing:length` in metres. Metres unless it says feet; anything else is unknown. */
+export function parseOsmLength(raw: string | undefined): number | null {
+	const m = /^(\d+(?:\.\d+)?)\s*(m|met(?:er|re)s?|'|ft|feet|foot)?$/i.exec(
+		(raw ?? '').trim().replace(',', '.')
+	);
+	if (!m || !(Number(m[1]) > 0)) return null;
+	const metres = /^(?:'|f)/i.test(m[2] ?? '') ? Number(m[1]) * 0.3048 : Number(m[1]);
+	return Math.round(metres * 100) / 100;
+}
+
 /** Pure: OSM tags (+ optional coordinates) → the fields a route row needs. */
 export function parseOsmClimbingTags(
 	tags: Record<string, string>,
 	coords?: { lat?: number | null; lon?: number | null }
 ): OsmRouteInfo {
-	let grade: OsmRouteInfo['grade'] = null;
-	for (const scale of GRADE_SCALES) {
-		const text = tags[`climbing:grade:${scale}`]?.trim();
-		if (text) {
-			grade = { scale, text };
-			break;
-		}
-	}
 	const yes = (k: string) => (tags[k] ?? '').toLowerCase() === 'yes';
 	const climbing = (tags.climbing ?? '').toLowerCase();
 	let gearStyle: OsmRouteInfo['gearStyle'] = null;
@@ -90,6 +104,20 @@ export function parseOsmClimbingTags(
 	else if (yes('climbing:trad') && !yes('climbing:sport')) gearStyle = 'Trad';
 	else if (yes('climbing:sport')) gearStyle = 'Sport';
 	else if (yes('climbing:trad')) gearStyle = 'Trad';
+
+	// A boulder may also carry a route grade; only its boulder grade can be scored.
+	const gradeTags =
+		gearStyle === 'Boulder'
+			? [...BOULDER_GRADE_TAGS, ...ROUTE_GRADE_TAGS, ...UNSCORED_GRADE_TAGS]
+			: [...ROUTE_GRADE_TAGS, ...BOULDER_GRADE_TAGS, ...UNSCORED_GRADE_TAGS];
+	let grade: OsmRouteInfo['grade'] = null;
+	for (const [tag, scale] of gradeTags) {
+		const text = tags[tag]?.trim();
+		if (text) {
+			grade = { scale, text };
+			break;
+		}
+	}
 	if (!gearStyle && (grade?.scale === 'font' || grade?.scale === 'hueco')) gearStyle = 'Boulder';
 
 	const lat = coords?.lat;
@@ -98,7 +126,7 @@ export function parseOsmClimbingTags(
 		name: tags.name?.trim() || null,
 		grade,
 		gearStyle,
-		heightM: numberTag(tags['climbing:length']),
+		heightM: parseOsmLength(tags['climbing:length']),
 		bolts: numberTag(tags['climbing:bolts']),
 		lat: typeof lat === 'number' && Number.isFinite(lat) ? lat : null,
 		lon: typeof lon === 'number' && Number.isFinite(lon) ? lon : null,
@@ -123,6 +151,15 @@ type OverpassElement = {
 	center?: { lat?: unknown; lon?: unknown };
 	tags?: unknown;
 };
+
+/**
+ * Overpass reports timeouts and memory limits as HTTP 200 with a `remark` and whatever it had
+ * so far. That is a failed lookup, not proof that the absent elements don't exist.
+ */
+function isCompleteOverpassBody(body: unknown): boolean {
+	const b = body as { elements?: unknown; remark?: unknown } | null;
+	return Array.isArray(b?.elements) && !b.remark;
+}
 
 /** Pure: Overpass JSON → info keyed by `type/id`. Unknown elements are simply absent. */
 export function parseOverpassResponse(body: unknown): Map<string, OsmRouteInfo> {
@@ -184,6 +221,9 @@ export async function lookupOsmRoutes(
 		try {
 			body = JSON.parse(await res.text());
 		} catch {
+			throw new AtprotoError('Could not look up OpenStreetMap routes');
+		}
+		if (!isCompleteOverpassBody(body)) {
 			throw new AtprotoError('Could not look up OpenStreetMap routes');
 		}
 		for (const [k, v] of parseOverpassResponse(body)) result.set(k, v);

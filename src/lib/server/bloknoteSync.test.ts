@@ -1,11 +1,22 @@
-import { beforeEach, expect, it } from 'vitest';
+import { beforeEach, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
 import fixture from './providers/bloknote/fixtures/ticks.synthetic.json';
 import type { FetchLike } from './providers/bloknote/atproto';
 import { runBloknoteSync } from './bloknoteSync';
+import { getDashboardStats, listLogbook } from './analytics';
+import { ingestLogbookCsv } from './csvIngest';
 import { db } from './db';
+import { countOtherSourceAscents } from './logbookSync';
+import { listProjects } from './projects';
+import { getRewindSummary } from './rewind';
 import { ascents, osmElementCache, routes } from './db/schema';
 import { wipeAllData } from './wipe';
+
+const mode = vi.hoisted(() => ({ value: 'bloknote' }));
+vi.mock('./env', async (original) => ({
+	...(await original<typeof import('./env')>()),
+	logbookMode: () => mode.value
+}));
 
 const DID = 'did:plc:aaaaaaaaaaaaaaaaaaaaaaaa';
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
@@ -73,6 +84,7 @@ const bloknoteRows = () => db.select().from(ascents).where(eq(ascents.provider, 
 
 beforeEach(() => {
 	wipeAllData();
+	mode.value = 'bloknote';
 	overpassCalls.n = 0;
 	placeCalls.n = 0;
 });
@@ -207,4 +219,43 @@ it('keeps known places through an OSM refresh and a later Bloknote outage', asyn
 	expect(overpassCalls.n).toBe(2);
 	expect(placeCalls.n).toBeGreaterThan(before);
 	expect(routePlace('osm:node/1001')).toEqual(diedre);
+});
+
+it('reports an Overpass timeout instead of saving an empty logbook as a success', async () => {
+	const overpass = { elements: [], remark: 'runtime error: Query timed out' };
+	await expect(
+		runBloknoteSync(fakeNetwork({ records: fixture.records, overpass }))
+	).rejects.toThrow('Could not look up OpenStreetMap routes');
+	expect(db.select().from(osmElementCache).all()).toHaveLength(0);
+	// Nothing was cached as missing, so the next sync asks again.
+	expect(await runBloknoteSync(fakeNetwork({ records: fixture.records }))).toMatchObject({
+		count: 3
+	});
+});
+
+it('never links a Bloknote ascent to theCrag', async () => {
+	// Two bailed attempts on different days also make the unmapped route a project.
+	const attempt = fixture.records[1];
+	const again = {
+		uri: `${attempt.uri}b`,
+		value: { ...attempt.value, climbedAt: '2025-08-20T00:00:00.000Z' }
+	};
+	await runBloknoteSync(fakeNetwork({ records: [...fixture.records, again] }));
+	const pages = [listLogbook().rows, getDashboardStats(), listProjects(), getRewindSummary(2026)];
+	expect(listLogbook().rows.map((r) => r.url)).toContain('https://www.openstreetmap.org/node/1001');
+	expect(JSON.stringify(pages)).not.toMatch(/thecrag\.com\/[^"]*(at:|osm:|name:)/);
+});
+
+it('refuses CSV uploads while Bloknote owns the logbook, and counts rows left by a switch', async () => {
+	const csv = Buffer.from(
+		'Route Name,Ascent ID,Ascent Type,Route Grade,Route ID,Ascent Date\nA,1,Onsight,20,9,2026-01-01\n'
+	);
+	expect(() => ingestLogbookCsv(csv)).toThrowError(expect.objectContaining({ reason: 'disabled' }));
+	mode.value = 'csv';
+	ingestLogbookCsv(csv);
+	expect(countOtherSourceAscents()).toBe(0);
+	mode.value = 'bloknote';
+	expect(countOtherSourceAscents()).toBe(1);
+	await runBloknoteSync(fakeNetwork({ records: fixture.records }));
+	expect(countOtherSourceAscents()).toBe(1);
 });

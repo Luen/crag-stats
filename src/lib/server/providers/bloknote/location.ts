@@ -184,10 +184,15 @@ function own(file: Record<string, unknown> | null, key: string): unknown {
 	return file && Object.hasOwn(file, key) ? file[key] : undefined;
 }
 
+/**
+ * One route's place, or null when Bloknote doesn't list it. `complete` is false when the index
+ * names an ancestor the place files don't have: the two are out of step (mid-deploy or renamed),
+ * so the missing areas are unknown rather than absent.
+ */
 async function locate(
 	ref: OsmElementRef,
 	read: ReturnType<typeof fileReader>
-): Promise<RouteLocation | null> {
+): Promise<{ location: RouteLocation; complete: boolean } | null> {
 	const index = await read(`osm-index/${ref.type}-${ref.id % INDEX_BUCKETS}.json`);
 	const slug = own(index, String(ref.id));
 	if (typeof slug !== 'string') return null;
@@ -196,6 +201,7 @@ async function locate(
 
 	const url = (parts: string[]) => `world/${parts.map(encodeURIComponent).join('/')}`;
 	const areas: string[] = [];
+	let complete = true;
 	// Skip the continent, and stop before the last segment, which is the route itself.
 	for (let depth = 2; depth < segments.length; depth++) {
 		const node =
@@ -205,10 +211,11 @@ async function locate(
 						await read(`${url(segments.slice(0, SUBTREE_DEPTH))}/subtree.json`),
 						segments.slice(SUBTREE_DEPTH, depth).join('/')
 					);
+		if (node == null) complete = false;
 		const name = areaName(node);
 		if (name && name !== areas.at(-1)) areas.push(name);
 	}
-	return { country: countryFromSlug(slug), areas };
+	return { location: { country: countryFromSlug(slug), areas }, complete };
 }
 
 function isFresh(entry: LocationCacheEntry, now: number): boolean {
@@ -234,6 +241,7 @@ export async function resolveLocations(
 
 	const queue = [...unseen, ...stale];
 	const answers: { ref: OsmElementRef; location: RouteLocation | null }[] = [];
+	const partial = new Map<string, RouteLocation>();
 	const read = fileReader(deps.fetch);
 	let next = 0;
 	const worker = async () => {
@@ -241,8 +249,14 @@ export async function resolveLocations(
 			const ref = queue[next++];
 			try {
 				// A route that dropped out of Bloknote's index keeps its last known location.
-				const location = (await locate(ref, read)) ?? cached.get(osmKey(ref))?.location ?? null;
-				answers.push({ ref, location });
+				const found = await locate(ref, read);
+				const known = cached.get(osmKey(ref))?.location ?? null;
+				if (found && !found.complete) {
+					// Use what there is for now, but never cache it or replace a known place with it.
+					if (!known) partial.set(osmKey(ref), found.location);
+					continue;
+				}
+				answers.push({ ref, location: found?.location ?? known });
 			} catch {
 				return; // Unanswered refs aren't cached, so the next sync retries them.
 			}
@@ -251,7 +265,7 @@ export async function resolveLocations(
 	await Promise.all(Array.from({ length: CONCURRENCY }, worker));
 	if (answers.length > 0) deps.cache.writeLocations(answers, new Date(now).toISOString());
 
-	const result = new Map<string, RouteLocation>();
+	const result = new Map<string, RouteLocation>(partial);
 	for (const [key, entry] of cached) if (entry.location) result.set(key, entry.location);
 	for (const a of answers) if (a.location) result.set(osmKey(a.ref), a.location);
 	return result;

@@ -96,7 +96,9 @@ An empty file, a login page saved by mistake, or anything over 25 MB is rejected
 
 - Sync reads your public Bloknote ticks on the `SYNC_CRON` schedule and from Settings → **Sync now**. No sign-in is needed.
 - Ticks you edit or delete in Bloknote are updated or removed here on the next sync.
-- The theCrag logbook sync is off. Bloknote can import your theCrag logbook, so syncing both would count every climb twice.
+- The theCrag logbook sync is off. Bloknote can import your theCrag logbook, so syncing both would count every climb twice. CSV import is off too.
+- Switching from a theCrag logbook? The ascents already stored here stay until you remove them, so climbs in both logbooks count twice. Settings tells you how many there are. To clear them, use **Wipe all local data**, then **Sync now**. Wiping also removes goals and first-ascent marks.
+- Ascent dates use your `TZ` setting, so set it to where you live.
 - Routes linked to OpenStreetMap take their name, grade, discipline, and location from OpenStreetMap. Crag Stats remembers them and checks for changes about once a week, so the first sync of a large logbook is the only slow one.
 - The country, crag, and sector of those routes come from bloknote.org. If it can't be reached, your ticks still sync and the missing places are filled in later. Routes outside a named climbing area show a country only.
 - A grade is only scored when its grading system is known. Other grades are shown as written but don't count towards grade charts.

@@ -493,15 +493,17 @@ export function listProjects(status?: 'open' | 'sent' | 'archived'): ProjectList
 		areaLabel: areaLabel(row.parentName, row.cragName),
 		href:
 			row.ascentUrl ||
-			theCragBestLink({
-				ascentId: row.ascentExternalId,
-				routeId: row.routeExternalId,
-				ancestorStub: row.cragPath,
-				fallbackUrl: row.url
-			}),
+			(row.routeProvider === 'thecrag'
+				? theCragBestLink({
+						ascentId: row.ascentExternalId,
+						routeId: row.routeExternalId,
+						ancestorStub: row.cragPath,
+						fallbackUrl: row.url
+					})
+				: row.url),
 		publicBeta: projectPublicBetaFromJson(
 			row.betaJson,
-			theCragRouteUrl(row.routeExternalId, row.cragPath)
+			row.routeProvider === 'thecrag' ? theCragRouteUrl(row.routeExternalId, row.cragPath) : row.url
 		)
 	}));
 }

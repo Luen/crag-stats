@@ -41,6 +41,23 @@ export function theCragAscentUrl(ascentId: string | number | null | undefined): 
 	return `${ORIGIN}/ascent/${ascentId}`;
 }
 
+/**
+ * Link for a logged ascent: its saved URL, then theCrag's ascent page, then the route page.
+ * Only theCrag ids build theCrag URLs; another provider's id (an `at://` URI) is not one.
+ */
+export function ascentLink(row: {
+	provider: string;
+	ascentUrl: string | null;
+	ascentId: string | number | null;
+	routeUrl: string | null;
+}): string | null {
+	return (
+		row.ascentUrl ||
+		(row.provider === 'thecrag' ? theCragAscentUrl(row.ascentId) : null) ||
+		row.routeUrl
+	);
+}
+
 /** Prefer the climber's logbook ascent page; fall back to the route page. */
 export function theCragBestLink(opts: {
 	ascentId?: string | number | null;

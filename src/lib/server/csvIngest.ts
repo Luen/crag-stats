@@ -6,6 +6,7 @@
  * anything missing from the file (see AGENTS.md, "Sync model").
  */
 import { db } from './db';
+import { logbookMode } from './env';
 import { beginFirstImport, completeFirstImport } from './firstImport';
 import { upsertAscents } from './ingest';
 import { refreshProjects } from './projects';
@@ -21,7 +22,7 @@ export type CsvIngestSummary = {
 	created: { routes: number; ascents: number };
 };
 
-export type CsvIngestFailure = 'too_large' | 'empty' | 'invalid';
+export type CsvIngestFailure = 'too_large' | 'empty' | 'invalid' | 'disabled';
 
 /** Upload problems that are safe to describe to the caller. */
 export class CsvIngestError extends Error {
@@ -74,6 +75,13 @@ export function csvUploadToken(headers: Headers): string | null {
 
 /** Parse and upsert a theCrag CSV export inside one transaction. */
 export function ingestLogbookCsv(file: Buffer): CsvIngestSummary {
+	// Bloknote owns the logbook: these rows would never be pruned and would count climbs twice.
+	if (logbookMode() === 'bloknote') {
+		throw new CsvIngestError(
+			'disabled',
+			'CSV import is off: the logbook comes from Bloknote (BLOKNOTE_HANDLE).'
+		);
+	}
 	let ascents;
 	try {
 		ascents = parseTheCragCsv(file);

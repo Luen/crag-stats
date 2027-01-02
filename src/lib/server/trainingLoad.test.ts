@@ -124,6 +124,13 @@ describe('isUngradedWork', () => {
 		);
 	});
 
+	it('does not treat a written grade it cannot score as limit work', () => {
+		const attempt = { ascentDate: TODAY, isSend: false, gradeScore: null };
+		expect(isUngradedWork({ ...attempt, gradeText: '4' })).toBe(false);
+		expect(isUngradedWork({ ...attempt, gradeText: ' ' })).toBe(true);
+		expect(isUngradedWork({ ...attempt, gradeText: 'Project' })).toBe(true);
+	});
+
 	it('treats theCrag Project routes like ungraded work even with a route grade', () => {
 		expect(
 			isUngradedWork({

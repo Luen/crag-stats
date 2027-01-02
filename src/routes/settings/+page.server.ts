@@ -46,7 +46,11 @@ import {
 	refreshAllRouteHistory,
 	runRouteHistoryImport
 } from '#lib/server/routeHistoryImport';
-import { getLogbookSyncStatus, runLogbookSync } from '#lib/server/logbookSync';
+import {
+	countOtherSourceAscents,
+	getLogbookSyncStatus,
+	runLogbookSync
+} from '#lib/server/logbookSync';
 import {
 	getWeatherImportStatus,
 	isWeatherImportEnabled,
@@ -63,6 +67,7 @@ export const load: PageServerLoad = async ({ cookies, locals }) => {
 		sync: getLogbookSyncStatus(),
 		hasApiKey: hasTheCragApiKey(),
 		syncConfiguration: getLogbookSyncConfiguration(),
+		otherSourceAscents: countOtherSourceAscents(),
 		routeDataConfiguration: getRouteDataConfiguration(),
 		// Only an enabled language is a real default; anything else (Auto, a disabled or stale
 		// tag) falls back to Auto.

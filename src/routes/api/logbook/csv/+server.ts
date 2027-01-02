@@ -60,7 +60,8 @@ export const POST: RequestHandler = async ({ request }) => {
 		return json({ ok: true, imported, created }, { headers: NO_STORE });
 	} catch (err) {
 		if (err instanceof CsvIngestError) {
-			return failure(err.reason === 'too_large' ? 413 : 400, err.message);
+			const status = err.reason === 'too_large' ? 413 : err.reason === 'disabled' ? 409 : 400;
+			return failure(status, err.message);
 		}
 		// Unexpected failures stay in the server log; the caller gets a fixed message.
 		console.error('[csv] ingest failed:', err instanceof Error ? err.message : err);

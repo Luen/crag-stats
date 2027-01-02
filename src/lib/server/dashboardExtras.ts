@@ -31,6 +31,8 @@ export type DashboardExtraRow = {
 	/** Ascent protection style, kept separate from the route discipline. */
 	ascentGearStyle?: string | null;
 	ascentDate: string | null;
+	/** Grade as written, kept even when its scale can't be scored (UIAA from OSM, for example). */
+	gradeText?: string | null;
 	/** Stable id for same-day ordering (badges / milestones). */
 	ascentId?: number | null;
 	gearStyle?: string | null;
