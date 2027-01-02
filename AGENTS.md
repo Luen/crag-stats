@@ -665,4 +665,6 @@ World map (#313). MapLibre serves a bundled Natural Earth basemap and a same-ori
 
 - Year rollover in tests: goals created without a `year`, and suggested goals, use the current year (server time zone). Fixtures with fixed dates must pass the matching `year` or freeze the clock, and browser specs must read the year from the created goal. Hard-coded years broke the nightly release on 1 January 2027.
 
+- "Today" (#547): ascent dates are written local days, so compare them with `localToday()` / `localNow()` from `src/lib/server/today.ts` (display `TZ`), never `new Date().toISOString().slice(0, 10)`. `localNow()` carries local time in UTC fields; keep day arithmetic in UTC and never store it as an instant. Shared builders take today as an argument. Weather import and the missing-weather filter stay on UTC because archive days are complete UTC days. Covered by `localToday.test.ts` in zones ahead of and behind UTC.
+
 - Crowdin sync PRs can blank existing copy: strings translated only in the repo (never uploaded to Crowdin) export as `""` and replace the committed text. Before merging one, compare it with `main` and restore any non-empty value that became empty, as long as its English source is unchanged. Add the same text in Crowdin, or the next sync blanks it again.

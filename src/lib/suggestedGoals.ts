@@ -60,7 +60,7 @@ export type SuggestedGoalAscent = {
 
 function windowStartIso(now: Date): string {
 	const start = new Date(now);
-	start.setFullYear(start.getFullYear() - 2);
+	start.setUTCFullYear(start.getUTCFullYear() - 2);
 	return start.toISOString().slice(0, 10);
 }
 
@@ -91,15 +91,16 @@ function trackingSame(
 export function buildSuggestedOutdoorGradeGoals(
 	rows: SuggestedGoalAscent[],
 	opts: {
-		now?: Date;
+		/** Local time carried in UTC fields (`localNow()` on the server). */
+		now: Date;
 		gradeSystems: DisplayGradeSystems;
 		activeGoals?: SuggestedGoalActive[];
 		locale?: SupportedLocale;
 	}
 ): SuggestedGradeGoal[] {
-	const now = opts.now ?? new Date();
+	const { now } = opts;
 	const locale = opts.locale ?? DEFAULT_LOCALE;
-	const year = now.getFullYear();
+	const year = now.getUTCFullYear();
 	const from = windowStartIso(now);
 	const active = (opts.activeGoals ?? []).filter((g) => !g.completed);
 

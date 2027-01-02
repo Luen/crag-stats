@@ -213,7 +213,7 @@ function bucketsToStyle(
 
 export function buildWeekdayStats(
 	ascents: WeekdayAscentInput[],
-	todayIso = new Date().toISOString().slice(0, 10)
+	todayIso: string
 ): WeekdayStatsView {
 	const cutoff = last12WeeksCutoff(todayIso);
 	const allTime = emptyBuckets();

@@ -1,5 +1,5 @@
-import { expect, it } from 'vitest';
-import { calendarDay } from './calendarDay';
+import { describe, expect, it } from 'vitest';
+import { calendarDay, wallClock } from './calendarDay';
 import { buildPartnerStats } from './partnerStats';
 import { buildSessionsPerWeek } from './sessionsPerWeek';
 import { buildWeekdayStats, validWeekdayDay } from './weekdayStats';
@@ -32,7 +32,12 @@ it('uses the same session-day set for Partners, Weekday, weekly sessions and wea
 	expect(
 		buildPartnerStats(dates.map((ascentDate) => ({ ascentDate, partners: 'Pat' })))[0]?.sessions
 	).toBe(2);
-	expect(buildWeekdayStats(dates.map((date) => ({ date }))).allTime.all.totalSessions).toBe(2);
+	expect(
+		buildWeekdayStats(
+			dates.map((date) => ({ date })),
+			'2024-03-01'
+		).allTime.all.totalSessions
+	).toBe(2);
 	expect(
 		Object.values(buildSessionsPerWeek(dates).byYear)
 			.flat()
@@ -47,4 +52,24 @@ it('keeps valid four-digit early years safe in weekly session arithmetic', () =>
 	const stats = buildSessionsPerWeek(['0099-01-02']);
 	expect(stats.byYear['0099']?.reduce((n, w) => n + w.sessions, 0)).toBe(1);
 	expect(stats.byYear['0099']?.some((w) => w.week === 1 && w.sessions === 1)).toBe(true);
+});
+
+describe('wallClock', () => {
+	const day = (zone: string, instant: string) =>
+		wallClock(zone, new Date(instant)).toISOString().slice(0, 19);
+
+	it('carries local time in UTC fields, ahead of and behind UTC', () => {
+		expect(day('Australia/Brisbane', '2026-12-31T20:54:00Z')).toBe('2027-01-01T06:54:00');
+		expect(day('Pacific/Kiritimati', '2026-12-31T10:00:00Z')).toBe('2027-01-01T00:00:00');
+		expect(day('America/Los_Angeles', '2027-01-01T05:00:00Z')).toBe('2026-12-31T21:00:00');
+	});
+
+	it('follows daylight saving on both sides of a change', () => {
+		expect(day('America/New_York', '2026-03-08T06:59:59Z')).toBe('2026-03-08T01:59:59');
+		expect(day('America/New_York', '2026-03-08T07:00:00Z')).toBe('2026-03-08T03:00:00');
+	});
+
+	it('falls back to UTC for an invalid zone', () => {
+		expect(day('Not/AZone', '2026-11-05T22:00:00Z')).toBe('2026-11-05T22:00:00');
+	});
 });
