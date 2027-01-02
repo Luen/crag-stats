@@ -9,6 +9,7 @@ import { loadProjectProgressRows } from '#lib/server/projectDetails';
 import { projectProgress } from '#lib/server/projectProgress';
 import { getSyncStatus } from '#lib/server/sync';
 import type { PageServerLoad } from './$types';
+import { localToday } from '#lib/server/today';
 
 export const load: PageServerLoad = async ({ cookies, url, parent, locals }) => {
 	// Site default from Settings; `?system=` (route or boulder system) and `?boulderSystem=`
@@ -26,7 +27,7 @@ export const load: PageServerLoad = async ({ cookies, url, parent, locals }) => 
 	});
 	const projects = listDashboardProjects(3);
 	const progressRows = projects.length ? loadProjectProgressRows() : [];
-	const today = new Date().toISOString().slice(0, 10);
+	const today = localToday();
 	const dashboardProjects = projects.map((project) => {
 		const { pct, horizon } = projectProgress(project, progressRows, today, locals.locale);
 		return {

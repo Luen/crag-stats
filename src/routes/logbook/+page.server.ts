@@ -15,6 +15,7 @@ import { isWeatherFilterKey, parseWeatherHighBound, type WeatherFilterKey } from
 import { routeGradeOptions } from '#lib/logbookFilters';
 import { parseTagExactParams } from '#lib/routeTags';
 import type { Actions, PageServerLoad } from './$types';
+import { localToday } from '#lib/server/today';
 
 function parseSectorPath(raw: string | null): string[] {
 	if (!raw || raw.length > 8000) return [];
@@ -113,12 +114,16 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 	const day = url.searchParams.get('day') ?? '';
 	const fromRaw = url.searchParams.get('from') ?? '';
 	const toRaw = url.searchParams.get('to') ?? '';
-	const dates = logbookDates({
-		from: fromRaw,
-		to: toRaw,
-		year: Number(url.searchParams.get('year')) || undefined,
-		season: url.searchParams.get('season') ?? ''
-	});
+	const today = localToday();
+	const dates = logbookDates(
+		{
+			from: fromRaw,
+			to: toRaw,
+			year: Number(url.searchParams.get('year')) || undefined,
+			season: url.searchParams.get('season') ?? ''
+		},
+		today
+	);
 	const { from, to } = dates;
 	const season = url.searchParams.get('season') ?? '';
 	const sort = url.searchParams.get('sort') ?? 'date';
@@ -229,7 +234,7 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 	return {
 		options,
 		dateError: dates.error,
-		today: new Date().toISOString().slice(0, 10),
+		today,
 		total,
 		route: route ?? '',
 		rows,

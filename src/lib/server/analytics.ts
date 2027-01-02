@@ -115,6 +115,7 @@ import {
 	type TickTypeSettings
 } from '#lib/tickSettings';
 import { getTickTypeSettings } from './appSettings';
+import { localNow, localToday } from './today';
 
 export type PyramidMode = 'all' | 'sends' | 'onsight';
 const PYRAMID_MODES: PyramidMode[] = ['all', 'sends', 'onsight'];
@@ -1215,7 +1216,8 @@ export function getDashboardStats(
 				date: r.ascentDate,
 				gearStyle: r.gearStyle,
 				ascentGearStyle: r.ascentGearStyle
-			}))
+			})),
+			localToday()
 		),
 		styleMix,
 		partners,
@@ -1245,7 +1247,7 @@ export function getDashboardStats(
 				gearStyle: r.gearStyle,
 				ascentGearStyle: r.ascentGearStyle
 			})),
-			undefined,
+			localToday(),
 			locale
 		)
 	};
@@ -1377,7 +1379,7 @@ export function listLogbook(filters?: {
 	const styleList = normalizeList(filters?.style, filters?.styles);
 	const tickList = normalizeList(filters?.tick, filters?.ticks).map((t) => t.toLowerCase());
 	const qualityList = normalizeList(filters?.quality, filters?.qualities);
-	const dateRange = logbookDates(filters ?? {});
+	const dateRange = logbookDates(filters ?? {}, localToday());
 	const fromBound = dateRange.error ? '' : dateRange.from;
 	const toBound = dateRange.error ? '' : dateRange.to;
 	// from/to win over year/season so mixed URL params stay predictable (#85).
@@ -1580,10 +1582,10 @@ export function listLogbook(filters?: {
 		);
 	}
 	if (useYearSeason && filters?.season === 'ytd') {
-		const y = new Date().getUTCFullYear();
+		const y = Number(localToday().slice(0, 4));
 		rows = rows.filter((r) => (r.ascentDate || '').startsWith(String(y)));
 	} else if (useYearSeason && filters?.season === 'last_year') {
-		const y = new Date().getUTCFullYear() - 1;
+		const y = Number(localToday().slice(0, 4)) - 1;
 		rows = rows.filter((r) => (r.ascentDate || '').startsWith(String(y)));
 	}
 	if (qualityList.length) {
@@ -1649,6 +1651,7 @@ export function listLogbook(filters?: {
 		});
 	}
 	if (filters?.missing?.includes('weather')) {
+		// Weather archive days are complete UTC days, so this matches the importer, not local today.
 		const today = new Date().toISOString().slice(0, 10);
 		const cachedKeys = loadWeatherCachedKeys();
 		rows = rows.filter((r) => isMissingLogbookWeather(weatherByKey, r, today, cachedKeys));
@@ -1760,8 +1763,7 @@ function buildStreaks(dayMap: Map<string, { count: number; sends: number }>): {
 	const longest = longestDayRun(consecutiveDayRuns(days));
 
 	const last = days[days.length - 1];
-	const today = new Date();
-	const todayIso = today.toISOString().slice(0, 10);
+	const todayIso = localToday();
 	const currentDays = currentDayStreak(days, todayIso);
 
 	const currentWeeks = currentPeriodStreak(days, todayIso, 'week');
@@ -1805,8 +1807,8 @@ function buildAthleteProfile(
 	axes: { key: string; label: string; last30: number; last90: number }[];
 } {
 	const scoreAxes = (sinceDays: number) => {
-		const cutoff = new Date();
-		cutoff.setDate(cutoff.getDate() - sinceDays);
+		const cutoff = localNow();
+		cutoff.setUTCDate(cutoff.getUTCDate() - sinceDays);
 		const cutIso = cutoff.toISOString().slice(0, 10);
 		const rows = all.filter((r) => (r.ascentDate || '') >= cutIso);
 		const days = new Set(

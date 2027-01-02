@@ -3,7 +3,7 @@ import { calendarDay } from '#lib/calendarDay';
 /** Explicit inclusive bounds > legacy year > preset. Keep written days, without timezone conversion. */
 export function logbookDates(
 	input: { from?: string; to?: string; year?: number; season?: string },
-	today = new Date().toISOString().slice(0, 10)
+	today: string
 ) {
 	let from = input.from ?? '';
 	let to = input.to ?? '';

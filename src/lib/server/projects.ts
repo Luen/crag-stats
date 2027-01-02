@@ -8,6 +8,7 @@ import { db, ensureSchema } from './db';
 import { ascents, projects, routes } from './db/schema';
 import { isLikelyIndoorRoute } from './venue';
 import { getProjectOverrides, projectDecision, type ProjectDecision } from './projectOverrides';
+import { localNow } from './today';
 
 export { isLikelyIndoorRoute };
 
@@ -41,10 +42,10 @@ function parseAscentDay(raw: string | null | undefined): number | null {
 	return Number.isNaN(parsed) ? null : parsed;
 }
 
-/** Past six calendar months in UTC, clamped at month ends. Optional days override for callers. */
+/** Past six calendar months from local today (`localNow()`), clamped at month ends. Optional days override for callers. */
 export function isRecentlySent(
 	sentAt: string | null | undefined,
-	now: Date = new Date(),
+	now: Date = localNow(),
 	windowDays?: number
 ): boolean {
 	const raw = sentAt?.trim();
@@ -78,7 +79,7 @@ export const PROJECT_STALE_DAYS = 365;
 
 export function isTouchedWithin(
 	lastAttemptAt: string | null | undefined,
-	now: Date = new Date(),
+	now: Date = localNow(),
 	windowDays = PROJECT_STALE_DAYS
 ): boolean {
 	const parsed = parseAscentDay(lastAttemptAt);
@@ -238,7 +239,7 @@ export function summarizeRouteAscents(rows: ProjectAscent[]): RouteAscentStats {
  * Open projects require two calendar days. Same-day sends need two failed tries.
  * Open projects untouched for a year are dropped.
  */
-export function refreshProjects(now: Date = new Date()) {
+export function refreshProjects(now: Date = localNow()) {
 	ensureSchema();
 	const overrides = getProjectOverrides();
 	const tickSettings = getTickTypeSettings();
@@ -509,7 +510,7 @@ export function listProjects(status?: 'open' | 'sent' | 'archived'): ProjectList
  * Count of "working on" projects (same rule as listActiveProjects().workingOn) for the
  * sidebar badge. Reads one column instead of the full listProjects() join (#38).
  */
-export function countActiveProjects(now: Date = new Date()): number {
+export function countActiveProjects(now: Date = localNow()): number {
 	ensureSchema();
 	const rows = db
 		.select({
@@ -532,13 +533,13 @@ export function countActiveProjects(now: Date = new Date()): number {
 /** Pure helper (unit-tested): how many open rows were touched within the stale window. */
 export function countTouched(
 	rows: { lastAttemptAt: string | null }[],
-	now: Date = new Date()
+	now: Date = localNow()
 ): number {
 	return rows.filter((r) => isTouchedWithin(r.lastAttemptAt, now)).length;
 }
 
 /** Working-on (open, touched within a year) + recently-sent shelf (six calendar months). */
-export function listActiveProjects(now: Date = new Date()) {
+export function listActiveProjects(now: Date = localNow()) {
 	const all = listProjects();
 	const workingOn = all
 		.filter(
@@ -580,7 +581,7 @@ export function rankDashboardProjects<T extends RankableProject>(
  * Dashboard highlight: top open projects by sessions / tries logged,
  * then most recently touched. Falls back to recent sends if few open.
  */
-export function listDashboardProjects(limit = 3, now: Date = new Date()): ProjectListItem[] {
+export function listDashboardProjects(limit = 3, now: Date = localNow()): ProjectListItem[] {
 	const { workingOn, recentlySent } = listActiveProjects(now);
 	return rankDashboardProjects(workingOn, recentlySent, limit);
 }

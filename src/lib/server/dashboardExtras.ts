@@ -21,6 +21,7 @@ import {
 import { tickKind } from '#lib/ticks';
 import { DEFAULT_DATE_DISPLAY, formatNumber, type DateDisplay } from '#lib/dates';
 import { DEFAULT_DISPLAY_UNITS, formatDistance, type DisplayUnits } from '#lib/units';
+import { localToday } from './today';
 
 export { splitPartners };
 
@@ -486,7 +487,7 @@ export function buildMilestones(
 
 export function buildTrainingLoad(
 	rows: DashboardExtraRow[],
-	todayIso?: string
+	todayIso = localToday()
 ): {
 	last7: LoadWindow;
 	last28: LoadWindow;
@@ -495,7 +496,7 @@ export function buildTrainingLoad(
 	restDays7: number;
 	restDays28: number;
 } {
-	const today = (todayIso || new Date().toISOString()).slice(0, 10);
+	const today = todayIso.slice(0, 10);
 	const start7 = addDaysIso(today, -6);
 	const start28 = addDaysIso(today, -27);
 
