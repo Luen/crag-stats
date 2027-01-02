@@ -38,7 +38,7 @@ it('formats known scales in the selected systems and keeps custom titles', () =>
 
 it('withholds unknown legacy evidence without changing local data, then uses the owner-selected scale', () => {
 	upsertAscents([tick('legacy-route', 'legacy-route', 25)]);
-	const saved = createGoal({ kind: 'grade', title: 'My V5 goal', targetGradeScore: 5 });
+	const saved = createGoal({ kind: 'grade', title: 'My V5 goal', targetGradeScore: 5, year: 2026 });
 	db.update(goals)
 		.set({ gradeScale: null, progressValue: '4', completed: true, achievedAt: '2026-01-01' })
 		.where(eq(goals.id, saved.id))
@@ -75,7 +75,8 @@ it('keeps route and V-scaled DWS sends, supporting buckets, attempts, and sessio
 		kind: 'grade',
 		title: 'Boulder',
 		targetGradeScore: 5,
-		gradeScale: 'boulder'
+		gradeScale: 'boulder',
+		year: 2026
 	});
 	expect(goal.completed).toBe(false);
 	expect(goal.progressLabel).toContain('Best send V4');
@@ -88,7 +89,8 @@ it('keeps route and V-scaled DWS sends, supporting buckets, attempts, and sessio
 		kind: 'grade',
 		title: 'Route',
 		targetGradeScore: 26,
-		gradeScale: 'route'
+		gradeScale: 'route',
+		year: 2026
 	});
 	expect(routeGoal.progressLabel).toContain('Best send 25');
 	expect(routeGoal.progressLabel).toContain('1 attempt');
@@ -104,6 +106,7 @@ it.each([0, -1])(
 			title: 'Original suggested title',
 			targetGradeScore: target,
 			gradeScale: 'boulder',
+			year: 2026,
 			suggested: true
 		});
 		expect(goal.completed).toBe(true);
