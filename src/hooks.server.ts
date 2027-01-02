@@ -1,6 +1,8 @@
 import { building } from '$app/env';
 import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
 import {
+	configuredSessionSecret,
+	decodePathname,
 	isAuthEnabled,
 	isProtectedPath,
 	sessionCookieName,
@@ -42,18 +44,26 @@ const SECURITY_HEADERS: Record<string, string> = {
 	'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
 };
 
-function finish(res: Response, path: string): Response {
+function finish(res: Response, path: string, routeId = ''): Response {
 	res.headers.set('x-crag-offline', offlineAllowed() ? 'public' : 'disabled');
 	for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
 	// Search-engine visibility (Settings toggle; always off behind AUTH_SCOPE=all and on admin paths).
-	if (isNoindexPath(path) || !getSearchIndexing().allowed) {
+	if (
+		isNoindexPath(path) ||
+		(routeId !== '' && isNoindexPath(routeId)) ||
+		!getSearchIndexing().allowed
+	) {
 		res.headers.set('X-Robots-Tag', 'noindex, nofollow');
 	}
 	return res;
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
-	const path = event.url.pathname;
+	const path = decodePathname(event.url.pathname);
+	if (path === null) {
+		return new Response('Bad Request', { status: 400, headers: SECURITY_HEADERS });
+	}
+	const routeId = event.route.id ?? '';
 
 	// Resolve the interface language once per request so the shell (`%lang%`), the root layout
 	// and every server-rendered string agree. Settings, not the URL, own the site default.
@@ -74,23 +84,25 @@ export const handle: Handle = async ({ event, resolve }) => {
 		});
 
 	// Public, data-free offline shell; no logbook or authenticated layout data is embedded.
-	if (path === '/offline') return finish(await resolveWithLang(), path);
+	if (path === '/offline') return finish(await resolveWithLang(), path, routeId);
 
 	if (path === '/health' || path.startsWith('/health/')) {
-		return finish(await resolve(event), path);
+		return finish(await resolve(event), path, routeId);
 	}
 
 	// `POST /api/logbook/csv` authenticates itself with CSV_INGEST_TOKEN, so it answers its own
 	// 401/503. The browser gate below would report 401 for a missing token, hiding the 503 that
 	// tells an operator to set one.
-	if (path === '/api/logbook/csv') return finish(await resolveWithLang(), path);
+	if (path === '/api/logbook/csv' || routeId === '/api/logbook/csv') {
+		return finish(await resolveWithLang(), path, routeId);
+	}
 
 	// Worker can trigger sync with shared secret even when password gate is on
-	if (path === '/api/sync') {
-		const secret = env('SESSION_SECRET');
+	if (path === '/api/sync' || routeId === '/api/sync') {
+		const secret = configuredSessionSecret();
 		const header = event.request.headers.get('x-worker-secret');
-		if (verifySharedSecret(header, secret)) {
-			return finish(await resolveWithLang(), path);
+		if (secret && verifySharedSecret(header, secret)) {
+			return finish(await resolveWithLang(), path, routeId);
 		}
 	}
 
@@ -98,8 +110,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const authed = verifySessionToken(token);
 	event.locals.authed = !isAuthEnabled() || authed;
 
-	if (isAuthEnabled() && isProtectedPath(path) && !PUBLIC.has(path) && !authed) {
-		if (path.startsWith('/api/')) {
+	const isProtected = isProtectedPath(path) || (routeId !== '' && isProtectedPath(routeId));
+	const isPublic = PUBLIC.has(path) && (routeId === '' || PUBLIC.has(routeId));
+	if (isAuthEnabled() && isProtected && !isPublic && !authed) {
+		if (path.startsWith('/api/') || routeId.startsWith('/api/')) {
 			return new Response(JSON.stringify({ error: 'Unauthorized' }), {
 				status: 401,
 				headers: { 'content-type': 'application/json', ...SECURITY_HEADERS }
@@ -110,9 +124,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 				status: 303,
 				headers: { location: `/login?next=${encodeURIComponent(path)}` }
 			}),
-			path
+			path,
+			routeId
 		);
 	}
 
-	return finish(await resolveWithLang(), path);
+	return finish(await resolveWithLang(), path, routeId);
 };

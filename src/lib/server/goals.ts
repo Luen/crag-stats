@@ -16,6 +16,7 @@ import {
 } from './goalsShared';
 import { matchesVenueScope, normalizeVenueScope, type VenueScope } from './venue';
 import { DEFAULT_DISPLAY_UNITS, formatHeight, type DisplayUnits } from '#lib/units';
+import { localToday } from './today';
 
 export type { GoalKind } from './goalsShared';
 export {
@@ -33,6 +34,10 @@ export type GoalView = Goal & {
 	targetLabel: string;
 	kindLabel: string;
 };
+
+function localYear() {
+	return Number(localToday().slice(0, 4));
+}
 
 function nowIso() {
 	return new Date().toISOString();
@@ -102,7 +107,7 @@ function gradeGoalSendEvidence(
 	let best: number | null = null;
 	let attemptsNearTarget = 0;
 	const qualifyingDays = new Set<string>();
-	const today = new Date().toISOString().slice(0, 10);
+	const today = localToday();
 
 	for (const a of ascentRows) {
 		const scale = parseGoalGradeScale(g.gradeScale);
@@ -165,7 +170,7 @@ function enrichGoal(
 		const systems = getDisplayGradeSystems();
 		const formatScore = (score: number) => formatGradeLabel(score, scale === 'boulder', systems);
 		const target = g.targetGradeScore ?? targetNum;
-		const evidence = gradeGoalSendEvidence(g, ascentRows, new Date().getFullYear());
+		const evidence = gradeGoalSendEvidence(g, ascentRows, localYear());
 		const readiness = gradeGoalReadiness({
 			formatScore,
 			locale,
@@ -298,7 +303,7 @@ export function createGoal(input: {
 		input.year != null && Number.isFinite(input.year)
 			? Math.trunc(input.year)
 			: kind === 'height_year' || kind === 'grade'
-				? new Date().getFullYear()
+				? localYear()
 				: null;
 
 	let venueScope = normalizeVenueScope(input.venueScope);
@@ -383,9 +388,8 @@ export function updateGoalProgress(): void {
 
 	const ascentRows = loadAscentRouteRows();
 
-	const now = new Date();
-	const currentYear = now.getFullYear();
-	const currentMonth = `${currentYear}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+	const currentMonth = localToday().slice(0, 7);
+	const currentYear = Number(currentMonth.slice(0, 4));
 	const updatedAt = nowIso();
 
 	for (const g of rows) {

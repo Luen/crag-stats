@@ -1116,6 +1116,7 @@
 			"unitSessions": "{count, plural, one {sessão} other {sessões}}"
 		},
 		"worldClimbingMap": {
+			"ariaMapDisplay": "",
 			"ariaMapNavigation": "Navegação no mapa",
 			"ariaPanEast": "Mover para este",
 			"ariaPanNorth": "Mover para norte",
@@ -1126,17 +1127,25 @@
 			"ariaZoomIn": "Aumentar zoom",
 			"ariaZoomOut": "Diminuir zoom",
 			"buttonFitPlaces": "Ajustar locais",
+			"buttonHeatmap": "",
+			"buttonPlaces": "",
 			"buttonWorld": "Mundo",
 			"buttonZoomToThesePlaces": "Focar nestes locais",
 			"credit": "Contorno: {naturalEarth} (domínio público). As localizações provêm do seu caderno de vias em cache e podem ser aproximadas.",
+			"gestureCommandZoom": "",
+			"gestureCtrlZoom": "",
+			"gestureTouchPan": "",
 			"labelDateUnknown": "Data desconhecida",
 			"labelDateUnknownLower": "data desconhecida",
 			"labelMarkerCluster": "{places} locais · {ascents} ascensões",
 			"labelMarkerSingle": "{place} · {ascents} ascensões",
 			"legend": "Brilhos maiores e mais intensos significam mais ascensões registadas. Locais próximos agrupam-se neste nível de zoom. Selecione um marcador para obter detalhes.",
+			"legendHeatmap": "",
 			"linkNaturalEarth": "Natural Earth",
 			"linkPlaceAscents": "{name}{country}: {ascents} ascensões",
-			"metaRoutesAndDates": "{routes} vias · {first}–{last}"
+			"loading": "",
+			"metaRoutesAndDates": "{routes} vias · {first}–{last}",
+			"unavailable": ""
 		},
 		"yearlyStats": {
 			"ariaChartMode": "Modo do gráfico",

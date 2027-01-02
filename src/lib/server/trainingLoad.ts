@@ -10,6 +10,7 @@
 import { usesVScale } from '#lib/grades';
 import type { LoadStatus, TrainingLoadView } from '#lib/types/trainingLoad';
 import { buildTrainingLoad, type DashboardExtraRow } from './dashboardExtras';
+import { localToday } from './today';
 
 const DAY_MS = 86_400_000;
 /** Enough history for EWMA warm-up plus 26 displayed weeks on /training-load. */
@@ -101,9 +102,9 @@ export function loadStatus(ratio: number | null, acute: number): LoadStatus {
 
 export function buildTrainingLoadView(
 	rows: DashboardExtraRow[],
-	todayIso?: string
+	todayIso = localToday()
 ): TrainingLoadView {
-	const today = (todayIso || new Date().toISOString()).slice(0, 10);
+	const today = todayIso.slice(0, 10);
 	const windows = buildTrainingLoad(rows, today);
 	const yearAgo = addDays(today, -365);
 	const start28 = addDays(today, -27);

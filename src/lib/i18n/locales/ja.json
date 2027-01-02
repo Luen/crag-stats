@@ -1116,6 +1116,7 @@
 			"unitSessions": "{count, plural, other {セッション}}"
 		},
 		"worldClimbingMap": {
+			"ariaMapDisplay": "",
 			"ariaMapNavigation": "マップ操作",
 			"ariaPanEast": "東へ移動",
 			"ariaPanNorth": "北へ移動",
@@ -1126,17 +1127,25 @@
 			"ariaZoomIn": "拡大",
 			"ariaZoomOut": "縮小",
 			"buttonFitPlaces": "地点に合わせる",
+			"buttonHeatmap": "",
+			"buttonPlaces": "",
 			"buttonWorld": "世界",
 			"buttonZoomToThesePlaces": "これらの地点にズーム",
 			"credit": "地図輪郭: {naturalEarth} (パブリックドメイン)。位置情報はキャッシュ済みログブックに基づくため概算の場合があります。",
+			"gestureCommandZoom": "",
+			"gestureCtrlZoom": "",
+			"gestureTouchPan": "",
 			"labelDateUnknown": "日付不明",
 			"labelDateUnknownLower": "日付不明",
 			"labelMarkerCluster": "{places}か所 · {ascents} 登攀",
 			"labelMarkerSingle": "{place} · {ascents} 登攀",
 			"legend": "光が大きく明るいほど記録された登攀数が多いことを示します。このズームレベルでは近隣の地点がまとまって表示されます。詳細を見るにはマーカーを選択してください。",
+			"legendHeatmap": "",
 			"linkNaturalEarth": "Natural Earth",
 			"linkPlaceAscents": "{name}{country}: {ascents} 登攀",
-			"metaRoutesAndDates": "{routes} ルート · {first}–{last}"
+			"loading": "",
+			"metaRoutesAndDates": "{routes} ルート · {first}–{last}",
+			"unavailable": ""
 		},
 		"yearlyStats": {
 			"ariaChartMode": "チャートモード",

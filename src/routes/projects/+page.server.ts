@@ -5,6 +5,7 @@ import { loadProjectProgressRows } from '#lib/server/projectDetails';
 import { projectProgress } from '#lib/server/projectProgress';
 import { saveProjectSelection } from '#lib/server/projectSelectionAction';
 import type { Actions, PageServerLoad } from './$types';
+import { localToday } from '#lib/server/today';
 
 export const actions: Actions = { selection: saveProjectSelection };
 
@@ -12,7 +13,7 @@ export const load: PageServerLoad = ({ locals }) => {
 	refreshProjects();
 	const { workingOn, recentlySent, earlierSelected } = listActiveProjects();
 	const rows = loadProjectProgressRows();
-	const today = new Date().toISOString().slice(0, 10);
+	const today = localToday();
 	const gradeSystems = getDisplayGradeSystems();
 	const enrich = (project: (typeof workingOn)[number]) => ({
 		...project,

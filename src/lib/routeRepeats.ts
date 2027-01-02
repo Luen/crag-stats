@@ -230,7 +230,7 @@ function emptyBuckets(): Record<RepeatStyleKey, Classified[]> {
  */
 export function buildRouteRepeats(
 	rows: readonly RepeatAscentInput[],
-	todayIso = new Date().toISOString().slice(0, 10),
+	todayIso: string,
 	locale: SupportedLocale = DEFAULT_LOCALE
 ): RouteRepeatsView | null {
 	const dated: { key: string; day: string; row: RepeatAscentInput }[] = [];

@@ -16,6 +16,7 @@ export const ROUTE_DATA_REFRESH_DAYS = process.env.ROUTE_DATA_REFRESH_DAYS ?? ''
 export const WEATHER_IMPORT = process.env.WEATHER_IMPORT ?? '';
 export const BLOKNOTE_HANDLE = process.env.BLOKNOTE_HANDLE ?? '';
 export const CSV_INGEST_TOKEN = process.env.CSV_INGEST_TOKEN ?? '';
+export const UPDATE_CHECK = process.env.UPDATE_CHECK ?? '';
 export const DISPLAY_LOCALE = process.env.DISPLAY_LOCALE ?? '';
 export const TZ = process.env.TZ ?? '';
 export const HOST = process.env.HOST ?? '';

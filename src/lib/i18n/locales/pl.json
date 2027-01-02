@@ -1116,6 +1116,7 @@
 			"unitSessions": "{count, plural, one {sesja} few {sesje} many {sesji} other {sesji}}"
 		},
 		"worldClimbingMap": {
+			"ariaMapDisplay": "",
 			"ariaMapNavigation": "Nawigacja mapy",
 			"ariaPanEast": "Przesuń na wschód",
 			"ariaPanNorth": "Przesuń na północ",
@@ -1126,17 +1127,25 @@
 			"ariaZoomIn": "Przybliż",
 			"ariaZoomOut": "Oddal",
 			"buttonFitPlaces": "Dopasuj miejsca",
+			"buttonHeatmap": "",
+			"buttonPlaces": "",
 			"buttonWorld": "Świat",
 			"buttonZoomToThesePlaces": "Przybliż do tych miejsc",
 			"credit": "Kontury: {naturalEarth} (domena publiczna). Lokalizacje pochodzą z zapisanego dziennika i mogą być przybliżone.",
+			"gestureCommandZoom": "",
+			"gestureCtrlZoom": "",
+			"gestureTouchPan": "",
 			"labelDateUnknown": "Data nieznana",
 			"labelDateUnknownLower": "data nieznana",
 			"labelMarkerCluster": "{places} miejsc · {ascents} wejść",
 			"labelMarkerSingle": "{place} · {ascents} wejść",
 			"legend": "Większe, jaśniejsze punkty oznaczają więcej zapisanych wejść. Pobliskie miejsca grupują się przy tym powiększeniu. Wybierz znacznik, aby zobaczyć szczegóły.",
+			"legendHeatmap": "",
 			"linkNaturalEarth": "Natural Earth",
 			"linkPlaceAscents": "{name}{country}: {ascents} wejść",
-			"metaRoutesAndDates": "Drogi: {routes} · {first}–{last}"
+			"loading": "",
+			"metaRoutesAndDates": "Drogi: {routes} · {first}–{last}",
+			"unavailable": ""
 		},
 		"yearlyStats": {
 			"ariaChartMode": "Tryb wykresu",

@@ -27,7 +27,7 @@ export function longestDayRun(runs: readonly DayStreak[]): DayStreak | null {
 	);
 }
 
-/** Current UTC day, or yesterday while today has no climb; future logs never extend it. */
+/** Current local day, or yesterday while today has no climb; future logs never extend it. */
 export function currentDayStreak(
 	values: Iterable<string | null | undefined>,
 	today: string

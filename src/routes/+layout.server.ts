@@ -12,6 +12,7 @@ import { DEFAULT_DISPLAY_UNITS } from '#lib/units';
 import { ENABLED_LOCALES, intlLocale, matchSupportedLocale } from '#lib/i18n';
 import { env } from '#lib/server/env';
 import { isNoindexPath } from '#lib/server/seo';
+import { getLatestVersion } from '#lib/server/versionCheck';
 import type { LayoutServerLoad } from './$types';
 
 function readAppVersion(): string {
@@ -45,6 +46,7 @@ export const load: LayoutServerLoad = async ({ locals, url, cookies }) => {
 	if (url.pathname === '/offline')
 		return {
 			appVersion: readAppVersion(),
+			latestVersion: null,
 			cardPreferences: readCardPreferences(() => undefined),
 			githubUrl: 'https://github.com/Luen/crag-stats',
 			authed: false,
@@ -69,13 +71,15 @@ export const load: LayoutServerLoad = async ({ locals, url, cookies }) => {
 		});
 	}
 
+	const appVersion = readAppVersion();
 	const authOn = isAuthEnabled();
 	const scope = authScope();
 	const showSettings = !authOn || locals.authed;
 	// Don't leak logbook size to a visitor who still has to log in.
 	const gated = authOn && scope === 'all' && !locals.authed;
 	return {
-		appVersion: readAppVersion(),
+		appVersion,
+		latestVersion: getLatestVersion(appVersion),
 		cardPreferences: readCardPreferences((key) => cookies.get(key)),
 		githubUrl: 'https://github.com/Luen/crag-stats',
 		authed: locals.authed,

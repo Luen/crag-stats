@@ -1116,6 +1116,7 @@
 			"unitSessions": "{count, plural, one {alkalom} other {alkalom}}"
 		},
 		"worldClimbingMap": {
+			"ariaMapDisplay": "",
 			"ariaMapNavigation": "Térképes navigáció",
 			"ariaPanEast": "Eltolás keletre",
 			"ariaPanNorth": "Eltolás északra",
@@ -1126,17 +1127,25 @@
 			"ariaZoomIn": "Nagyítás",
 			"ariaZoomOut": "Kicsinyítés",
 			"buttonFitPlaces": "Helyekhez igazítás",
+			"buttonHeatmap": "",
+			"buttonPlaces": "",
 			"buttonWorld": "Világ",
 			"buttonZoomToThesePlaces": "Nagyítás ezekre a helyekre",
 			"credit": "Körvonalak: {naturalEarth} (közkincs). A helyszínek a gyorsítótárazott mászónaplódból származnak, és közelítőek lehetnek.",
+			"gestureCommandZoom": "",
+			"gestureCtrlZoom": "",
+			"gestureTouchPan": "",
 			"labelDateUnknown": "Ismeretlen dátum",
 			"labelDateUnknownLower": "ismeretlen dátum",
 			"labelMarkerCluster": "{places} hely · {ascents} megmászás",
 			"labelMarkerSingle": "{place} · {ascents} megmászás",
 			"legend": "A nagyobb, fényesebb fénypontok több rögzített megmászást jelentenek. A közeli helyek ennél a nagyításnál csoportosulnak. Részletekért válassz ki egy jelölőt.",
+			"legendHeatmap": "",
 			"linkNaturalEarth": "Natural Earth",
 			"linkPlaceAscents": "{name}{country}: {ascents} megmászás",
-			"metaRoutesAndDates": "{routes} út · {first}–{last}"
+			"loading": "",
+			"metaRoutesAndDates": "{routes} út · {first}–{last}",
+			"unavailable": ""
 		},
 		"yearlyStats": {
 			"ariaChartMode": "Diagrammód",

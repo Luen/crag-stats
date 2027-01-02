@@ -8,10 +8,11 @@ import { db, ensureSchema } from './db';
 import { ascents, routes } from './db/schema';
 import { isLikelyIndoorRoute, listProjects } from './projects';
 import { projectProgress } from './projectProgress';
+import { localNow } from './today';
 
 export function getProjectDetails(
 	routeId: number,
-	now = new Date(),
+	now = localNow(),
 	locale: SupportedLocale = DEFAULT_LOCALE
 ) {
 	ensureSchema();

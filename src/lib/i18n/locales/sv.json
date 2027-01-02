@@ -1116,6 +1116,7 @@
 			"unitSessions": "{count, plural, one {pass} other {pass}}"
 		},
 		"worldClimbingMap": {
+			"ariaMapDisplay": "",
 			"ariaMapNavigation": "Kartnavigering",
 			"ariaPanEast": "Panorera österut",
 			"ariaPanNorth": "Panorera norrut",
@@ -1126,17 +1127,25 @@
 			"ariaZoomIn": "Zooma in",
 			"ariaZoomOut": "Zooma ut",
 			"buttonFitPlaces": "Anpassa platser",
+			"buttonHeatmap": "",
+			"buttonPlaces": "",
 			"buttonWorld": "Världen",
 			"buttonZoomToThesePlaces": "Zooma till dessa platser",
 			"credit": "Konturer: {naturalEarth} (allmän egendom). Platserna kommer från din cachade loggbok och kan vara ungefärliga.",
+			"gestureCommandZoom": "",
+			"gestureCtrlZoom": "",
+			"gestureTouchPan": "",
 			"labelDateUnknown": "Okänt datum",
 			"labelDateUnknownLower": "okänt datum",
 			"labelMarkerCluster": "{places} platser · {ascents} bestigningar",
 			"labelMarkerSingle": "{place} · {ascents} bestigningar",
 			"legend": "Större, starkare sken betyder fler loggade bestigningar. Närliggande platser grupperas vid denna zoomnivå. Välj en markör för detaljer.",
+			"legendHeatmap": "",
 			"linkNaturalEarth": "Natural Earth",
 			"linkPlaceAscents": "{name}{country}: {ascents} bestigningar",
-			"metaRoutesAndDates": "{routes} leder · {first}–{last}"
+			"loading": "",
+			"metaRoutesAndDates": "{routes} leder · {first}–{last}",
+			"unavailable": ""
 		},
 		"yearlyStats": {
 			"ariaChartMode": "Diagramläge",

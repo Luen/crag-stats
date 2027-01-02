@@ -13,6 +13,7 @@ import { isTickCountedInProjectsAndGoals } from '#lib/tickSettings';
 import { db, ensureSchema } from './db';
 import { ascents, routes } from './db/schema';
 import { listGoals } from './goals';
+import { localNow } from './today';
 
 export type { SuggestedGradeGoal } from '#lib/suggestedGoals';
 export { buildSuggestedOutdoorGradeGoals, nextGradeStep } from '#lib/suggestedGoals';
@@ -44,6 +45,7 @@ export function listSuggestedGradeGoals(
 	ensureSchema();
 	const goals = listGoals(locale);
 	return buildSuggestedOutdoorGradeGoals(loadSuggestedAscentRows(), {
+		now: localNow(),
 		gradeSystems: getDisplayGradeSystems(),
 		activeGoals: goals,
 		locale

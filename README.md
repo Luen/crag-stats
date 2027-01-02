@@ -329,6 +329,7 @@ Requires [pnpm](https://pnpm.io/) (Node 26 LTS+).
 ```bash
 cp .env.example .env
 # optional: set THECRAG_API_KEY and APP_PASSWORD
+# when setting APP_PASSWORD, also set SESSION_SECRET=$(openssl rand -hex 32)
 
 pnpm install
 pnpm test   # unit tests (also run in CI)
@@ -354,6 +355,7 @@ Public images are published to GitHub Container Registry on each version tag (`g
 ```bash
 cp .env.example .env
 # API: THECRAG_API_KEY — or no key: upload your theCrag CSV export in Settings → CSV import
+# required for the sync worker and login sessions: set SESSION_SECRET=$(openssl rand -hex 32)
 # optional APP_PASSWORD; see docs/guide/logbook-sync.md (also /docs/logbook-sync in the app)
 
 docker compose -f docker-compose.ghcr.yml pull
@@ -399,6 +401,7 @@ docker compose up --build -d
 | `SYNC_CRON`               | Cron expression for the logbook pull (default `0 6 * * *`); `off` disables scheduled and boot-time sync                                                                                                                                                                                                                   |
 | `IMPORT_CRON`             | Cron expression for background route data and weather imports (default `0 6 * * *`); `off` disables the schedule. Runs independently of `SYNC_CRON`, so CSV-only and monthly-sync installs still drain their queue.                                                                                                       |
 | `ORIGIN`                  | Public URL, only needed behind a proxy that doesn't send `X-Forwarded-Proto` (see [DEPLOY.md](docs/DEPLOY.md#http-https-and-reverse-proxies))                                                                                                                                                                             |
+| `UPDATE_CHECK`            | The sidebar shows when a newer Crag Stats release exists by asking the GitHub releases API at most every six hours (hourly after a failed check). Set `off` (or `false`, `no`, `0`) to make no request and show only the installed version.                                                                               |
 | `DISPLAY_LOCALE` / `TZ`   | Locale (default `en-AU`) and IANA time zone used to display dates and times                                                                                                                                                                                                                                               |
 | `ROUTE_DATA_IMPORT`       | `true` to import route data (details such as popularity, ascent counts, quality, seasonality and pitches, plus public history for FA/FFA marks) from theCrag in the background (default `false`): once per route, 100 per run, ≤1 request/s. See [docs/dev/ROUTE_HISTORY.md](docs/dev/ROUTE_HISTORY.md).                  |
 | `ROUTE_DATA_REFRESH_DAYS` | Optional route-data refresh age: whole days 30–3650 (e.g. `90` recommended, `180` ≈ half a year); unset/`0`/`<30`/`>3650` keeps fetch-once behavior. Requires `ROUTE_DATA_IMPORT=true`. Runs after successful syncs and on `IMPORT_CRON` within the same 100-route limit, prioritizing new routes then oldest stale data. |

@@ -57,8 +57,14 @@ test('goals retain their scale across settings changes and legacy goals require 
 			await expect(suggestion.getByText('Already tracking')).toBeVisible();
 		}
 		const created = db
-			.prepare('SELECT id,grade_scale,target_grade_score,title FROM goals')
-			.all() as { id: number; grade_scale: string; target_grade_score: number; title: string }[];
+			.prepare('SELECT id,grade_scale,target_grade_score,title,year FROM goals')
+			.all() as {
+			id: number;
+			grade_scale: string;
+			target_grade_score: number;
+			title: string;
+			year: number;
+		}[];
 		goalIds.push(...created.map((g) => g.id));
 		expect(created.map((g) => g.grade_scale).sort()).toEqual(['boulder', 'route']);
 		const route = created.find((g) => g.grade_scale === 'route')!;
@@ -97,7 +103,7 @@ test('goals retain their scale across settings changes and legacy goals require 
 		await expect(
 			page
 				.locator('article.goal')
-				.filter({ hasText: `Send outdoor ${route.target_grade_score} in 2026` })
+				.filter({ hasText: `Send outdoor ${route.target_grade_score} in ${route.year}` })
 		).toContainText(`Send ≥ ${route.target_grade_score}`);
 		await expect(legacy).toContainText('Keep my custom 5.11c title');
 		await expect(legacy).toContainText('Send ≥ 6C');
