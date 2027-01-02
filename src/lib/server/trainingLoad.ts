@@ -10,6 +10,7 @@
 import { usesVScale } from '#lib/grades';
 import type { LoadStatus, TrainingLoadView } from '#lib/types/trainingLoad';
 import { buildTrainingLoad, type DashboardExtraRow } from './dashboardExtras';
+import { isUngradedRoute } from './projects';
 import { localToday } from './today';
 
 const DAY_MS = 86_400_000;
@@ -65,7 +66,9 @@ export function isUngradedWork(row: DashboardExtraRow): boolean {
 	if (row.routeIsProject === 1) return !row.hasPersonalGrade;
 	const own = row.effectiveGradeScore;
 	if (own != null && Number.isFinite(own)) return false;
-	return scoreOf(row) == null;
+	if (scoreOf(row) != null) return false;
+	// A written grade we can't score is still a grade: an attempt on UIAA 4 is not limit work.
+	return !row.gradeText?.trim() || isUngradedRoute(null, row.gradeText);
 }
 
 function dayOf(iso: string | null | undefined): string | null {

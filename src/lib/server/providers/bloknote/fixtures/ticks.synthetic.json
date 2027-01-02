@@ -1,0 +1,73 @@
+{
+	"_provenance": "Synthetic records written from the org.bloknote.logbook.tick lexicon at ecstrema/bloknote@017890c (2026-12-13). Not captured from any real account.",
+	"records": [
+		{
+			"uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/org.bloknote.logbook.tick/3lsynthetic0001",
+			"cid": "bafysynthetic1",
+			"value": {
+				"$type": "org.bloknote.logbook.tick",
+				"subject": { "type": "node", "id": 1001, "version": 3 },
+				"outcome": "send",
+				"sendStyle": "onsight",
+				"climbedAt": "2026-05-02T00:00:00.000Z",
+				"createdAt": "2026-05-02T18:30:00.000Z"
+			}
+		},
+		{
+			"uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/org.bloknote.logbook.tick/3lsynthetic0002",
+			"cid": "bafysynthetic2",
+			"value": {
+				"$type": "org.bloknote.logbook.tick",
+				"name": "Synthetic Arete",
+				"grade": "6b+",
+				"locationHint": ["France", "Hautes-Alpes", "Synthetic Crag"],
+				"outcome": "attempt",
+				"attemptStyle": "bailed",
+				"comment": "Synthetic note",
+				"climbedAt": "2025-08-14T09:00:00.000Z",
+				"createdAt": "2026-01-10T10:00:00.000Z"
+			}
+		},
+		{
+			"uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/org.bloknote.logbook.tick/3lsynthetic0003",
+			"cid": "bafysynthetic3",
+			"value": {
+				"$type": "org.bloknote.logbook.tick",
+				"subject": { "type": "way", "id": 2002 },
+				"outcome": "send",
+				"ascentInfo": ["toprope"],
+				"climbedAt": "2026-06-20T00:00:00.000Z",
+				"createdAt": "2026-06-20T20:00:00.000Z"
+			}
+		}
+	],
+	"overpass": {
+		"elements": [
+			{
+				"type": "node",
+				"id": 1001,
+				"lat": 44.5,
+				"lon": 5.9,
+				"tags": {
+					"climbing": "route_bottom",
+					"name": "Synthetic Dièdre",
+					"climbing:grade:french": "6a",
+					"climbing:sport": "yes",
+					"climbing:length": "25",
+					"climbing:bolts": "9"
+				}
+			},
+			{
+				"type": "way",
+				"id": 2002,
+				"center": { "lat": -33.7, "lon": 150.3 },
+				"tags": {
+					"climbing": "route",
+					"name": "Synthetic Crack",
+					"climbing:grade:ewbank": "18",
+					"climbing:trad": "yes"
+				}
+			}
+		]
+	}
+}

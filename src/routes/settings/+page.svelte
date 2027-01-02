@@ -588,16 +588,25 @@
 				}}
 			/>
 		</p>
-		<form method="POST" action="?/importCsv" enctype="multipart/form-data" class="csv-import">
-			<input
-				type="file"
-				name="file"
-				accept=".csv,text/csv"
-				aria-label={i18n.t('pages.settings.ariaTheCragLogbookCsvExport')}
-				required
-			/>
-			<button type="submit">{i18n.t('pages.settings.buttonImportCsv')}</button>
-		</form>
+		{#if data.syncConfiguration.mode === 'bloknote'}
+			<p class="hint">
+				<RichText
+					message={i18n.t('pages.settings.hintBloknoteNoCsvImport')}
+					tokens={{ handle: { kind: 'code', text: 'BLOKNOTE_HANDLE' } }}
+				/>
+			</p>
+		{:else}
+			<form method="POST" action="?/importCsv" enctype="multipart/form-data" class="csv-import">
+				<input
+					type="file"
+					name="file"
+					accept=".csv,text/csv"
+					aria-label={i18n.t('pages.settings.ariaTheCragLogbookCsvExport')}
+					required
+				/>
+				<button type="submit">{i18n.t('pages.settings.buttonImportCsv')}</button>
+			</form>
+		{/if}
 	</article>
 
 	<article class="panel">
@@ -637,6 +646,23 @@
 		</p>
 		{#if data.sync.lastError}
 			<p class="err">{data.sync.lastError}</p>
+		{/if}
+		{#if data.syncConfiguration.mode === 'bloknote'}
+			<p class="hint">
+				<RichText
+					message={i18n.t('pages.settings.hintBloknoteLogbook')}
+					tokens={{ handle: { kind: 'code', text: 'BLOKNOTE_HANDLE' } }}
+				/>
+			</p>
+		{/if}
+		{#if data.otherSourceAscents > 0}
+			<p class="hint" role="note">
+				<RichText
+					message={i18n.t('pages.settings.hintOtherSourceAscents', {
+						count: data.otherSourceAscents
+					})}
+				/>
+			</p>
 		{/if}
 		{#if data.syncConfiguration.configured}
 			<div class="actions">

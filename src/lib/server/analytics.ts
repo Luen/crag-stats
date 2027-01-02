@@ -39,7 +39,7 @@ import { parseTagsJson, routeHasExactTag } from '#lib/routeTags';
 import { DEFAULT_LOCALE, type SupportedLocale } from '#lib/i18n';
 import { rockTypeBlurb, rockTypeInfo } from '#lib/rockTypes';
 import { resolveTheCragAvatar } from '#lib/thecragAvatar';
-import { theCragAscentUrl } from '#lib/thecragUrls';
+import { ascentLink } from '#lib/thecragUrls';
 import { styleBadgeColor, tickKind } from '#lib/ticks';
 import {
 	buildRouteAscentCounts,
@@ -127,8 +127,18 @@ export function parsePyramidMode(raw: string | null | undefined): PyramidMode {
 	return 'all';
 }
 
-function linkFor(row: { ascentUrl: string | null; ascentExternalId: string; url: string | null }) {
-	return row.ascentUrl || theCragAscentUrl(row.ascentExternalId) || row.url;
+function linkFor(row: {
+	routeProvider: string;
+	ascentUrl: string | null;
+	ascentExternalId: string;
+	url: string | null;
+}) {
+	return ascentLink({
+		provider: row.routeProvider,
+		ascentUrl: row.ascentUrl,
+		ascentId: row.ascentExternalId,
+		routeUrl: row.url
+	});
 }
 
 export type { DashboardStats, NotableRow, StylePyramid } from '#lib/types/dashboard';
@@ -802,6 +812,7 @@ export function getDashboardStats(
 		gradeScore: a.gradeScore,
 		gradeSystem: a.gradeSystem,
 		effectiveGradeScore: a.effectiveGradeScore,
+		gradeText: effectiveRaw(a),
 		gradeBand: a.gradeBand ?? a.effectiveGradeBand,
 		routeName: displayRouteName(a.routeName, a.pitchLabel, a.ascentLabel),
 		url: linkFor(a),
@@ -1727,7 +1738,12 @@ export function listLogbook(filters?: {
 			gradeRaw: r.effectiveGradeRaw ?? r.gradeRaw,
 			gradeLabel: formatClimbGrade(r, filters?.gradeSystems ?? DEFAULT_DISPLAY_SYSTEMS),
 			tags: parseTagsJson(r.tagsJson),
-			url: r.ascentUrl || theCragAscentUrl(r.externalId) || r.routeUrl,
+			url: ascentLink({
+				provider: r.routeProvider,
+				ascentUrl: r.ascentUrl,
+				ascentId: r.externalId,
+				routeUrl: r.routeUrl
+			}),
 			myAscentsOnRoute: routeAscentCounts.get(routeKey(r.routeProvider, r.routeExternalId)) ?? 1,
 			routePopularity: routePopularity(r)
 		}))

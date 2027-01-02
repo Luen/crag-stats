@@ -32,7 +32,9 @@ export async function runTheCragSync(opts?: { full?: boolean }) {
 		throw new Error(
 			configuration.mode === 'csv'
 				? 'Logbook sync is off: CSV uploads are enabled (CSV_INGEST_TOKEN). Upload a CSV export instead.'
-				: 'THECRAG_API_KEY is not set'
+				: configuration.mode === 'bloknote'
+					? 'theCrag logbook sync is off: the logbook comes from Bloknote (BLOKNOTE_HANDLE).'
+					: 'THECRAG_API_KEY is not set'
 		);
 	}
 	if (syncing) {
@@ -108,8 +110,4 @@ export async function runTheCragSync(opts?: { full?: boolean }) {
 	} finally {
 		syncing = false;
 	}
-}
-
-export function getSyncStatus() {
-	return getOrCreateSyncState('thecrag');
 }

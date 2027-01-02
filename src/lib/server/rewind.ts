@@ -6,7 +6,7 @@ import {
 	usesVScale,
 	type DisplayGradeSystems
 } from '#lib/grades';
-import { theCragAscentUrl } from '#lib/thecragUrls';
+import { ascentLink } from '#lib/thecragUrls';
 import { tickKind } from '#lib/ticks';
 import { isTickCountedInAnalytics, type TickTypeSettings } from '#lib/tickSettings';
 import { getTickTypeSettings } from './appSettings';
@@ -67,6 +67,7 @@ export function getRewindSummary(
 			ascentLabel: ascents.ascentLabel,
 			ascentUrl: ascents.ascentUrl,
 			externalId: ascents.externalId,
+			provider: ascents.provider,
 			routeName: routes.name,
 			cragName: routes.cragName,
 			routeGradeRaw: routes.gradeRaw,
@@ -110,7 +111,12 @@ export function getRewindSummary(
 					),
 					cragName: r.cragName,
 					ascentDate: day,
-					href: r.ascentUrl || theCragAscentUrl(r.externalId) || r.routeUrl,
+					href: ascentLink({
+						provider: r.provider,
+						ascentUrl: r.ascentUrl,
+						ascentId: r.externalId,
+						routeUrl: r.routeUrl
+					}),
 					score
 				};
 			}
