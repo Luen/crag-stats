@@ -34,9 +34,19 @@ describe('resolveSearchIndexing', () => {
 });
 
 describe('isNoindexPath', () => {
-	it('flags admin surfaces only', () => {
-		for (const p of ['/login', '/logout', '/settings', '/settings/export', '/api/sync']) {
-			expect(isNoindexPath(p)).toBe(true);
+	it('flags admin surfaces including percent-encoded and malformed paths', () => {
+		for (const p of [
+			'/login',
+			'/logout',
+			'/settings',
+			'/settings/export',
+			'/api/sync',
+			'/%73ettings',
+			'/%73ettings/export',
+			'/%6cogin',
+			'/%ZZ'
+		]) {
+			expect(isNoindexPath(p), p).toBe(true);
 		}
 		for (const p of ['/', '/logbook', '/settingsfoo']) expect(isNoindexPath(p)).toBe(false);
 	});

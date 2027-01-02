@@ -1,5 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
 import {
+	configuredSessionSecret,
 	createSessionToken,
 	isAuthEnabled,
 	sessionCookieName,
@@ -28,6 +29,9 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 
 export const actions: Actions = {
 	default: async ({ request, cookies, getClientAddress }) => {
+		if (!isAuthEnabled()) {
+			throw redirect(303, '/');
+		}
 		const form = await request.formData();
 		const password = String(form.get('password') || '');
 		const next = safeRedirectPath(String(form.get('next') || ''), '/settings');
@@ -54,6 +58,12 @@ export const actions: Actions = {
 			return fail(401, {
 				message: 'Incorrect password',
 				remaining: after.remaining
+			});
+		}
+
+		if (!configuredSessionSecret()) {
+			return fail(503, {
+				message: 'SESSION_SECRET must be set to a random value before signing in.'
 			});
 		}
 

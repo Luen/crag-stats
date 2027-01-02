@@ -38,6 +38,15 @@ test.describe('AUTH_SCOPE=settings', () => {
 		await expect(page.getByRole('button', { name: 'Log out' })).toHaveCount(0);
 	});
 
+	test('percent-encoded settings paths still redirect to login', async ({ request }) => {
+		for (const p of ['/%73ettings/export', '/%73ettings/import-status', '/%73ettings']) {
+			const res = await request.get(`${settingsOrigin}${p}`, { maxRedirects: 0 });
+			expect(res.status(), p).toBeGreaterThanOrEqual(300);
+			expect(res.status(), p).toBeLessThan(400);
+			expect(res.headers()['location'], p).toMatch(/\/login/);
+		}
+	});
+
 	test('import progress counts need a session, then return JSON', async ({ page, request }) => {
 		const anon = await request.get(`${settingsOrigin}/settings/import-status`, {
 			maxRedirects: 0

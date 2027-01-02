@@ -329,6 +329,7 @@ Requires [pnpm](https://pnpm.io/) (Node 26 LTS+).
 ```bash
 cp .env.example .env
 # optional: set THECRAG_API_KEY and APP_PASSWORD
+# when setting APP_PASSWORD, also set SESSION_SECRET=$(openssl rand -hex 32)
 
 pnpm install
 pnpm test   # unit tests (also run in CI)
@@ -354,6 +355,7 @@ Public images are published to GitHub Container Registry on each version tag (`g
 ```bash
 cp .env.example .env
 # API: THECRAG_API_KEY — or no key: upload your theCrag CSV export in Settings → CSV import
+# required for the sync worker and login sessions: set SESSION_SECRET=$(openssl rand -hex 32)
 # optional APP_PASSWORD; see docs/guide/logbook-sync.md (also /docs/logbook-sync in the app)
 
 docker compose -f docker-compose.ghcr.yml pull

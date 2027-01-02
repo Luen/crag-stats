@@ -24,12 +24,18 @@ export function resolveSearchIndexing(input: {
 
 /** Admin-only surfaces that should never be indexed, whatever the setting. */
 export function isNoindexPath(pathname: string): boolean {
+	let decoded: string;
+	try {
+		decoded = pathname.split('%25').map(decodeURI).join('%25');
+	} catch {
+		return true;
+	}
 	return (
-		pathname === '/login' ||
-		pathname === '/logout' ||
-		pathname === '/settings' ||
-		pathname.startsWith('/settings/') ||
-		pathname.startsWith('/api/')
+		decoded === '/login' ||
+		decoded === '/logout' ||
+		decoded === '/settings' ||
+		decoded.startsWith('/settings/') ||
+		decoded.startsWith('/api/')
 	);
 }
 
